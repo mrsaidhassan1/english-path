@@ -79,7 +79,7 @@ function currentClassWeek(): number {
 export function ExamsPage() {
   const { learner: s } = useLearner();
   const [week, setWeek] = useState(currentClassWeek);
-  const groups: Exam['kind'][] = ['diagnostic', 'mock', 'writing', 'listening', 'speaking'];
+  const groups: Exam['kind'][] = ['diagnostic', 'mock', 'listening', 'speaking'];
   return (
     <div className="space-y-7">
       <PageHeader title="Exams" ar="الاختبارات" sub="Timed A1 practice in the ELEM exam format. Results by skill." icon={<ClipboardCheck />} />
