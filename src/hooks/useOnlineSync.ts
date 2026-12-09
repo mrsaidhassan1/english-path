@@ -4,7 +4,8 @@
 // anonymous login, so a second learner on the same phone keeps saving on the phone only.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useApp } from '../store';
-import { fetchMyMarks, joinOnline, myOnlineId, onlineEnabled, onlineError, pushProgress, pushWriting } from '../lib/online';
+import { ENTRY_GONE, fetchAssignments, fetchMyMarks, fetchMyRestoreCode, joinOnline, myOnlineId, onlineEnabled, onlineError, pushProgress, pushWriting } from '../lib/online';
+import { mergeOnlineAssignments, refreshAssignmentDone } from '../lib/assignments';
 
 export type SyncState = { kind: 'off' | 'idle' | 'saving' | 'saved' | 'offline' | 'other' | 'error'; message?: string };
 let state: SyncState = { kind: onlineEnabled ? 'idle' : 'off' };
@@ -15,11 +16,16 @@ export const useSyncState = () => useSyncExternalStore((l) => { listeners.add(l)
 const OWNER_KEY = 'sh-english-path/online-owner';
 const owner = () => { try { return localStorage.getItem(OWNER_KEY); } catch { return null; } };
 const setOwner = (id: string) => { try { localStorage.setItem(OWNER_KEY, id); } catch { /* private mode */ } };
+/** The learner whose work this phone sends online (null = nobody yet). */
+export const phoneOwner = owner;
+/** This phone now sends this learner's work (after a restore). */
+export const claimPhone = setOwner;
 
 export function useOnlineSync() {
   const { data, me, update, updateStudent } = useApp();
   const cls = me ? data.classes.find((c) => c.id === me.classId) : undefined;
   const busy = useRef(false);
+  const rejoin = useRef(false);
   const [tick, setTick] = useState(0); // bumped when the connection comes back, to retry
   const marksFetched = useRef<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -36,7 +42,9 @@ export function useOnlineSync() {
     (async () => {
       try {
         const existing = await myOnlineId();
-        const id = existing && owner() === me.id ? existing : await joinOnline(cls.code, me.firstName, me.lastName);
+        // rejoin.current: the online entry was removed (e.g. a duplicate), so join the class again
+        const id = existing && owner() === me.id && !rejoin.current ? existing : await joinOnline(cls.code, me.firstName, me.lastName);
+        rejoin.current = false;
         setOwner(me.id);
         updateStudent((s) => { s.onlineId = id; }, me.id);
         setState({ kind: 'saved' });
@@ -54,7 +62,10 @@ export function useOnlineSync() {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(async () => {
       setState({ kind: 'saving' });
-      try { await pushProgress(me); setState({ kind: 'saved' }); } catch (e) { setState({ kind: 'offline', message: onlineError(e) }); }
+      try { await pushProgress(me); setState({ kind: 'saved' }); } catch (e) {
+        if ((e as Error)?.message === ENTRY_GONE) { rejoin.current = true; updateStudent((s) => { s.onlineId = undefined; }, me.id); return; } // join again, then resend
+        setState({ kind: 'offline', message: onlineError(e) });
+      }
     }, 4000);
     return () => window.clearTimeout(timer.current);
   }, [progressKey, me?.onlineId, tick]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -87,6 +98,44 @@ export function useOnlineSync() {
       });
     }).catch(() => { marksFetched.current = null; });
   }, [me?.onlineId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 5. the teacher's tasks for this learner (when the app opens, every 5 minutes, and when it comes back on screen)
+  const [taskTick, setTaskTick] = useState(0);
+  useEffect(() => {
+    if (!onlineEnabled || !me?.onlineId || !cls || owner() !== me.id) return;
+    let live = true;
+    fetchAssignments(cls.code).then((rows) => {
+      if (!live) return;
+      update((d) => {
+        const self = d.students.find((x) => x.id === me.id);
+        if (!self) return;
+        mergeOnlineAssignments(d, self.classId, rows, self);
+        refreshAssignmentDone(d, self.classId);
+      });
+    }).catch(() => undefined); // no internet, or no assignments table yet: keep what is on the phone
+    return () => { live = false; };
+  }, [me?.onlineId, cls?.code, taskTick, tick]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!onlineEnabled || !me?.onlineId) return;
+    const again = () => { if (document.visibilityState === 'visible') setTaskTick((t) => t + 1); };
+    const timer = window.setInterval(again, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', again);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', again); };
+  }, [me?.onlineId]);
+
+  // 6. the learner's restore code (to get his record back if this phone forgets him).
+  // Checked once per visit, and again after a rejoin: when the online entry is made again the code changes,
+  // and a code the phone still showed from before would be refused. A changed code shows its card again.
+  const codeChecked = useRef<string | null>(null);
+  useEffect(() => {
+    if (!onlineEnabled || !me?.onlineId || owner() !== me.id) { codeChecked.current = null; return; }
+    if (codeChecked.current === me.onlineId && me.restoreCode) return;
+    const had = me.restoreCode;
+    codeChecked.current = me.onlineId;
+    fetchMyRestoreCode(me.onlineId).then((c) => {
+      if (c && c !== had) updateStudent((s) => { s.restoreCode = c; s.restoreCodeSaved = false; }, me.id);
+    }).catch(() => { codeChecked.current = null; });
+  }, [me?.onlineId, me?.restoreCode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // retry when the connection comes back
   useEffect(() => {

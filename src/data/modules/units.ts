@@ -1,5 +1,5 @@
 // Units 1–8 = Weeks 1–8 of the A0 – A1 Weekly Materials (aligned to New Headway Beginner Units 1–8).
-// Each unit has one lesson per class day (Sunday–Thursday): the day's words, grammar, reading, word work
+// Each unit has five lessons (Lesson 1–5, one per class day): the day's words, grammar, reading, word work
 // and writing, all from that day's deck and reading handout. Then a conversation + listening lesson
 // and a "Check yourself" quiz. To change a unit's content, edit the weekly source files and re-run
 // scripts/import_iatc_content.py; this file only holds the titles, Arabic goals and chosen dialogues.
@@ -7,6 +7,8 @@ import type { Activity, Dialogue, GapItem, Lesson, McqItem, Module, SourceRef, S
 import { existingWords, getDialogue, getListening, getUnitData, getWord, IATC, type IatcUnitDay } from '../content';
 import { autoMatch, autoOrder, autoPicture, dialogueBuilder, optionsWith, tag } from './builder';
 import { stripMarkup } from '../../lib/text';
+import { listeningParts } from '../listeningParts';
+import { lessonVideo } from '../lessonVideos';
 
 interface UnitCfg {
   n: number;
@@ -15,6 +17,8 @@ interface UnitCfg {
   icon: string;
   colour: string;
   goalsAr: string[];
+  // The goal for the lessons' Listening step [English, Arabic]; it goes before the writing goal.
+  listenGoal: [string, string];
   grammarKeys: string[];
   open?: boolean; // open to every student now (all its lessons), without finishing the units before it
   // From the Week N Conversations / Listening / Speaking pack (Headway-aligned since Oct 2026).
@@ -30,77 +34,95 @@ const speakingId = (c: UnitCfg) => c.speaking ?? `spk-s${c.n}d1`;
 export const UNIT_CFG: UnitCfg[] = [
   {
     n: 1, title: 'Hello!', titleAr: 'مرحباً!', icon: 'hand', colour: '#FF5151',
+    listenGoal: ['I can listen and understand greetings, names and numbers 1–10.', 'أستطيع أن أستمع وأفهم التحيات والأسماء والأرقام من ١ إلى ١٠.'],
     grammarKeys: ['be', 'possessive-adj', 'a-an', 'plurals', 'numbers'],
     goalsAr: ['أستطيع أن أُلقي التحية وأعرّف بنفسي.', 'أستطيع أن أسأل عن الحال وأجيب.', 'أستطيع أن أستخدم تحيات الصباح والمساء والوداع.', 'أستطيع أن أسأل «ما هذا؟» وأجيب بـ a / an.', 'أستطيع أن أعدّ من ١ إلى ١٠ وأكوّن الجمع.', 'أستطيع أن أكتب ٢٥ كلمة عن نفسي وعن فصلي.'],
   },
   {
     n: 2, title: 'Your World', titleAr: 'عالمك', icon: 'globe', colour: '#25AFC7',
+    listenGoal: ['I can listen and understand where people are from and how old they are.', 'أستطيع أن أستمع وأفهم من أين الناس وكم أعمارهم.'],
     grammarKeys: ['pronouns', 'possessive-adj', 'wh-questions', 'numbers', 'be'],
     goalsAr: ['أستطيع أن أسأل «من أين أنت؟» وأجيب.', 'أستطيع أن أتحدث عن الآخرين باستخدام he / she و his / her.', 'أستطيع أن أسأل «هل هو من …؟» وأجيب إجابة قصيرة.', 'أستطيع أن أقول الأرقام من ١١ إلى ٣٠ وأسأل عن العمر.', 'أستطيع أن أصف الأماكن والطقس.', 'أستطيع أن أكتب ٢٥ كلمة عن المكان الذي أنا منه.'],
   },
   {
     n: 3, title: 'All About You', titleAr: 'كل شيء عنك', icon: 'briefcase', colour: '#4F5BA8',
+    listenGoal: ['I can listen and understand people talking about jobs and personal information.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عن الوظائف والمعلومات الشخصية.'],
     grammarKeys: ['be', 'a-an', 'wh-questions'],
     goalsAr: ['أستطيع أن أسأل عن الوظيفة وأجيب.', 'أستطيع أن أسأل عن المعلومات الشخصية: الاسم والعنوان والهاتف والعمر.', 'أستطيع أن أستخدم isn’t و aren’t لتصحيح المعلومات.', 'أستطيع أن أستخدم عبارات الاعتذار والشكر.', 'أستطيع أن أكوّن أسئلة بـ am / is / are وأجيب إجابات قصيرة.', 'أستطيع أن أكتب ٢٥ كلمة عن وظائف عائلتي.'],
   },
   {
     n: 4, title: 'Family and Friends', titleAr: 'العائلة والأصدقاء', icon: 'users', colour: '#FF6B6B',
+    listenGoal: ['I can listen and understand people talking about family and friends, and spelling on the phone.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عن العائلة والأصدقاء، والتهجئة على الهاتف.'],
     grammarKeys: ['possessive-s', 'have-has', 'possessive-adj', 'spelling'],
     goalsAr: ['أستطيع أن أصف عائلتي باستخدام our و their و ’s.', 'أستطيع أن أعرف إن كانت ’s تعني is أو الملكية.', 'أستطيع أن أستخدم has / have.', 'أستطيع أن أقول ما أحبه وما أريده.', 'أستطيع أن أتهجّى اسمي وأعطي رقم هاتفي.', 'أستطيع أن أكتب ٢٥ كلمة عن صديقي المقرّب.'],
   },
   {
     n: 5, title: 'The Way I Live', titleAr: 'طريقة حياتي', icon: 'utensils', colour: '#1F9D6B',
+    listenGoal: ['I can listen and understand people talking about what they like, nationalities and prices.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عمّا يحبونه وعن الجنسيات والأسعار.'],
     grammarKeys: ['present-simple', 'a-an', 'numbers'],
     goalsAr: ['أستطيع أن أقول ما أحبه وما لا أحبه.', 'أستطيع أن أسأل «هل تحب …؟» وأجيب.', 'أستطيع أن أتحدث عن حياتي: أسكن وأعمل وأتكلم.', 'أستطيع أن أربط الدول بالجنسيات واللغات.', 'أستطيع أن أسأل عن السعر وأقول الأسعار حتى ١٠٠ ريال.', 'أستطيع أن أكتب ٢٥ كلمة عن الطعام والرياضة التي أحبها.'],
   },
   {
     n: 6, title: 'Every Day', titleAr: 'كل يوم', icon: 'sun', colour: '#FFC14D',
+    listenGoal: ['I can listen and understand the time and people talking about their day.', 'أستطيع أن أستمع وأفهم الوقت والناس وهم يتحدثون عن يومهم.'],
     grammarKeys: ['present-simple', 'frequency', 'prepositions'],
     goalsAr: ['أستطيع أن أقول الوقت وأستخدم at / on / in.', 'أستطيع أن أصف يوم شخص: He gets up at six.', 'أستطيع أن أستخدم always و usually و often و sometimes و never.', 'أستطيع أن أتهجّى أفعال he / she: watches, goes, studies.', 'أستطيع أن أسأل «Does he …?» وأجيب.', 'أستطيع أن أكتب ٢٥ كلمة عن الروتين اليومي لشخص.'],
   },
   {
     n: 7, title: 'My Favourites', titleAr: 'أشيائي المفضلة', icon: 'star', colour: '#C8322F',
+    listenGoal: ['I can listen and understand short conversations in shops and at the station.', 'أستطيع أن أستمع وأفهم محادثات قصيرة في المحلات وفي محطة القطار.'],
     grammarKeys: ['wh-questions', 'this-that', 'can', 'object-pronouns'],
     goalsAr: ['أستطيع أن أسأل بأدوات الاستفهام: What و Where و When و Who و Why و How many.', 'أستطيع أن أستخدم this / that والصفات قبل الأسماء.', 'أستطيع أن أطلب بأدب في المحلات: Can I have …?', 'أستطيع أن أصف رحلة بكلمات مثل fast و cheap و expensive.', 'أستطيع أن أستخدم me و him و her و us و them.', 'أستطيع أن أكتب ٢٥ كلمة عن أشيائي المفضلة.'],
   },
   {
     n: 8, title: 'Where I Live', titleAr: 'أين أسكن', icon: 'home', colour: '#161E54', open: true,
+    listenGoal: ['I can listen and understand descriptions of homes and towns, and directions.', 'أستطيع أن أستمع وأفهم وصف البيوت والمدن، والاتجاهات.'],
     grammarKeys: ['there-is', 'prepositions', 'countable'],
     goalsAr: ['أستطيع أن أصف بيتي باستخدام There is / There are.', 'أستطيع أن أقول أين توجد الأشياء: in و on و under و next to.', 'أستطيع أن أسأل «Is there …?» وأستخدم some / any.', 'أستطيع أن أعطي الاتجاهات: Turn left. Go straight on.', 'أستطيع أن أتحدث عن الطقس والفصول.', 'أستطيع أن أكتب ٢٥ كلمة عن مدينتي.'],
   },
   {
     n: 9, title: 'Times Past', titleAr: 'أيام مضت', icon: 'history', colour: '#25AFC7',
+    listenGoal: ['I can listen and understand years, dates and people talking about the past.', 'أستطيع أن أستمع وأفهم السنوات والتواريخ والناس وهم يتحدثون عن الماضي.'],
     grammarKeys: ['was-were', 'past-simple', 'numbers'],
     goalsAr: ['أستطيع أن أقول السنوات: nineteen ninety-six.', 'أستطيع أن أقول متى وُلد الناس: He was born in 1980.', 'أستطيع أن أقول الشهور وتاريخ ميلادي.', 'أستطيع أن أقول التواريخ بالأعداد الترتيبية: the fifth of May.', 'أستطيع أن أستخدم was / were للحديث عن الماضي.', 'أستطيع أن أستخدم went و had و did و saw للحديث عن الأمس.'],
   },
   {
     n: 10, title: 'We Had a Great Time!', titleAr: 'قضينا وقتاً رائعاً!', icon: 'camera', colour: '#FF6B6B',
+    listenGoal: ['I can listen and understand people talking about their weekend and free time.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عن عطلة نهاية الأسبوع ووقت الفراغ.'],
     grammarKeys: ['past-simple', 'wh-questions'],
     goalsAr: ['أستطيع أن أتهجّى وأنطق الأفعال الماضية المنتظمة: played, watched, studied.', 'أستطيع أن أسأل «Did you …?» وأجيب إجابة قصيرة.', 'أستطيع أن أسأل بأدوات الاستفهام في الماضي: Where did you go?', 'أستطيع أن أستخدم ago و last week و in مع السنة.', 'أستطيع أن أتحدث عن الرياضة وأنشطة وقت الفراغ.', 'أستطيع أن أكتب ٢٥ كلمة عن رحلة أو يوم خارج البيت.'],
   },
   {
     n: 11, title: 'I Can Do That!', titleAr: 'أستطيع فعل ذلك!', icon: 'trophy', colour: '#1F9D6B',
+    listenGoal: ['I can listen and understand people talking about what they can do and everyday problems.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عمّا يستطيعون فعله وعن المشكلات اليومية.'],
     grammarKeys: ['can', 'adverbs', 'adjectives'],
     goalsAr: ['أستطيع أن أقول ما يستطيع الناس فعله وما لا يستطيعون في أعمالهم.', 'أستطيع أن أسأل «Can you …?» وأجيب إجابة قصيرة.', 'أستطيع أن أستخدم الظروف: well و fast و slowly و fluently.', 'أستطيع أن أضع الصفة قبل الاسم: a dangerous sport.', 'أستطيع أن أتحدث عن الإنترنت وكيف أستخدمه.', 'أستطيع أن أسأل «What’s the matter?» وأطلب المساعدة.'],
   },
   {
     n: 12, title: 'Please and Thank You', titleAr: 'من فضلك وشكراً', icon: 'shopping-bag', colour: '#FFC14D',
+    listenGoal: ['I can listen and understand people shopping and ordering food.', 'أستطيع أن أستمع وأفهم الناس وهم يتسوّقون ويطلبون الطعام.'],
     grammarKeys: ['would-like', 'countable', 'can'],
     goalsAr: ['أستطيع أن أقول ما يمكن شراؤه في المحلات المختلفة.', 'أستطيع أن أطلب بأدب: I’d like … / Would you like …?', 'أستطيع أن أستخدم some و any مع الطعام.', 'أستطيع أن أطلب وجبة في مطعم.', 'أستطيع أن أفهم اللافتات الشائعة: Push و Pull و No entry.', 'أستطيع أن أعطي نصيحة صحية بـ too much و too many.'],
   },
   {
     n: 13, title: 'Here and Now', titleAr: 'هنا والآن', icon: 'shirt', colour: '#C8322F',
+    listenGoal: ['I can listen and understand people talking about clothes, what they are doing now and how they feel.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عن الملابس وما يفعلونه الآن وما يشعرون به.'],
     grammarKeys: ['present-continuous', 'present-simple'],
     goalsAr: ['أستطيع أن أصف الملابس والألوان: He’s wearing a white thobe.', 'أستطيع أن أقول ما يفعله الناس الآن: am / is / are + -ing.', 'أستطيع أن أسأل بالمضارع المستمر: Where are you going?', 'أستطيع أن أختار بين المضارع البسيط والمضارع المستمر.', 'أستطيع أن أستخدم الأفعال المتضادة: arrive / leave و open / close.', 'أستطيع أن أتحدث عن المشاعر والمرض: I’m worried. I have a cold.'],
   },
   {
     n: 14, title: 'It’s Time to Go!', titleAr: 'حان وقت الرحيل!', icon: 'plane', colour: '#161E54',
+    listenGoal: ['I can listen and understand people talking about travel and future plans.', 'أستطيع أن أستمع وأفهم الناس وهم يتحدثون عن السفر والخطط المستقبلية.'],
     grammarKeys: ['going-to', 'past-simple', 'present-simple'],
     goalsAr: ['أستطيع أن أقول كيف أسافر: by car و by plane و on foot.', 'أستطيع أن أتحدث عن خططي المستقبلية بـ going to.', 'أستطيع أن أسأل بـ going to: What are you going to study?', 'أستطيع أن أستخدم المضارع والماضي و going to في نص واحد.', 'أستطيع أن أستخدم العبارات الاجتماعية: Same to you! و My pleasure.', 'أستطيع أن أكتب ٢٥ كلمة عن خططي للإجازة.'],
   },
 ];
 
-export const DAY_AR: Record<string, string> = { Sunday: 'الأحد', Monday: 'الاثنين', Tuesday: 'الثلاثاء', Wednesday: 'الأربعاء', Thursday: 'الخميس' };
+// The weekly materials number their lessons (Lesson 1-5); older copies used the weekday names.
+export const DAY_AR: Record<string, string> = {
+  'Lesson 1': 'الدرس الأول', 'Lesson 2': 'الدرس الثاني', 'Lesson 3': 'الدرس الثالث', 'Lesson 4': 'الدرس الرابع', 'Lesson 5': 'الدرس الخامس',
+  Sunday: 'الأحد', Monday: 'الاثنين', Tuesday: 'الثلاثاء', Wednesday: 'الأربعاء', Thursday: 'الخميس',
+};
 
 /** Grammar key for a day's grammar title (most specific first). */
 export function grammarKeyFor(title: string, fallback: string): string {
@@ -132,14 +154,45 @@ function practiceToGap(q: string, a: string, grammar: string): GapItem {
   };
 }
 
+/** A short instruction for one gap item: what exactly to write (or choose). */
+function hintFor(g: GapItem, q: string, title: string): string {
+  if (g.options) return 'Choose the right word.';
+  const t = title.toLowerCase();
+  const arrow = q.match(/^(.+?)\s*→/);
+  if (arrow) {
+    if (/past simple|-ed|irregular|\bwas\b/.test(t)) return 'Write the past simple form.';
+    if (/he \/ she|spelling|-s\b/.test(t)) return 'Write the he / she form.';
+    if (/adverb/.test(t)) return 'Write the adverb.';
+    if (/comparative|smaller/.test(t)) return 'Write the comparative.';
+    if (/continuous|-ing/.test(t)) return 'Write the -ing form.';
+    if (/nationalit/.test(t)) return 'Write the nationality.';
+    return 'Write the word.';
+  }
+  const verb = q.match(/\(([a-z]+)\)/i)?.[1];
+  if (/\(not\)/i.test(q)) return 'Write the negative form (for example isn’t).';
+  if (verb) return /past simple|-ed|irregular|\bwas\b|last |yesterday|ago/.test(`${t} ${q.toLowerCase()}`) ? `Write the past simple of “${verb}”.` : `Write the correct form of “${verb}”.`;
+  return 'Write the missing word.';
+}
+
+/** The instruction above a set of gap items. */
+function gapPrompt(items: GapItem[]): { en: string; ar: string } {
+  const choose = items.filter((g) => g.options).length;
+  if (choose === items.length) return { en: 'Choose the right word.', ar: 'اختر الكلمة الصحيحة.' };
+  if (choose === 0) return { en: 'Write the missing word.', ar: 'اكتب الكلمة الناقصة.' };
+  return { en: 'Choose or write the right word.', ar: 'اختر أو اكتب الكلمة الصحيحة.' };
+}
+
 /** A day's grammar practice → gap items, plus "Put in order: …" items for the sentence builder. */
 function practiceOf(d: IatcUnitDay, gKey: string): { gaps: GapItem[]; order: string[] } {
   const gaps: GapItem[] = [];
   const order: string[] = [];
   for (const [q, a] of d.grammar?.practice ?? []) {
     if (/^put in order:/i.test(q)) order.push(a);
-    else if (/'s = \?$/.test(q)) gaps.push({ text: q.replace(/\?$/, '___'), answer: a, options: ['is', 'possessive'], grammar: gKey });
-    else if (q.includes('__')) gaps.push(practiceToGap(q, a, gKey)); // "Correct it: …" items stay in the handout only
+    else if (/'s = \?$/.test(q)) gaps.push({ text: q.replace(/\?$/, '___'), answer: a, options: ['is', 'possessive'], grammar: gKey, instruction: 'Choose: is or possessive?' });
+    else if (q.includes('__')) { // "Correct it: …" items stay in the handout only
+      const g = practiceToGap(q, a, gKey);
+      gaps.push({ ...g, instruction: hintFor(g, q, d.grammarTitle) });
+    }
   }
   return { gaps, order };
 }
@@ -150,6 +203,10 @@ function dayLesson(n: number, d: IatcUnitDay, k: number, key0: string): Lesson {
   const words = existingWords(d.words);
   const gKey = grammarKeyFor(d.grammarTitle, key0);
   const acts: Activity[] = [];
+  const vid = lessonVideo(`u${n}-d${k + 1}`);
+  if (vid) {
+    acts.push({ kind: 'video', id: id('video'), title: 'Watch the lesson video', prompt: 'Watch the animated lesson first. Then do the activities.', promptAr: 'شاهد فيديو الدرس أولاً ثم أكمل الأنشطة.', videoId: vid.id, tags: tag(n, 'listening', topic) });
+  }
 
   if (words.length) {
     acts.push({ kind: 'flashcards', id: id('cards'), title: 'New words', prompt: 'Look, listen and say each word.', promptAr: 'انظر واستمع وقل كل كلمة.', words: words.slice(0, 12), tags: tag(n, 'vocabulary', topic), src: getWord(words[0])?.src });
@@ -164,7 +221,7 @@ function dayLesson(n: number, d: IatcUnitDay, k: number, key0: string): Lesson {
       tags: tag(n, 'grammar', topic, gKey), src: d.src,
     });
     const { gaps, order } = practiceOf(d, gKey);
-    if (gaps.length) acts.push({ kind: 'gap', id: id('gap'), title: 'Grammar practice', prompt: 'Write or choose the right word.', promptAr: 'اكتب أو اختر الكلمة الصحيحة.', items: gaps, tags: tag(n, 'grammar', topic, gKey), src: d.src });
+    if (gaps.length) acts.push({ kind: 'gap', id: id('gap'), title: 'Grammar practice', prompt: gapPrompt(gaps).en, promptAr: gapPrompt(gaps).ar, items: gaps, tags: tag(n, 'grammar', topic, gKey), src: d.src });
     // short example sentences (one sentence, 3–9 words) → put the words in order
     const sentences = d.grammar.examples.map(stripMarkup).filter((t) => { const w = t.split(' ').length; return w >= 3 && w <= 9 && (t.match(/[.?!]/g) ?? []).length <= 1; });
     const toOrder = [...order, ...sentences].slice(0, 3);
@@ -209,18 +266,27 @@ function dayLesson(n: number, d: IatcUnitDay, k: number, key0: string): Lesson {
     });
   }
 
+  // The lesson's A1 Listening practice paper (Week N Lesson M), just before the writing
+  const lx = IATC.listeningExams.find((e) => e.week === n && e.day === d.day);
+  if (lx) {
+    acts.push({
+      kind: 'listening', id: id('listen'), title: `Listening: ${lx.theme}`, prompt: 'Listen and answer the questions.', promptAr: 'استمع وأجب عن الأسئلة.',
+      parts: listeningParts(lx), tags: tag(n, 'listening', topic, undefined, 'exam'), src: lx.src,
+    });
+  }
+
   const w = d.writing;
   if (w?.prompt && w.model) {
     acts.push({
       kind: 'write', id: id('write'), title: w.title || 'Writing', prompt: w.prompt, promptAr: 'اكتب حوالي ٢٥ كلمة.',
-      task: { title: w.title || 'Writing', prompt: w.prompt, bullets: w.bullets ?? [], frame: w.frame, model: w.model, minWords: 20 },
+      task: { title: w.title || 'Writing', prompt: w.prompt, bullets: w.questions?.length ? w.questions : w.bullets ?? [], frame: w.frame, model: w.model, minWords: 20 },
       tags: tag(n, 'writing', topic), src: r.src,
     });
   }
 
   return {
     id: `u${n}-d${k + 1}`, module: n, title: `${d.day}: ${r.title || d.theme}`, titleAr: DAY_AR[d.day], day: d.day, type: 'day',
-    minutes: Math.max(10, acts.length * 3), activities: acts,
+    minutes: Math.max(10, acts.length * 3 + (lx ? 7 : 0)), activities: acts, // a listening paper takes about 10 minutes
   };
 }
 
@@ -301,10 +367,18 @@ function buildUnit(cfg: UnitCfg, distractors: string[]): Module | null {
     activities: [{ kind: 'mcq', id: `u${n}-quiz`, title: 'Check yourself', prompt: 'Choose the right answer.', promptAr: 'اختر الإجابة الصحيحة.', items: quizFor(n, u.days, words, key0), tags: tag(n, 'grammar', cfg.title, key0, 'revision') }],
   });
 
+  // "In this unit…": the imported goals plus the listening goal, before the writing goal (lesson order)
+  const hasListening = IATC.listeningExams.some((e) => e.week === n);
+  const writeAt = u.review.findIndex((g) => /^I can write/i.test(g));
+  const at = writeAt < 0 ? u.review.length : writeAt;
+  const withListen = <T,>(list: T[], g: T): T[] => (hasListening ? [...list.slice(0, at), g, ...list.slice(at)] : list);
+  const goals = withListen(u.review, cfg.listenGoal[0]);
+  const goalsAr = withListen(cfg.goalsAr, cfg.listenGoal[1]);
+
   const sources: SourceRef[] = [u.src, ...u.days.flatMap((d) => [d.reading.src, d.src]), ...(dialogue.src ? [dialogue.src] : []), ...(getListening(listeningId(cfg)) ? [getListening(listeningId(cfg))!.src] : [])];
   return {
     n, id: `u${n}`, title: cfg.title, titleAr: cfg.titleAr, subtitle, icon: cfg.icon, colour: cfg.colour,
-    goals: u.review, goalsAr: cfg.goalsAr, grammarKeys: cfg.grammarKeys, vocab: words, dialogue, lessons, full: true, sources,
+    goals, goalsAr, grammarKeys: cfg.grammarKeys, vocab: words, dialogue, lessons, full: true, sources,
     week: u.week, collegeWeek: u.collegeWeek, dates: u.dates, headwayUnit: u.headwayUnit, open: cfg.open,
   };
 }

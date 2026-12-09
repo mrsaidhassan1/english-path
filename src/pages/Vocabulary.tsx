@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { lazy, Suspense, useMemo, useState } from 'react';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { Layers, Search, Eye, RotateCcw, Check, Trophy } from 'lucide-react';
 import { MODULES } from '../data/modules';
 import { getWord, IATC } from '../data/content';
@@ -18,18 +18,23 @@ import { AudioButton } from '../components/AudioButton';
 import { Ar, Button, Card, EmptyState, Feedback, PageHeader, Pill, Tabs } from '../components/ui';
 import { Option } from '../components/activities/common';
 
-type Tab = 'words' | 'review' | 'daily' | 'again' | 'oxford';
+const VocabQuizzes = lazy(() => import('./VocabQuizzes'));
+type Tab = 'words' | 'review' | 'daily' | 'again' | 'oxford' | 'quizzes';
 const STATUS_TONE: Record<WordStatus, 'grey' | 'sun' | 'sky' | 'mint'> = { new: 'grey', learning: 'sun', review: 'sky', mastered: 'mint' };
+/** Week 15 of the vocabulary booklet is a consolidation bank (the last A1 words), not a unit. */
+const WEEK15_WORDS = IATC.vocab.filter((v) => v.week === 15).map((v) => v.id);
 
 export default function Vocabulary() {
   const [params, setParams] = useSearchParams();
   const list = params.get('list');
-  const initial: Tab = list === 'again' ? 'again' : list === 'due' ? 'review' : list === 'daily' ? 'daily' : 'words';
+  const initial: Tab = list === 'again' ? 'again' : list === 'due' ? 'review' : list === 'daily' ? 'daily' : list === 'quizzes' ? 'quizzes' : 'words';
   const [tab, setTab] = useState<Tab>(initial);
   const { learner: s } = useLearner();
   const due = dueWords(s);
   const allModuleWords = useMemo(() => [...new Set(MODULES.flatMap((m) => m.vocab))], []);
   const counts = countByStatus(s, allModuleWords);
+  // The graded readers moved to their own Reading page; keep old links (?list=readers&week=N) working.
+  if (list === 'readers') return <Navigate to={params.get('week') ? `/reading?week=${params.get('week')}` : '/reading'} replace />;
 
   return (
     <div>
@@ -52,6 +57,7 @@ export default function Vocabulary() {
           { id: 'daily', label: '⭐ Daily 5' },
           { id: 'review', label: `🔁 Review (${due.length})` },
           { id: 'again', label: `Practise again (${s.practiseAgain.length})` },
+          { id: 'quizzes', label: 'Quizzes' },
           { id: 'oxford', label: 'Oxford 3000 A1' },
         ]}
       />
@@ -59,6 +65,7 @@ export default function Vocabulary() {
       {tab === 'review' && <ReviewSession ids={due} title="Spaced review" empty="No words to review today. Great work! Come back tomorrow." />}
       {tab === 'again' && <ReviewSession ids={s.practiseAgain} title="Practise again" empty="Your Practise again list is empty. 🎉" />}
       {tab === 'daily' && <DailyFive />}
+      {tab === 'quizzes' && <Suspense fallback={<p className="p-6 text-center text-navy-400">Loading…</p>}><VocabQuizzes /></Suspense>}
       {tab === 'oxford' && <OxfordList />}
     </div>
   );
@@ -99,6 +106,7 @@ function WordBrowser({ initialModule, initialTopic }: { initialModule: string | 
     let base: string[];
     if (topic) base = IATC.vocab.filter((v) => v.topic === topic).map((v) => v.id);
     else if (mod === 'all') base = [...new Set(MODULES.flatMap((m) => m.vocab))];
+    else if (mod === 'week15') base = WEEK15_WORDS;
     else base = MODULES[Number(mod) - 1]?.vocab ?? [];
     if (q.trim()) {
       const t = q.trim().toLowerCase();
@@ -120,6 +128,7 @@ function WordBrowser({ initialModule, initialTopic }: { initialModule: string | 
         <select value={mod} onChange={(e) => { setMod(e.target.value); setPage(0); }} className="min-h-[48px] rounded-2xl border-2 border-navy-100 bg-white px-3 font-semibold text-navy" aria-label="Topic">
           <option value="all">All units</option>
           {MODULES.map((m) => <option key={m.n} value={m.n}>Unit {m.n}: {m.title}</option>)}
+          {WEEK15_WORDS.length > 0 && <option value="week15">Extra A1 words ({WEEK15_WORDS.length})</option>}
         </select>
         <select value={status} onChange={(e) => { setStatus(e.target.value as 'all' | WordStatus); setPage(0); }} className="min-h-[48px] rounded-2xl border-2 border-navy-100 bg-white px-3 font-semibold text-navy" aria-label="Status">
           <option value="all">All status</option><option value="new">New</option><option value="learning">Learning</option><option value="review">Review</option><option value="mastered">Mastered</option>

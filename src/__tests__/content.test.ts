@@ -10,17 +10,30 @@ import type { Activity } from '../types';
 const allActivities: Activity[] = [...MODULES.flatMap((m) => m.lessons.flatMap((l) => l.activities)), ...REVIEWS.flatMap((r) => r.activities)];
 
 describe('units', () => {
-  it('has one unit per week (Weeks 1–14), each with a lesson for every class day (Sun–Thu), a conversation lesson and a check', () => {
+  it('has one unit per week (Weeks 1–14), each with five lessons (Lesson 1–5), a conversation lesson and a check', () => {
     expect(MODULES).toHaveLength(14);
     MODULES.forEach((m, i) => {
       expect(m.n).toBe(i + 1);
       expect(m.week).toBe(i + 1);
-      expect(m.lessons.filter((l) => l.type === 'day').map((l) => l.day)).toEqual(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday']);
+      expect(m.lessons.filter((l) => l.type === 'day').map((l) => l.day)).toEqual(['Lesson 1', 'Lesson 2', 'Lesson 3', 'Lesson 4', 'Lesson 5']);
       expect(m.lessons.at(-1)?.type).toBe('quiz');
       expect(m.goals.length).toBe(m.goalsAr.length);
       expect(m.vocab.length).toBeGreaterThanOrEqual(100);
     });
     expect(REVIEWS).toHaveLength(7);
+  });
+
+  it('puts each A1 Listening paper (Week N Lesson M) in its lesson, just before the writing', () => {
+    const missing: string[] = [];
+    for (const m of MODULES) for (const l of m.lessons.filter((x) => x.type === 'day')) {
+      const kinds = l.activities.map((a) => a.kind);
+      const k = kinds.indexOf('listening');
+      if (k < 0) { missing.push(l.id); continue; }
+      expect(kinds[k + 1], l.id).toBe('write');
+      const a = l.activities[k];
+      if (a.kind === 'listening') for (const p of a.parts) for (const q of p.items) expect(q.answer, `${l.id} ${q.q}`).toBeGreaterThanOrEqual(0);
+    }
+    expect(missing).toEqual([]); // Week 1 Lesson 2's paper is written for the app (extraListening.json)
   });
 
   it('every day lesson has its reading (from the Week N handout) and a writing task', () => {

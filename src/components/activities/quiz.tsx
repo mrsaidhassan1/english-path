@@ -1,14 +1,15 @@
 // Question activities: multiple choice, gap-fill, sentence order, error correction, picture choice, reading.
 import { useEffect, useMemo, useState } from 'react';
 import { RotateCcw, Volume2 } from 'lucide-react';
-import type { ErrorItem, GapItem, McqItem, OrderItem } from '../../types';
-import { Feedback, Button } from '../ui';
+import type { ErrorItem, GapItem, McqItem, OrderItem, Skill } from '../../types';
+import { Ar, Feedback, Button } from '../ui';
 import { AudioButton } from '../AudioButton';
 import { Markup } from '../Markup';
 import { encourage, encourageAr, praise, praiseAr } from '../../lib/feedback';
-import { normalise } from '../../lib/text';
+import { answerLine, normalise, stripMarkup } from '../../lib/text';
 import { shuffle, rngFrom, hashString, optionOrder } from '../../lib/rng';
-import { speak } from '../../lib/speech';
+import { filledSentence, speak, ttsSupported } from '../../lib/speech';
+import { useSay } from '../../hooks/useSay';
 import { getWord } from '../../data/content';
 import { wordImage } from '../../data/images';
 import { NextButton, Option, Shell, type ActivityProps } from './common';
@@ -29,8 +30,17 @@ function useSteps(total: number, onDone: (r: { score: number; total: number }) =
 }
 
 // ------------------------------------------------------------------ multiple choice
+/** What to read aloud once a question is answered: the right answer (in its sentence if the question has a gap). */
+function mcqSpoken(item: McqItem): string | null {
+  if (item.say) return null; // a listening question: the learner has already heard it
+  const a = item.options[item.answer];
+  if (/^(true|false|yes|no)$/i.test(a.trim())) return null;
+  return item.q.includes('___') ? filledSentence(item.q, a) : a;
+}
+
 export function McqQuestion({ item, onResult, autoSay = false }: { item: McqItem; onResult: (correct: boolean) => void; autoSay?: boolean }) {
   const { data } = useApp();
+  const say = useSay();
   const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
     setPicked(null);
@@ -48,6 +58,9 @@ export function McqQuestion({ item, onResult, autoSay = false }: { item: McqItem
         {item.say && <AudioButton text={item.say} slow size="md" />}
         <p className="text-xl font-semibold text-navy sm:text-2xl"><Markup text={item.q} /></p>
       </div>
+      {item.say && !ttsSupported() && (
+        <p className="mb-4 rounded-xl bg-sky-50 px-4 py-3 text-lg text-navy" role="note">🔇 Sound is not available here. Read the words: <b>“{stripMarkup(item.say)}”</b></p>
+      )}
       <div className={`grid gap-3 ${item.options.length === 2 ? 'grid-cols-2' : 'sm:grid-cols-3'}`}>
         {order.map((k) => (
           <Option
@@ -57,6 +70,7 @@ export function McqQuestion({ item, onResult, autoSay = false }: { item: McqItem
             onClick={() => {
               setPicked(k);
               onResult(k === item.answer);
+              say(mcqSpoken(item));
             }}
           >
             {item.options[k]}
@@ -65,7 +79,7 @@ export function McqQuestion({ item, onResult, autoSay = false }: { item: McqItem
       </div>
       {done && (
         <div className="mt-4">
-          <Feedback ok={ok} en={ok ? msg.good : `${msg.keep} The answer is “${item.options[item.answer]}”.`} ar={ok ? msg.goodAr : msg.keepAr} detail={item.explain} />
+          <Feedback ok={ok} en={ok ? msg.good : `${msg.keep} ${answerLine(item.options[item.answer])}`} ar={ok ? msg.goodAr : msg.keepAr} detail={item.explain ?? (item.say ? `You heard: “${stripMarkup(item.say)}”` : undefined)} />
         </div>
       )}
     </div>
@@ -101,29 +115,40 @@ export function Gap({ activity, onAnswer, onDone }: ActivityProps<'gap'>) {
   const { i, next } = useSteps(activity.items.length, onDone);
   return (
     <Shell activity={activity} step={i} steps={activity.items.length}>
-      <GapQ key={i} item={activity.items[i]} last={i + 1 === activity.items.length} tagGrammar={activity.tags.grammar} onAnswer={onAnswer} onNext={next} />
+      <GapQ key={i} item={activity.items[i]} last={i + 1 === activity.items.length} tagGrammar={activity.tags.grammar} skill={activity.tags.skill} onAnswer={onAnswer} onNext={next} />
     </Shell>
   );
 }
 
-function GapQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<GapItem>) {
+function GapQ({ item, last, tagGrammar, skill = 'grammar', onAnswer, onNext }: QProps<GapItem> & { skill?: Skill }) {
+  const say = useSay();
   const [val, setVal] = useState('');
   const [res, setRes] = useState<boolean | null>(null);
   const order = useMemo(() => (item.options ? optionOrder(item.options, item.text) : []), [item]);
+  const spoken = filledSentence(item.text, item.answer);
   const check = (answer: string) => {
     const ok = normalise(answer) === normalise(item.answer);
     setVal(answer);
     setRes(ok);
-    onAnswer({ correct: ok, skill: 'grammar', grammar: item.grammar ?? tagGrammar });
+    say(spoken); // read the finished sentence (with the right answer)
+    onAnswer({ correct: ok, skill: item.grammar ?? tagGrammar ? 'grammar' : skill, grammar: item.grammar ?? tagGrammar });
   };
   const [before, after] = item.text.split('___');
   const filled = res !== null ? (res ? val : item.answer) : val || '_____';
   return (
     <>
+      {item.say && (
+        <div className="mb-4 flex items-center gap-3">
+          <AudioButton text={item.say} size="lg" label="Listen" />
+          <AudioButton text={item.say} slow size="md" />
+        </div>
+      )}
+      {item.instruction && res === null && <p className="mb-3 text-lg font-bold text-coral-700">✏️ {item.instruction}</p>}
       <p className="mb-5 rounded-2xl bg-navy-50 p-5 text-2xl font-semibold leading-relaxed text-navy sm:text-3xl">
         {before}
         <span className={`mx-1 inline-block min-w-[4ch] rounded-lg border-b-4 px-2 ${res === null ? 'border-navy-300' : res ? 'border-mint bg-mint-50 text-mint-700' : 'border-coral bg-coral-50 text-coral-800'}`}>{filled}</span>
         {after ?? ''}
+        {item.hint && <Ar className="mt-2 text-lg">{item.hint}</Ar>}
       </p>
       {item.options ? (
         <div className="grid gap-3 sm:grid-cols-3">
@@ -140,7 +165,8 @@ function GapQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<GapItem>) {
       )}
       {res !== null && (
         <div className="mt-4">
-          <Feedback ok={res} en={res ? 'Great job!' : `Nice try! The answer is “${item.answer}”.`} ar={res ? 'أحسنت!' : 'محاولة جيدة!'} />
+          <Feedback ok={res} en={res ? 'Great job!' : `Nice try! ${answerLine(item.answer)}`} ar={res ? 'أحسنت!' : 'محاولة جيدة!'} detail={item.explain} />
+          {!item.say && ttsSupported() && <div className="mt-2 flex gap-2"><AudioButton text={spoken} size="sm" label={`Listen: ${spoken}`} /><AudioButton text={spoken} slow size="sm" /></div>}
           <NextButton last={last} onClick={() => onNext(res)} />
         </div>
       )}
@@ -169,12 +195,14 @@ function OrderQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<OrderItem>)
     if (s.every((x, k) => x.k === k) && t.length > 1) s = [...s.slice(1), s[0]];
     return s;
   }, [item]);
+  const say = useSay();
   const [built, setBuilt] = useState<number[]>([]);
   const [res, setRes] = useState<boolean | null>(null);
   const sentence = built.map((k) => words[k].w).join(' ').replace(/ ([?.!,])/g, '$1');
   const check = () => {
     const ok = normalise(sentence) === normalise(item.answer);
     setRes(ok);
+    say(item.answer); // read the right sentence
     onAnswer({ correct: ok, skill: 'grammar', grammar: item.grammar ?? tagGrammar });
   };
   return (
@@ -188,7 +216,7 @@ function OrderQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<OrderItem>)
       </div>
       <div className="flex flex-wrap gap-2">
         {words.map((x, k) => (
-          <button key={k} disabled={built.includes(k) || res !== null} onClick={() => setBuilt([...built, k])}
+          <button key={k} disabled={built.includes(k) || res !== null} onClick={() => { setBuilt([...built, k]); say(x.w); }}
             className="min-h-[52px] rounded-xl border-2 border-navy-100 bg-white px-4 text-xl font-semibold text-navy shadow-card transition hover:border-navy-300 disabled:opacity-25">{x.w}</button>
         ))}
       </div>
@@ -200,7 +228,7 @@ function OrderQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<OrderItem>)
       ) : (
         <div className="mt-4">
           <Feedback ok={res} en={res ? 'Excellent!' : 'Good effort. Look at the right order.'} ar={res ? 'ممتاز!' : 'محاولة جيدة!'} detail={!res && <span>Correct order: <b>{item.answer}</b></span>} />
-          <div className="mt-2"><AudioButton text={item.answer} size="sm" /></div>
+          <div className="mt-2 flex gap-2"><AudioButton text={item.answer} size="sm" /><AudioButton text={item.answer} slow size="sm" /></div>
           <NextButton last={last} onClick={() => onNext(res)} />
         </div>
       )}
@@ -219,6 +247,7 @@ export function ErrorFix({ activity, onAnswer, onDone }: ActivityProps<'error'>)
 }
 
 function ErrorQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<ErrorItem>) {
+  const say = useSay();
   const toks = item.sentence.split(' ');
   const [tapped, setTapped] = useState<number | null>(null);
   const [miss, setMiss] = useState<number | null>(null);
@@ -248,6 +277,7 @@ function ErrorQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<ErrorItem>)
               <Option key={o} disabled={res !== null} state={res === null ? 'idle' : o === item.right ? (res ? 'correct' : 'reveal') : 'idle'}
                 onClick={() => {
                   setRes(o === item.right);
+                  say(fixed);
                   onAnswer({ correct: o === item.right && firstTry, skill: 'grammar', grammar: item.grammar ?? tagGrammar });
                 }}>{o}</Option>
             ))}
@@ -257,6 +287,7 @@ function ErrorQ({ item, last, tagGrammar, onAnswer, onNext }: QProps<ErrorItem>)
       {res !== null && (
         <div className="mt-4">
           <Feedback ok={res} en={res ? 'Well done!' : 'Nice try!'} ar={res ? 'أحسنت!' : 'محاولة جيدة!'} detail={<span>Correct: <b>{fixed}</b></span>} />
+          <div className="mt-2"><AudioButton text={fixed} size="sm" /></div>
           <NextButton last={last} onClick={() => onNext(res && firstTry)} />
         </div>
       )}

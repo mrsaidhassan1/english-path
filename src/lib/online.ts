@@ -8,6 +8,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { StaffAccess, Student, WritingSubmission } from '../types';
 import type { WritingMarks } from '../data/writingRubric';
+import type { AssignmentRow } from './assignments';
 
 const URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
 const KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
@@ -23,10 +24,10 @@ function sb(): SupabaseClient {
 }
 
 // ------------------------------------------------------------------ rows
-export interface StudentRow { id: string; class_code: string; first_name: string; last_name: string | null; progress: Partial<Student>; updated_at: string }
+export interface StudentRow { id: string; class_code: string; first_name: string; last_name: string | null; progress: Partial<Student>; updated_at: string; restore_code?: string | null }
 export interface WritingRow {
   id: string; student_id: string; class_code: string; task_title: string | null; prompt: string | null; bullets: string[]; body: string; words: number | null;
-  estimate: WritingMarks | null; marks: WritingMarks | null; teacher_score: number | null; teacher_note: string | null; source: string | null; created_at: string;
+  estimate: WritingMarks | null; marks: WritingMarks | null; teacher_score: number | null; teacher_note: string | null; source: string | null; created_at: string; marked_by?: string | null;
 }
 
 /** The learner's own progress, without teacher-only fields or photos. */
@@ -61,6 +62,40 @@ export async function classInfo(code: string): Promise<{ code: string; name: str
   return (data as { code: string; name: string } | null) ?? null;
 }
 
+// ------------------------------------------------------------------ restore codes (supabase/phase6_restore.sql)
+/** Does this open class already have a learner with this name (on another login)? */
+export async function classNameTaken(code: string, firstName: string, lastName?: string): Promise<boolean> {
+  const { data, error } = await sb().rpc('class_name_taken', { p_code: code, p_first: firstName, p_last: lastName ?? null });
+  if (error) throw error;
+  return !!data;
+}
+/** Bring a learner's online record onto this phone's login with his restore code. */
+export async function restoreLearner(code: string, firstName: string, lastName: string | undefined, restoreCode: string): Promise<{ onlineId: string; first_name: string; last_name: string | null; progress: Partial<Student>; restore_code: string }> {
+  const c = sb();
+  let { data: { session } } = await c.auth.getSession();
+  if (!session) {
+    const { data, error } = await c.auth.signInAnonymously();
+    if (error) throw error;
+    session = data.session;
+  }
+  const { data, error } = await c.rpc('restore_learner', { p_code: code, p_first: firstName, p_last: lastName ?? null, p_restore: restoreCode });
+  if (error) throw error;
+  if ((data as { error?: string } | null)?.error) throw new Error((data as { error: string }).error);
+  return { onlineId: session!.user.id, ...(data as { first_name: string; last_name: string | null; progress: Partial<Student>; restore_code: string }) };
+}
+/** All of this learner's own writing (marked or not). */
+export async function fetchMyWriting(): Promise<WritingRow[]> {
+  const { data, error } = await sb().from('writing').select('*');
+  if (error) throw error;
+  return (data ?? []) as WritingRow[];
+}
+/** This learner's restore code. */
+export async function fetchMyRestoreCode(onlineId: string): Promise<string | null> {
+  const { data, error } = await sb().from('students').select('restore_code').eq('id', onlineId).maybeSingle();
+  if (error) throw error;
+  return (data?.restore_code as string | undefined) ?? null;
+}
+
 /** The online id of this phone's learner, if it has joined before. */
 export async function myOnlineId(): Promise<string | null> {
   if (!onlineEnabled) return null;
@@ -68,9 +103,12 @@ export async function myOnlineId(): Promise<string | null> {
   return data.session?.user.is_anonymous ? data.session.user.id : null;
 }
 
+/** Thrown when this phone's online entry no longer exists (e.g. a teacher removed a duplicate): rejoin. */
+export const ENTRY_GONE = 'online entry missing';
 export async function pushProgress(s: Student): Promise<void> {
-  const { error } = await sb().from('students').update({ progress: progressOf(s), updated_at: new Date().toISOString() }).eq('id', s.onlineId!);
+  const { data, error } = await sb().from('students').update({ progress: progressOf(s), updated_at: new Date().toISOString() }).eq('id', s.onlineId!).select('id');
   if (error) throw error;
+  if (!data?.length) throw new Error(ENTRY_GONE);
 }
 
 export async function pushWriting(w: WritingSubmission, onlineId: string, classCode: string): Promise<void> {
@@ -214,16 +252,85 @@ export const staffCreate = (email: string, role: StaffAccess['role'], classCode?
 /** A new temporary password for a staff member (no email needed). */
 export const staffResetPassword = (userId: string) => staffAdmin<{ password: string }>({ action: 'reset', user_id: userId });
 
+// ------------------------------------------------------------------ Phase 4: assignments, classes overview
+export async function pushAssignment(row: AssignmentRow): Promise<void> {
+  const { error } = await sb().from('assignments').upsert(row, { onConflict: 'id' });
+  if (error) throw error;
+}
+export async function deleteAssignmentOnline(id: string): Promise<void> {
+  const { error } = await sb().from('assignments').delete().eq('id', id);
+  if (error) throw error;
+}
+/** A class's assignments (a learner only gets the ones the server lets him see). */
+export async function fetchAssignments(classCode: string): Promise<AssignmentRow[]> {
+  const { data, error } = await sb().from('assignments').select('id, class_code, kind, ref, title, to_all, to_students, due, created_at').eq('class_code', classCode).order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as AssignmentRow[];
+}
+
+export interface ClassOverview {
+  code: string; name: string; allow_join: boolean; my_role: 'admin' | 'owner' | 'teacher' | 'observer' | null;
+  teachers: { email: string; role: 'owner' | 'teacher' | 'observer'; status: string | null }[];
+  students: number; active_week: number; writing_total: number; to_mark: number; assignments: number; archived?: boolean;
+}
+export async function classesOverview(): Promise<ClassOverview[]> {
+  const { data, error } = await sb().rpc('classes_overview');
+  if (error) throw error;
+  return (data ?? []) as ClassOverview[];
+}
+/** Rename a class or open / close joining (Admin or the class owner). */
+export async function updateOnlineClass(code: string, change: { name?: string; allow_join?: boolean; archived?: boolean }): Promise<void> {
+  const { data, error } = await sb().from('classes').update(change).eq('code', code).select('code');
+  if (error) throw error;
+  if (!data?.length) throw new Error('Only the Admin or the class owner can change this class.');
+}
+/** Staff emails by login id (for "marked by"). */
+export async function staffDirectory(): Promise<Record<string, string>> {
+  const { data, error } = await sb().rpc('staff_directory');
+  if (error) throw error;
+  return (data ?? {}) as Record<string, string>;
+}
+
+// ------------------------------------------------------------------ Phase 5: data care (supabase/phase5_data.sql)
+/** Remove a learner online for good (his writing goes with him). Teachers of the class only. */
+export async function deleteOnlineStudent(onlineId: string): Promise<void> {
+  const { data, error } = await sb().from('students').delete().eq('id', onlineId).select('id');
+  if (error) throw error;
+  if (!data?.length) throw new Error('This learner could not be removed online (the class may be archived, or you are not its teacher).');
+}
+/** Archive (read-only, joining closed) or bring back a class. Admin or class owner. */
+export async function setClassArchived(code: string, archived: boolean): Promise<void> {
+  await updateOnlineClass(code, archived ? { archived: true, allow_join: false } : { archived: false });
+}
+/** Remove every learner of an archived class. Returns how many. */
+export async function clearOnlineClass(code: string): Promise<number> {
+  const { data, error } = await sb().rpc('class_clear', { p_code: code });
+  if (error) throw error;
+  return Number(data ?? 0);
+}
+export interface ActivityRow { id: number; at: string; actor: string | null; action: string; target: string | null; details: { row?: Record<string, unknown>; before?: Record<string, unknown> } }
+export async function fetchActivity(limit = 100): Promise<ActivityRow[]> {
+  const { data, error } = await sb().from('activity_log').select('id, at, actor, action, target, details').order('at', { ascending: false }).limit(limit);
+  if (error) throw error;
+  return (data ?? []) as ActivityRow[];
+}
+
 /** A short, friendly message for an online error. */
 export const onlineError = (e: unknown) => {
   const m = (e as { message?: string })?.message ?? String(e);
   if (/invalid login/i.test(m)) return 'Wrong email or password.';
   if (/not a staff account/i.test(m)) return 'This login has no teacher access. Ask the admin to add you.';
   if (/admins only/i.test(m)) return 'Only an Admin can do this.';
+  if (/archive the class first/i.test(m)) return 'Archive the class first, then you can clear it.';
+  if (/only the Admin or the class owner/i.test(m)) return 'Only the Admin or the class owner can do this.';
+  if (/row-level security|violates row level/i.test(m)) return 'Not allowed: the class may be archived (read-only), or you are not its teacher.';
   if (/own admin access/i.test(m)) return 'You cannot remove your own Admin access.';
   if (/at least one active admin/i.test(m)) return 'The app must keep at least one active Admin.';
   if (/Failed to send a request to the Edge Function|FunctionsFetchError|Function not found|404/i.test(m)) return 'The staff service is not set up yet (Edge Function "staff-admin").';
   if (/duplicate key|already exists/i.test(m)) return 'That already exists.';
+  if (/wrong restore code/i.test(m)) return 'That restore code is not right. Check it, or ask your teacher for it.';
+  if (/too many tries/i.test(m)) return 'Too many wrong codes. Wait an hour, or ask your teacher.';
+  if (/belongs to another learner/i.test(m)) return 'This phone is already used by another learner. Use your own phone.';
   if (/rate limit|too many/i.test(m)) return 'Too many emails were sent in the last hour. Please try again later, or ask the admin.';
   if (/not authori[sz]ed/i.test(m) && /email|address/i.test(m)) return 'The app cannot email this address yet. Please ask the admin.';
   if (/unknown or closed class code/i.test(m)) return 'That class code is not open online.';

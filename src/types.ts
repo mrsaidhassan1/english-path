@@ -60,11 +60,15 @@ interface ActivityBase {
 }
 
 export interface McqItem { q: string; options: string[]; answer: number; explain?: string; say?: string; grammar?: string; word?: string }
-export interface GapItem { text: string; answer: string; options?: string[]; grammar?: string; hint?: string }
+export interface GapItem { text: string; answer: string; options?: string[]; grammar?: string; hint?: string; instruction?: string; say?: string; explain?: string } // hint = Arabic meaning; say = word to play
 export interface OrderItem { answer: string; grammar?: string }
 export interface ErrorItem { sentence: string; wrong: string; right: string; options: string[]; grammar?: string }
 export interface PictureItem { word: string; options: string[]; answer: string } // vocab ids
 export interface DialogueStep { options: string[]; answer: number }
+/** One question of a listening paper: `say` = its own short recording (Part 1). */
+export interface ListeningQ { q: string; options: string[]; answer: number; say?: DialogueLine[] }
+/** One part of a listening paper: `audio` = one recording for the whole part (Parts 2 and 3). */
+export interface ListeningPart { id: string; title: string; instructions: string; instructionsAr: string; audio?: DialogueLine[]; items: ListeningQ[] }
 
 export type Activity =
   | (ActivityBase & { kind: 'mcq'; items: McqItem[] })
@@ -81,6 +85,8 @@ export type Activity =
   | (ActivityBase & { kind: 'flashcards'; words: string[] })
   | (ActivityBase & { kind: 'grammar'; points: GrammarPoint[] })
   | (ActivityBase & { kind: 'watch'; dialogue: Dialogue })
+  | (ActivityBase & { kind: 'video'; videoId: string })
+  | (ActivityBase & { kind: 'listening'; parts: ListeningPart[] })
   | (ActivityBase & { kind: 'reading'; text: string; textTitle: string; questions: McqItem[] });
 
 export type ActivityKind = Activity['kind'];
@@ -120,7 +126,7 @@ export interface Lesson {
   module: number; // unit number
   title: string;
   titleAr?: string;
-  day?: string; // class day (Sunday–Thursday) for day lessons
+  day?: string; // "Lesson 1" to "Lesson 5" for day lessons
   type: LessonType;
   minutes: number;
   activities: Activity[];
@@ -184,6 +190,8 @@ export interface Student {
   joinedBy?: 'teacher' | 'import' | 'code' | 'demo' | 'online';
   onlineId?: string; // the learner's id in the online class store (see lib/online.ts)
   onlineAt?: string; // when the teacher last loaded this learner's progress from online
+  restoreCode?: string; // short personal code to get his online record back on a phone that forgot him
+  restoreCodeSaved?: boolean; // the learner said he has written his code down
   level: Cefr;
   avatar: AvatarChoice;
   goal: string;
@@ -214,6 +222,7 @@ export interface Assignment {
   due?: string;
   createdAt: string;
   done: string[]; // student ids
+  online?: boolean; // also in the online class store, so it reaches learners' own phones
 }
 
 export interface WritingSubmission {
@@ -233,6 +242,7 @@ export interface WritingSubmission {
   source: string; // lesson or exam id
   sentOnline?: boolean; // the learner's phone has sent it to the online class store
   online?: boolean; // the teacher loaded it from the online class store (marks are saved back online)
+  markedBy?: string; // email of the teacher who marked it (online)
 }
 
 export interface Settings {
