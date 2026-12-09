@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ClipboardCheck, Clock, Headphones, Mic, BookOpen, ArrowLeft, Award, Play } from 'lucide-react';
+import { ClipboardCheck, Clock, Headphones, Mic, BookOpen, ArrowLeft, Award, Play, PenLine } from 'lucide-react';
 import type { ExamResult, Skill } from '../types';
 import { EXAMS, examTotal, getExam, type Exam, type ExamSection } from '../data/exams';
 import { useApp } from '../store';
@@ -52,6 +52,7 @@ function ExamKey({ exam }: { exam: Exam }) {
 const KIND_META: Record<Exam['kind'], { label: string; icon: ReactNode; tone: string }> = {
   diagnostic: { label: 'Diagnostic', icon: <ClipboardCheck />, tone: 'bg-sun-50 text-sun-700' },
   mock: { label: 'Reading & Writing', icon: <BookOpen />, tone: 'bg-navy-50 text-navy' },
+  writing: { label: 'Writing', icon: <PenLine />, tone: 'bg-mint-50 text-mint-700' },
   listening: { label: 'Listening', icon: <Headphones />, tone: 'bg-sky-100 text-sky-800' },
   speaking: { label: 'Speaking', icon: <Mic />, tone: 'bg-coral-50 text-coral-700' },
 };
@@ -78,7 +79,7 @@ function currentClassWeek(): number {
 export function ExamsPage() {
   const { learner: s } = useLearner();
   const [week, setWeek] = useState(currentClassWeek);
-  const groups: Exam['kind'][] = ['diagnostic', 'mock', 'listening', 'speaking'];
+  const groups: Exam['kind'][] = ['diagnostic', 'mock', 'writing', 'listening', 'speaking'];
   return (
     <div className="space-y-7">
       <PageHeader title="Exams" ar="الاختبارات" sub="Timed A1 practice in the ELEM exam format. Results by skill." icon={<ClipboardCheck />} />

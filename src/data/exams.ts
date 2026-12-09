@@ -4,6 +4,7 @@ import { IATC, getUnitData } from './content';
 import { MODULES } from './modules';
 import { SPEAKING_PART1, SPEAKING_SRC } from './speaking';
 import { WRITING_MAX } from './writingRubric';
+import { WRITING_BANK, WRITING_BANK_SRC } from './writingBank';
 
 export interface ExamQuestion {
   q: string;
@@ -28,7 +29,7 @@ export interface ExamSection {
 export interface Exam {
   id: string;
   title: string;
-  kind: 'mock' | 'listening' | 'diagnostic' | 'speaking';
+  kind: 'mock' | 'writing' | 'listening' | 'diagnostic' | 'speaking';
   description: string;
   minutes: number;
   sections: ExamSection[];
@@ -154,7 +155,21 @@ function speakingExam(): Exam {
   };
 }
 
-export const EXAMS: Exam[] = [diagnostic(), ...IATC.mocks.map(mockExam), ...IATC.listeningExams.map(listeningExam), speakingExam()];
+// One timed writing exam per question in the A1 Writing Question Bank (25 words, three points, 10 minutes).
+function writingBankExam(w: (typeof WRITING_BANK)[number]): Exam {
+  return {
+    id: `wb-q${w.n}`, kind: 'writing', minutes: 10, src: WRITING_BANK_SRC,
+    title: `Writing ${w.n}: ${w.title}`,
+    description: 'Write 25 words. Answer all three points. Use capital letters and full stops. Marked out of 15 (A1 writing rubric).',
+    sections: [{
+      id: 'w', title: `Writing — ${w.title}`, skill: 'writing', kind: 'write',
+      instructions: 'Write 25 words. Answer all three points. Use capital letters and full stops.', instructionsAr: 'اكتب ٢٥ كلمة. أجب عن النقاط الثلاث. استخدم الحروف الكبيرة والنقطة في نهاية الجملة.',
+      items: [], write: { title: w.title, prompt: w.prompt, bullets: w.bullets, model: w.model },
+    }],
+  };
+}
+
+export const EXAMS: Exam[] = [diagnostic(), ...IATC.mocks.map(mockExam), ...WRITING_BANK.map(writingBankExam), ...IATC.listeningExams.map(listeningExam), speakingExam()];
 export const getExam = (id: string) => EXAMS.find((e) => e.id === id);
 
 export const examTotal = (e: Exam) => e.sections.reduce((t, s) => t + (s.kind === 'write' ? WRITING_MAX : s.kind === 'speak' ? s.items.length * 2 : s.items.length), 0);
