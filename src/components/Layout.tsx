@@ -6,12 +6,13 @@ import {
   Home, Route, BookOpen, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare,
 } from 'lucide-react';
 import { useSyncState } from '../hooks/useOnlineSync';
-import { Cloud, CloudOff, RefreshCw, UserRound } from 'lucide-react';
+import { Cloud, CloudOff, PenLine, RefreshCw, UserRound } from 'lucide-react';
 import { ViewAsStudentBanner, useViewAsStudent } from './StaffPreview';
 import { useApp } from '../store';
 import { Logo, LogoMark } from './Logo';
 import { Avatar } from './Avatar';
 import { ErrorBoundary } from './ErrorBoundary';
+import { A2_PATHS, useCourse } from '../hooks/useCourse';
 
 export const NAV = [
   { to: '/', label: 'Home', ar: 'الرئيسية', icon: Home, end: true },
@@ -30,13 +31,25 @@ export const NAV = [
   { to: '/classroom', label: 'Classroom Mode', ar: 'وضع الفصل', icon: Presentation, teacher: true },
 ];
 
-function NavItem({ item, onClick }: { item: (typeof NAV)[number]; onClick?: () => void }) {
+type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string };
+
+/** The menu for the chosen level: in A2 every learning page opens its A2 version, and Writing is added. */
+function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
+  if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
+  return items.flatMap((n) => {
+    const entry: NavEntry = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening exams' : n.label, end: n.to === '/lessons' ? false : n.end };
+    // A2 has its own Writing page (Parts 6 and 7 of every lesson), after Reading
+    return n.to === '/reading' ? [entry, { to: '/a2/writing', key: '/a2/writing', label: 'Writing', ar: 'الكتابة', icon: PenLine }] : [entry];
+  });
+}
+
+function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
   const { data } = useApp();
   const Icon = item.icon;
   return (
     <NavLink
       to={item.to}
-      end={item.end}
+      end={item.to === '/a2' ? true : item.end}
       onClick={onClick}
       className={({ isActive }) =>
         `flex min-h-[48px] items-center gap-3 rounded-2xl px-4 font-semibold transition ${isActive ? 'bg-white text-navy shadow-card' : 'text-navy-100 hover:bg-white/10 hover:text-white'}`
@@ -54,11 +67,25 @@ export function Layout({ children }: { children: ReactNode }) {
   const [more, setMore] = useState(false);
   const nav = useNavigate();
   const loc = useLocation();
-  const items = NAV.filter((n) => !n.teacher || isTeacher);
+  const [course, setCourse] = useCourse();
+  const items = navFor(course, NAV.filter((n) => !n.teacher || isTeacher));
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [loc.pathname]);
-  const mobileMain = items.filter((n) => ['/', '/learning', '/lessons', '/vocabulary', '/grammar', '/reading'].includes(n.to));
+  const mobileMain = items.filter((n) => ['/', '/learning', '/lessons', '/vocabulary', course === 'A2' ? '/speaking' : '/grammar', course === 'A2' ? '/exams' : '/reading'].includes(n.key ?? n.to));
+  const switchCourse = (c: 'A1' | 'A2') => {
+    if (c === course) return;
+    setCourse(c);
+    // stay on the same kind of page in the other course
+    if (c === 'A2') {
+      const from = Object.keys(A2_PATHS).find((k) => loc.pathname.startsWith(k));
+      if (from) nav(A2_PATHS[from]);
+    } else if (loc.pathname.startsWith('/a2')) {
+      const back = Object.entries(A2_PATHS).find(([, a2]) => a2 !== '/a2' && loc.pathname.startsWith(a2));
+      nav(back ? back[0] : '/lessons');
+    }
+  };
+
   const viewAs = useViewAsStudent();
   const signOut = () => {
     // a teacher on the online version also leaves their staff sign-in
@@ -73,7 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-navy px-4 py-5 lg:flex">
-        <div className="mb-6 px-2"><Logo size={44} white /></div>
+        <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 Key Practice' : undefined} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
           {items.map((n) => <NavItem key={n.to} item={n} />)}
         </nav>
@@ -99,8 +126,15 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-navy-100/60 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
-          <div className="min-w-0 lg:hidden"><Logo size={30} /></div>
+          <div className="min-w-0 lg:hidden"><Logo size={30} subtitleText={course === 'A2' ? 'A2 Key Practice' : undefined} /></div>
           <div className="flex-1" />
+          <div className="flex items-center rounded-2xl bg-navy-50 p-1" role="group" aria-label="Level">
+            {(['A1', 'A2'] as const).map((c) => (
+              <button key={c} onClick={() => switchCourse(c)} aria-pressed={course === c}
+                className={`min-h-[36px] rounded-xl px-3 font-bold transition ${course === c ? 'bg-navy text-white shadow-card' : 'text-navy hover:bg-white'}`}
+                title={c === 'A1' ? 'A1 course (Units 1–14)' : 'A2 course: KET practice (Units 1–14)'}>{c}</button>
+            ))}
+          </div>
           {me && <SyncChip />}
           <button
             onClick={() => update((d) => { d.settings.arabic = !d.settings.arabic; })}
@@ -140,9 +174,9 @@ export function Layout({ children }: { children: ReactNode }) {
         {mobileMain.map((n) => {
           const Icon = n.icon;
           return (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold sm:text-xs ${isActive ? 'text-coral-700' : 'text-navy-400'}`}>
+            <NavLink key={n.to} to={n.to} end={n.to === '/a2' ? true : n.end} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold sm:text-xs ${isActive ? 'text-coral-700' : 'text-navy-400'}`}>
               <Icon size={22} aria-hidden="true" />
-              {n.label.replace('My ', '')}
+              {n.label.replace('My ', '').replace('Listening exams', 'Listening')}
             </NavLink>
           );
         })}

@@ -211,7 +211,13 @@ export function Speak({ activity, onDone }: ActivityProps<'speak'>) {
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="rounded-3xl border-2 border-navy-100 p-5">
           <h3 className="mb-2 text-xl font-bold text-navy">Say these things:</h3>
-          <ol className="space-y-2">{t.steps.map((s, k) => <li key={k} className="flex gap-3 text-lg text-navy"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-coral text-white">{k + 1}</span>{s}</li>)}</ol>
+          <ol className="space-y-2">{t.steps.map((s, k) => (
+            <li key={k} className="flex items-start gap-3 text-lg text-navy">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-coral text-white">{k + 1}</span>
+              <span className="flex-1">{s}</span>
+              {t.examiner && <AudioButton text={s} speaker={t.examiner} size="sm" label={`Listen: ${s}`} />}
+            </li>
+          ))}</ol>
         </div>
         <div className="rounded-3xl bg-sky-50 p-5">
           <h3 className="mb-2 text-xl font-bold text-navy">Useful language</h3>
@@ -293,6 +299,16 @@ export function WritingBox({ task, source, onSubmitted }: { task: WritingTask; s
         <h3 className="text-xl font-bold text-navy">‘{task.title}’</h3>
         <p className="text-lg text-navy">{task.prompt}</p>
         <ul className="mt-2 space-y-1">{task.bullets.map((b, k) => <li key={k} className="text-lg text-navy">✏️ {b}</li>)}</ul>
+        {task.images && (
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {task.images.map((src, k) => (
+              <figure key={src} className="overflow-hidden rounded-2xl border-2 border-navy-100 bg-white">
+                <img src={`${import.meta.env.BASE_URL}${src}`} alt={`Picture ${k + 1}${task.imageAlts?.[k] ? `: ${task.imageAlts[k]}` : ''}`} className="aspect-square w-full object-contain" loading="lazy" />
+                <figcaption className="py-1 text-center font-bold text-navy">{k + 1}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
       {task.frame && !sent && (
         <div className="mb-3 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50 px-4 py-3">

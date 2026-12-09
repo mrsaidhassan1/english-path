@@ -4,6 +4,7 @@ import { ErrorFix, Gap, Mcq, Order, PictureChoice, Reading } from './quiz';
 import { DialogueBuild, Match, Sort } from './interactive';
 import { Flashcards, Grammar, ListenRepeat, Speak, VideoStep, Watch, Write } from './media';
 import { Listening } from './listening';
+import { KetChoice, KetListening, KetOpen, KetPeople, WordList } from './ket';
 
 export type { ActivityResult, AnswerEvent };
 
@@ -28,6 +29,11 @@ export function ActivityView({ activity, onAnswer, onDone }: { activity: Activit
     case 'speak': return <Speak activity={activity} {...p} />;
     case 'write': return <Write activity={activity} {...p} />;
     case 'listening': return <Listening activity={activity} {...p} />;
+    case 'ketChoice': return <KetChoice activity={activity} {...p} />;
+    case 'ketPeople': return <KetPeople activity={activity} {...p} />;
+    case 'ketOpen': return <KetOpen activity={activity} {...p} />;
+    case 'ketListening': return <KetListening activity={activity} {...p} />;
+    case 'wordList': return <WordList activity={activity} {...p} />;
   }
 }
 
@@ -35,4 +41,5 @@ export const KIND_LABEL: Record<Activity['kind'], string> = {
   mcq: 'Multiple choice', gap: 'Gap-fill', order: 'Sentence order', error: 'Error correction', picture: 'Picture choice', reading: 'Reading',
   match: 'Matching', sort: 'Drag and drop', dialogue: 'Dialogue building', flashcards: 'Word cards', grammar: 'Grammar', watch: 'Dialogue',
   listen: 'Listen & repeat', speak: 'Speaking', write: 'Writing', listening: 'Listening', video: 'Watch the lesson video',
+  ketChoice: 'Multiple choice', ketPeople: 'Matching people', ketOpen: 'Open gap-fill', ketListening: 'Listening', wordList: 'Word cards',
 };

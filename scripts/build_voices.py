@@ -9,6 +9,11 @@ Reads   scripts/out/audio-requests.json
 Writes  public/audio/<id>.mp3                     (one short clip per line)
         src/data/generated/audio-manifest.json    (line key → clip, used by the player)
 Clips are cached, so re-running only records new or changed lines.
+
+A2 course (kept apart, so the A1 files never change):
+    node node_modules/vite-node/vite-node.mjs scripts/a2-audio-requests.ts
+    "...python.exe" scripts/build_voices.py a2
+reads scripts/out/a2-audio-requests.json, writes public/audio/a2/ and src/data/generated/a2-audio.json.
 """
 import hashlib
 import json
@@ -28,10 +33,12 @@ import numpy as np  # noqa: E402
 sys.stdout.reconfigure(encoding="utf-8")
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FFMPEG = r"C:\Program Files\OpenVox - Local Voice AI\resources\ffmpeg\ffmpeg.exe"
-REQS = os.path.join(APP, "scripts", "out", "audio-requests.json")
-OUT_DIR = os.path.join(APP, "public", "audio")
+A2 = len(sys.argv) > 1 and sys.argv[1] == "a2"
+REQS = os.path.join(APP, "scripts", "out", "a2-audio-requests.json" if A2 else "audio-requests.json")
+OUT_DIR = os.path.join(APP, "public", "audio", "a2") if A2 else os.path.join(APP, "public", "audio")
+PREFIX = "a2/" if A2 else ""  # manifest paths are relative to public/audio/
 CACHE = os.path.join(APP, "scripts", "out", "voice-cache")
-MANIFEST = os.path.join(APP, "src", "data", "generated", "audio-manifest.json")
+MANIFEST = os.path.join(APP, "src", "data", "generated", "a2-audio.json" if A2 else "audio-manifest.json")
 SR = 24000
 
 # ------------------------------------------------------------------ casting
@@ -157,7 +164,7 @@ def main():
         if not os.path.exists(path):
             to_mp3(synth(say, voice, speed), path)
             made += 1
-        manifest[r["key"]] = name
+        manifest[r["key"]] = PREFIX + name
         voices[voice] = voices.get(voice, 0) + 1
         if i % 100 == 0:
             print(f"  lines {i}/{len(singles)}")
@@ -171,7 +178,7 @@ def main():
         # An unchanged bundle (same name = same voices, speeds and texts) already has its file, and the
         # manifest from the last run has the time of every clip in it: no need to record it again.
         keys = [r["key"] for r, _, _, _ in parts]
-        if os.path.exists(path) and all(previous.get(k, "").startswith(name + "#") for k in keys):
+        if os.path.exists(path) and all(previous.get(k, "").startswith(PREFIX + name + "#") for k in keys):
             for r, v, _, _ in parts:
                 manifest[r["key"]] = previous[r["key"]]
                 voices[v] = voices.get(v, 0) + 1
@@ -192,11 +199,13 @@ def main():
                             "-codec:a", "libmp3lame", "-b:a", "48k", path], input=pcm, check=True)
             made += 1
         for key, a0, a1 in spans:
-            manifest[key] = f"{name}#{a0:.3f}-{a1:.3f}"
+            manifest[key] = f"{PREFIX}{name}#{a0:.3f}-{a1:.3f}"
         print(f"  bundle {bi}/{len(bundles)} {b}: {len(parts)} clips", flush=True)
+        if A2 and bi % 20 == 0:  # long run: save progress so far, so the app can use it already
+            json.dump(manifest, open(MANIFEST, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     # remove files no longer used
-    keep = {v.split("#")[0] for v in manifest.values()}
+    keep = {v.split("#")[0][len(PREFIX):] for v in manifest.values()}
     for f in os.listdir(OUT_DIR):
         if f.endswith(".mp3") and f not in keep:
             os.remove(os.path.join(OUT_DIR, f))

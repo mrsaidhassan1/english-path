@@ -1,5 +1,7 @@
 import { HomeScreenTip, RestoreCodeCard } from '../components/KeepSafe';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useCourse } from '../hooks/useCourse';
+import type { A2Status } from '../data/a2';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Flame, Layers, Mic, ClipboardCheck, LibraryBig, MessagesSquare, Presentation, LayoutDashboard, Users, Sparkles } from 'lucide-react';
 import { useApp } from '../store';
@@ -29,8 +31,21 @@ function Tile({ to, icon, title, ar, text, tone }: { to: string; icon: ReactNode
 export default function Home() {
   const { data, isTeacher, cls, students } = useApp();
   const { learner, preview } = useLearner();
-  const recs = recommend(learner, data.assignments);
-  const msg = todayMessage(learner, recs);
+  const a1recs = recommend(learner, data.assignments);
+  const [course] = useCourse();
+  const msg = course === 'A2'
+    ? { en: "Today, let's practise for A2 Key, one part at a time.", ar: 'اليوم نتدرب على المستوى A2 جزءًا بعد جزء.' }
+    : todayMessage(learner, a1recs);
+  // In the A2 course the next step comes from the A2 data, which loads only when A2 is chosen.
+  const [a2, setA2] = useState<A2Status | null>(null);
+  useEffect(() => {
+    if (course !== 'A2') return;
+    let live = true;
+    import('../data/a2').then((m) => { if (live) setA2(m.a2Status(learner.lessons)); });
+    return () => { live = false; };
+  }, [course, learner.lessons]);
+  const inA2 = course === 'A2' && !!a2;
+  const recs = course === 'A2' ? (a2?.next ? [a2.next] : []) : a1recs;
   const m = currentModule(learner);
   const mp = moduleProgress(learner, m);
 
@@ -43,7 +58,7 @@ export default function Home() {
         <div className="relative max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="rounded-2xl bg-white p-2"><LogoMark size={44} /></span>
-            <span className="leading-tight"><span className="block text-lg font-semibold text-sky">{APP_NAME}</span><span className="block text-xs font-semibold uppercase tracking-wider text-navy-100">{APP_SUBTITLE}</span></span>
+            <span className="leading-tight"><span className="block text-lg font-semibold text-sky">{APP_NAME}</span><span className="block text-xs font-semibold uppercase tracking-wider text-navy-100">{course === 'A2' ? 'A2 Key Practice' : APP_SUBTITLE}</span></span>
           </div>
           {preview && isTeacher ? (
             <>
@@ -82,14 +97,16 @@ export default function Home() {
             <div><div className="text-sm font-semibold text-navy-400">Streak</div><div className="text-2xl font-bold text-navy">{learner.streak.count} day{learner.streak.count === 1 ? '' : 's'}</div></div>
           </Card>
           <Card className="flex items-center gap-4">
-            <ProgressRing pct={overallProgress(learner)} size={64} stroke={7} textClass="text-sm" />
-            <div><div className="text-sm font-semibold text-navy-400">Course</div><div className="text-lg font-bold text-navy">Unit {m.n}: {mp.done}/{mp.total}</div></div>
+            <ProgressRing pct={inA2 ? a2.pct : overallProgress(learner)} size={64} stroke={7} textClass="text-sm" />
+            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'A2 course' : 'Course'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
           </Card>
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Tile to={`/lessons/${m.id}`} icon={<ModuleIcon name={m.icon} size={28} />} title={`Unit ${m.n}`} ar={m.titleAr} text={m.title} tone="bg-navy text-white" />
+        {inA2
+          ? <Tile to={`/a2/${a2.unit.id}`} icon={<span className="text-xl font-bold">A2</span>} title={`A2 Unit ${a2.unit.n}`} ar={`الوحدة ${a2.unit.n}`} text={a2.unit.title} tone="bg-navy text-white" />
+          : <Tile to={`/lessons/${m.id}`} icon={<ModuleIcon name={m.icon} size={28} />} title={`Unit ${m.n}`} ar={m.titleAr} text={m.title} tone="bg-navy text-white" />}
         <Tile to="/vocabulary?list=daily" icon={<Layers size={28} />} title="Daily 5 words" ar="خمس كلمات يومياً" text="Five new words. Two minutes." tone="bg-sky-100 text-sky-800" />
         <Tile to="/reading" icon={<LibraryBig size={28} />} title="Reading" ar="القراءة" text="15 short stories. Read and listen." tone="bg-navy-50 text-navy" />
         <Tile to="/conversations" icon={<MessagesSquare size={28} />} title="Conversations" ar="المحادثات" text="70 short chats. Listen and act them out." tone="bg-sun-50 text-sun-700" />

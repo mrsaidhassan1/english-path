@@ -6,7 +6,7 @@ import manifest from '../data/generated/audio-manifest.json';
 import { audioKey } from './audioKey';
 import { stripMarkup } from './text';
 
-const CLIPS = manifest as Record<string, string>;
+const CLIPS: Record<string, string> = { ...(manifest as Record<string, string>) };
 const BY_TEXT = new Map<string, string>();
 for (const [key, file] of Object.entries(CLIPS)) {
   const text = key.slice(key.indexOf('|') + 1);
@@ -14,6 +14,15 @@ for (const [key, file] of Object.entries(CLIPS)) {
 }
 const BASE = `${import.meta.env.BASE_URL}audio/`;
 const RECORDED_SPEED = 0.9; // the app's "normal" rate; recordings are already at a natural pace
+
+/** Recordings of a part of the app that loads later (the A2 course): added when that part opens. */
+export function addClips(more: Record<string, string>) {
+  for (const [key, file] of Object.entries(more)) {
+    CLIPS[key] = file;
+    const text = key.slice(key.indexOf('|') + 1);
+    if (!BY_TEXT.has(text)) BY_TEXT.set(text, file);
+  }
+}
 
 export const browserTts = () => typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
 export const hasRecordings = Object.keys(CLIPS).length > 0;

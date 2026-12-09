@@ -1,0 +1,3134 @@
+{
+ "units": [
+  {
+   "n": 1,
+   "g": "G15",
+   "title": "Present Continuous",
+   "ar": "المضارع المستمر",
+   "sub": "am / is / are + verb-ing • now • at the moment",
+   "head": [
+    "Subject",
+    "Affirmative (+)",
+    "Negative (−)",
+    "Question (?)"
+   ],
+   "rows": [
+    [
+     "I",
+     "I'm working.",
+     "I'm not working.",
+     "Am I working?"
+    ],
+    [
+     "He / She / It",
+     "She's working.",
+     "She isn't working.",
+     "Is she working?"
+    ],
+    [
+     "You / We / They",
+     "They're working.",
+     "They aren't working.",
+     "Are they working?"
+    ]
+   ],
+   "note": "Spelling: make → making • swim → swimming • lie → lying",
+   "uses": [
+    [
+     "now",
+     "am / is / are + -ing",
+     "I'm writing this email from the library."
+    ],
+    [
+     "this week",
+     "a temporary activity",
+     "We're staying with my uncle this week."
+    ],
+    [
+     "compare",
+     "usually + present simple",
+     "I usually walk, but today I'm driving."
+    ],
+    [
+     "no -ing",
+     "like • want • know • need",
+     "I want tea. (not I'm wanting)"
+    ]
+   ],
+   "watch": [
+    [
+     "I am go now.",
+     "I am going now."
+    ],
+    [
+     "She working at the moment.",
+     "She is working at the moment."
+    ],
+    [
+     "I'm wanting a coffee.",
+     "I want a coffee."
+    ]
+   ],
+   "p4": {
+    "title": "A message from the library",
+    "text": "Hi Omar, I'm (1) ______ this email from the library. It's very quiet because everyone is (2) ______. My brother is here too. He (3) ______ his homework at the moment. Outside, it (4) ______ raining, so we are staying here. Every Friday we (5) ______ to the park, but today we can't. What (6) ______ you doing now?",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "write",
+       "writing",
+       "writes"
+      ],
+      "ans": 1,
+      "why": "I'm + -ing"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "study",
+       "studies",
+       "studying"
+      ],
+      "ans": 2,
+      "why": "is + -ing"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "is doing",
+       "does",
+       "do"
+      ],
+      "ans": 0,
+      "why": "at the moment → present continuous"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "are",
+       "is",
+       "am"
+      ],
+      "ans": 1,
+      "why": "it is raining"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "are going",
+       "go",
+       "goes"
+      ],
+      "ans": 1,
+      "why": "every Friday = habit → present simple"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "is",
+       "do",
+       "are"
+      ],
+      "ans": 2,
+      "why": "What are you doing?"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Postcard from Abha",
+    "text": "Dear Grandma,\nWe are on holiday in Abha and we (7) ______ having a great time. At the moment Dad (8) ______ sitting in the garden. My sisters are helping Mum in the kitchen. They're making (9) ______ cake. I'm not going out today (10) ______ I'm tired. (11) ______ you enjoying the cool weather in Taif? It (12) ______ not raining here, so we can go to the park later.\nLove, Maha",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "are"
+      ],
+      "why": "we are + -ing"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "is"
+      ],
+      "why": "Dad is + -ing"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "a"
+      ],
+      "why": "a + singular countable noun"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "because"
+      ],
+      "why": "reason → because"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "Are"
+      ],
+      "why": "question: Are you + -ing?"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "is"
+      ],
+      "why": "It is not raining"
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "g": "G16",
+   "title": "Superlatives",
+   "ar": "صيغة التفضيل العليا",
+   "sub": "the -est • the most … • the best / the worst",
+   "head": [
+    "Adjective",
+    "Rule",
+    "Comparative",
+    "Superlative"
+   ],
+   "rows": [
+    [
+     "tall",
+     "short: + -est",
+     "taller",
+     "the tallest"
+    ],
+    [
+     "big • easy",
+     "double / y → i",
+     "bigger • easier",
+     "the biggest • the easiest"
+    ],
+    [
+     "expensive",
+     "long: the most",
+     "more expensive",
+     "the most expensive"
+    ],
+    [
+     "good • bad • far",
+     "irregular",
+     "better • worse • farther",
+     "the best • the worst • the farthest"
+    ]
+   ],
+   "note": "the + superlative + in (a place / group) • of (a number / time): the tallest in the class • the best of the three",
+   "uses": [
+    [
+     "place",
+     "the …-est + in",
+     "the biggest market in the area"
+    ],
+    [
+     "group",
+     "the … of all / of the three",
+     "the youngest of all the children"
+    ],
+    [
+     "one of",
+     "one of the + -est + plural noun",
+     "one of the oldest buildings"
+    ],
+    [
+     "experience",
+     "the best … I have ever …",
+     "the best food I have ever eaten"
+    ]
+   ],
+   "watch": [
+    [
+     "the most big",
+     "the biggest"
+    ],
+    [
+     "the better restaurant in town",
+     "the best restaurant in town"
+    ],
+    [
+     "one of the oldest building",
+     "one of the oldest buildings"
+    ]
+   ],
+   "p4": {
+    "title": "My town",
+    "text": "Al-Nakheel is a small town, but it has the (1) ______ market in the area. The (2) ______ fruit comes from the farms near the town. Summer is the (3) ______ time of the year — it's very hot! The (4) ______ restaurant in town is Abu Ali's: it's cheap and the food is excellent. The museum is the most interesting place (5) ______ the town. It is one of the oldest (6) ______ in the area.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "big",
+       "bigger",
+       "biggest"
+      ],
+      "ans": 2,
+      "why": "the + superlative"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "best",
+       "better",
+       "good"
+      ],
+      "ans": 0,
+      "why": "the best (good → best)"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "hot",
+       "hotter",
+       "hottest"
+      ],
+      "ans": 2,
+      "why": "the hottest (double t)"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "popular",
+       "more popular",
+       "most popular"
+      ],
+      "ans": 2,
+      "why": "long adjective → the most"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "of",
+       "in",
+       "at"
+      ],
+      "ans": 1,
+      "why": "superlative + in + place"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "building",
+       "buildings",
+       "the building"
+      ],
+      "ans": 1,
+      "why": "one of the + plural noun"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Email from the farm",
+    "text": "Hi Lama,\nWe're at my uncle's farm and it's (7) ______ quietest place in the world! My uncle has three horses. The black one is the (8) ______ expensive, but the small one is my favourite. My aunt is the best cook (9) ______ the family, and her bread is amazing. My cousin Reem is the youngest (10) ______ all the children. Today was (11) ______ of the best days of my holiday. We had the best food I have (12) ______ eaten!\nLove, Maha",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "the"
+      ],
+      "why": "the + superlative"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "most"
+      ],
+      "why": "the most + long adjective"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "in"
+      ],
+      "why": "in the family (group/place)"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "of"
+      ],
+      "why": "of all the children"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "one"
+      ],
+      "why": "one of the best days"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "ever"
+      ],
+      "why": "the best … I have ever …"
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "g": "G17",
+   "title": "much / many / a lot of",
+   "ar": "كثير / قليل للمعدود وغير المعدود",
+   "sub": "much • many • a lot of • a few • a little • How much / How many",
+   "head": [
+    "",
+    "Countable (eggs, shops)",
+    "Uncountable (rice, money)",
+    "Both"
+   ],
+   "rows": [
+    [
+     "a big amount",
+     "many",
+     "much",
+     "a lot of / lots of"
+    ],
+    [
+     "a small amount",
+     "a few",
+     "a little",
+     "some"
+    ],
+    [
+     "questions",
+     "How many …?",
+     "How much …?",
+     "Are there any / Is there any …?"
+    ]
+   ],
+   "note": "much and many are common in negatives and questions. In positive sentences, use a lot of: I have a lot of homework.",
+   "uses": [
+    [
+     "countable",
+     "many / a few",
+     "There are only a few eggs."
+    ],
+    [
+     "uncountable",
+     "much / a little",
+     "We haven't got much rice."
+    ],
+    [
+     "both",
+     "a lot of",
+     "a lot of tomatoes • a lot of bread"
+    ],
+    [
+     "questions",
+     "How much / How many",
+     "How much money do you need?"
+    ]
+   ],
+   "watch": [
+    [
+     "How many money?",
+     "How much money?"
+    ],
+    [
+     "There are a little eggs.",
+     "There are a few eggs."
+    ],
+    [
+     "I have much homework.",
+     "I have a lot of homework."
+    ]
+   ],
+   "p4": {
+    "title": "Dinner tonight",
+    "text": "Tonight my friends are coming for dinner, so I'm checking the kitchen. We haven't got (1) ______ rice, so I need to buy some. There are only (2) ______ eggs — three or four. How (3) ______ tomatoes do we need? We need a (4) ______ of tomatoes for the salad. There's (5) ______ sugar, but not much. We have (6) ______ bread, so I don't need to buy any.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "much",
+       "many",
+       "a few"
+      ],
+      "ans": 0,
+      "why": "rice is uncountable; negative → much"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "a little",
+       "a few",
+       "much"
+      ],
+      "ans": 1,
+      "why": "eggs are countable; small number → a few"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "much",
+       "many",
+       "lot"
+      ],
+      "ans": 1,
+      "why": "tomatoes are countable → How many"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "lot",
+       "many",
+       "much"
+      ],
+      "ans": 0,
+      "why": "a lot of + plural"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "a few",
+       "many",
+       "a little"
+      ],
+      "ans": 2,
+      "why": "sugar is uncountable; small amount → a little"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "a lot of",
+       "many",
+       "a few"
+      ],
+      "ans": 0,
+      "why": "bread is uncountable; a lot of"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Shopping on Saturday",
+    "text": "Hi Fahad,\nI'm going shopping on Saturday. How (7) ______ money do you think I need? I don't want to spend too (8) ______. There are a (9) ______ of good shops in the new mall, and there are a (10) ______ nice cafés too — maybe three. I haven't got (11) ______ time on Saturday morning, so let's meet at 4 pm. How (12) ______ friends are coming with you?\nNasser",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "much"
+      ],
+      "why": "money is uncountable"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "much"
+      ],
+      "why": "too much (money)"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "lot"
+      ],
+      "why": "a lot of"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "few"
+      ],
+      "why": "a few + plural (three cafés)"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "much",
+       "any"
+      ],
+      "why": "time is uncountable; negative"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "many"
+      ],
+      "why": "friends are countable"
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "g": "G18",
+   "title": "Future: going to / will",
+   "ar": "المستقبل: going to / will",
+   "sub": "going to for plans • will for predictions, offers and promises",
+   "head": [
+    "",
+    "Affirmative (+)",
+    "Negative (−)",
+    "Question (?)"
+   ],
+   "rows": [
+    [
+     "going to",
+     "I'm going to visit Al-Ula.",
+     "He isn't going to come.",
+     "Are you going to stay?"
+    ],
+    [
+     "will",
+     "It will be sunny.",
+     "She won't come.",
+     "Will you be free?"
+    ]
+   ],
+   "note": "going to = a plan I made before. will = I think / I'm sure, an offer, a promise, a quick decision.",
+   "uses": [
+    [
+     "plan",
+     "be going to + verb",
+     "Next weekend I'm going to visit my grandparents."
+    ],
+    [
+     "prediction",
+     "I think / I'm sure + will",
+     "I think it will be sunny."
+    ],
+    [
+     "offer",
+     "I'll …",
+     "The bags are heavy. — I'll help you."
+    ],
+    [
+     "promise",
+     "I will / I won't …",
+     "I promise I won't be late."
+    ]
+   ],
+   "watch": [
+    [
+     "I will to help you.",
+     "I will help you."
+    ],
+    [
+     "I going to visit him.",
+     "I'm going to visit him."
+    ],
+    [
+     "Tomorrow I visit my aunt.",
+     "Tomorrow I'm going to visit my aunt."
+    ]
+   ],
+   "p4": {
+    "title": "A weekend in Al-Ula",
+    "text": "Next weekend I (1) ______ going to visit my grandparents in Al-Ula. My brother (2) ______ come because he has exams. I think it (3) ______ be sunny all weekend. My mother said, 'The bags are heavy!' and I said, 'Don't worry, I (4) ______ help you.' We are going (5) ______ stay for three days. I'm sure we (6) ______ have a great time.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "am",
+       "will",
+       "going"
+      ],
+      "ans": 0,
+      "why": "I am going to (plan)"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "won't",
+       "isn't",
+       "doesn't"
+      ],
+      "ans": 0,
+      "why": "won't + verb (isn't needs going to)"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "is",
+       "will",
+       "going"
+      ],
+      "ans": 1,
+      "why": "I think + will (prediction)"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "will",
+       "am going",
+       "going"
+      ],
+      "ans": 0,
+      "why": "offer → will"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "to",
+       "for",
+       "at"
+      ],
+      "ans": 0,
+      "why": "going to + verb"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "are",
+       "will",
+       "going"
+      ],
+      "ans": 1,
+      "why": "I'm sure + will (prediction)"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Summer plans",
+    "text": "Hi Khalid,\nWhat are you (7) ______ to do this summer? I'm going (8) ______ learn to swim. My dad says he (9) ______ teach me. I don't think it (10) ______ be easy! (11) ______ you be free in July? Let's meet then. I promise I (12) ______ be late this time!\nYour friend,\nSultan",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "going"
+      ],
+      "why": "are you going to (plan)"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "to"
+      ],
+      "why": "going to + verb"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "will"
+      ],
+      "why": "he will (promise / offer)"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "will"
+      ],
+      "why": "I don't think … will"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "Will"
+      ],
+      "why": "Will you be …? (question)"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "won't"
+      ],
+      "why": "promise + won't (negative)"
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "g": "G19",
+   "title": "Imperatives + must / mustn't / have to",
+   "ar": "الأمر + الإلزام والمنع",
+   "sub": "Open … / Don't … • must • mustn't • have to • don't have to",
+   "head": [
+    "Form",
+    "Meaning",
+    "Example",
+    "Past"
+   ],
+   "rows": [
+    [
+     "Verb / Don't + verb",
+     "an instruction",
+     "Be quiet. Don't run.",
+     "—"
+    ],
+    [
+     "must + verb",
+     "a rule / it is necessary",
+     "You must arrive by 7:30.",
+     "had to"
+    ],
+    [
+     "mustn't + verb",
+     "NOT allowed",
+     "You mustn't use phones.",
+     "couldn't"
+    ],
+    [
+     "have to / has to",
+     "it is necessary",
+     "I have to work today.",
+     "had to"
+    ],
+    [
+     "don't have to",
+     "NOT necessary (you can choose)",
+     "You don't have to wear a uniform.",
+     "didn't have to"
+    ]
+   ],
+   "note": "mustn't = Don't do it!   don't have to = It's OK. You can, but it isn't necessary.",
+   "uses": [
+    [
+     "instruction",
+     "Verb … / Don't …",
+     "Don't forget your ID card."
+    ],
+    [
+     "rule",
+     "must / mustn't",
+     "You mustn't use your phone in the exam."
+    ],
+    [
+     "necessary",
+     "have to / has to",
+     "She has to get up at six."
+    ],
+    [
+     "past",
+     "had to",
+     "Yesterday I had to stay late."
+    ]
+   ],
+   "watch": [
+    [
+     "You must to arrive early.",
+     "You must arrive early."
+    ],
+    [
+     "He have to work.",
+     "He has to work."
+    ],
+    [
+     "Yesterday I must stay late.",
+     "Yesterday I had to stay late."
+    ]
+   ],
+   "p4": {
+    "title": "College rules",
+    "text": "Students (1) ______ arrive before 7:30 every morning. You (2) ______ use your phone in the exam room. (3) ______ forget your ID card! Students don't (4) ______ wear a uniform on Thursdays. Yesterday I (5) ______ to stay late for a meeting with my teacher. (6) ______ quiet in the library, please.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "must",
+       "mustn't",
+       "don't"
+      ],
+      "ans": 0,
+      "why": "rule → must"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "have to",
+       "mustn't",
+       "don't have"
+      ],
+      "ans": 1,
+      "why": "not allowed → mustn't"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "Not",
+       "Don't",
+       "No"
+      ],
+      "ans": 1,
+      "why": "negative imperative → Don't"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "must",
+       "have to",
+       "need"
+      ],
+      "ans": 1,
+      "why": "don't have to = not necessary"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "must",
+       "had",
+       "have"
+      ],
+      "ans": 1,
+      "why": "past → had to"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "Be",
+       "Is",
+       "Are"
+      ],
+      "ans": 0,
+      "why": "imperative of be → Be"
+     }
+    ]
+   },
+   "p5": {
+    "title": "The class trip",
+    "text": "Hi Ali,\nHere's some information about tomorrow's trip. We (7) ______ to be at the bus at 8 o'clock. (8) ______ be late! You don't (9) ______ to bring money because the museum is free. You (10) ______ take photos inside the museum — it isn't allowed. Last year we (11) ______ to wait an hour for the bus! (12) ______ your water bottle with you because it will be hot.\nMr Hamad",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "have"
+      ],
+      "why": "have to (necessary)"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "Don't"
+      ],
+      "why": "negative imperative"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "have",
+       "need"
+      ],
+      "why": "don't have to = not necessary"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "mustn't",
+       "can't"
+      ],
+      "why": "not allowed → mustn't"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "had"
+      ],
+      "why": "past → had to"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "Take",
+       "Bring"
+      ],
+      "why": "imperative"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "g": "G20",
+   "title": "Linking Words + Object Pronouns",
+   "ar": "أدوات الربط وضمائر المفعول",
+   "sub": "and • but • so • because • first • then • after that • finally • me / him / them",
+   "head": [
+    "Subject",
+    "Object",
+    "Linker",
+    "Job"
+   ],
+   "rows": [
+    [
+     "I • you",
+     "me • you",
+     "and • but • or",
+     "add • contrast • choice"
+    ],
+    [
+     "he • she • it",
+     "him • her • it",
+     "because • so",
+     "reason • result"
+    ],
+    [
+     "we • they",
+     "us • them",
+     "first • then • after that • finally",
+     "order a story"
+    ]
+   ],
+   "note": "Object pronouns come after a verb or a preposition: I called him. Come with us.",
+   "uses": [
+    [
+     "reason",
+     "… because + reason",
+     "He loves elephants because they are friendly."
+    ],
+    [
+     "result",
+     "…, so + result",
+     "It was hot, so we bought cold drinks."
+    ],
+    [
+     "contrast",
+     "…, but …",
+     "He was tired, but he came anyway."
+    ],
+    [
+     "order",
+     "First … Then … After that … Finally …",
+     "First, I cleaned my room."
+    ]
+   ],
+   "watch": [
+    [
+     "I called he.",
+     "I called him."
+    ],
+    [
+     "Because it was hot. We stayed home.",
+     "Because it was hot, we stayed home."
+    ],
+    [
+     "After, we went home.",
+     "After that, we went home."
+    ]
+   ],
+   "p4": {
+    "title": "A busy Friday",
+    "text": "Last Friday was busy. (1) ______, I cleaned my room. Then I called my friend Saad and asked (2) ______ to come to the park. He was tired, (3) ______ he came anyway. We played football for an hour. It was very hot, (4) ______ we bought some cold drinks. We sat under a tree (5) ______ we were tired. (6) ______ that, we went home.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "First",
+       "Then",
+       "But"
+      ],
+      "ans": 0,
+      "why": "start of a sequence → First"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "he",
+       "him",
+       "his"
+      ],
+      "ans": 1,
+      "why": "object pronoun after asked"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "so",
+       "because",
+       "but"
+      ],
+      "ans": 2,
+      "why": "contrast → but"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "because",
+       "so",
+       "or"
+      ],
+      "ans": 1,
+      "why": "result → so"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "so",
+       "because",
+       "but"
+      ],
+      "ans": 1,
+      "why": "reason → because"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "After",
+       "Then",
+       "Finally"
+      ],
+      "ans": 0,
+      "why": "After that = next"
+     }
+    ]
+   },
+   "p5": {
+    "title": "A day at the zoo",
+    "text": "Hi Dana,\nMy little brothers love animals, (7) ______ I took (8) ______ to the zoo on Saturday. We saw the lions first, (9) ______ then we visited the elephants. My brother Yousef loves elephants (10) ______ they are big and friendly. Later, Mum called. She wanted to speak to (11) ______, so I gave the phone to Yousef, but he didn't want to talk to (12) ______!\nLove, Reem",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "so"
+      ],
+      "why": "result → so"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "them"
+      ],
+      "why": "object of took (my brothers) → them"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "and"
+      ],
+      "why": "and then"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "because"
+      ],
+      "why": "reason → because"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "me"
+      ],
+      "why": "object pronoun (speak to me)"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "her"
+      ],
+      "why": "object pronoun for Mum"
+     }
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "g": "G21",
+   "title": "should / shouldn't + need to",
+   "ar": "النصيحة والحاجة",
+   "sub": "You should … • You shouldn't … • need to / don't need to",
+   "head": [
+    "",
+    "Affirmative (+)",
+    "Negative (−)",
+    "Question (?)"
+   ],
+   "rows": [
+    [
+     "should",
+     "You should rest.",
+     "You shouldn't go out.",
+     "What should I do?"
+    ],
+    [
+     "need to",
+     "You need to drink water.",
+     "You don't need to see a doctor.",
+     "Do I need to bring a pen?"
+    ]
+   ],
+   "note": "should + verb (no to).   need to + verb.   Strength: should (advice) < have to / must (necessary).",
+   "uses": [
+    [
+     "advice",
+     "should / shouldn't + verb",
+     "You should stay in bed."
+    ],
+    [
+     "ask",
+     "What should I …? / Should I …?",
+     "What should I bring?"
+    ],
+    [
+     "necessary",
+     "need to + verb",
+     "You need to drink a lot of water."
+    ],
+    [
+     "not necessary",
+     "don't need to + verb",
+     "You don't need to buy new books."
+    ]
+   ],
+   "watch": [
+    [
+     "You should to rest.",
+     "You should rest."
+    ],
+    [
+     "You don't should go.",
+     "You shouldn't go."
+    ],
+    [
+     "You need drink water.",
+     "You need to drink water."
+    ]
+   ],
+   "p4": {
+    "title": "Get well soon",
+    "text": "Dear Ahmed, I'm sorry you have a cold. You (1) ______ stay in bed today. You (2) ______ go to college — you might give the cold to your friends! You (3) ______ to drink a lot of water. You don't (4) ______ to see a doctor because it's only a cold. What (5) ______ I bring you? I think you (6) ______ take some medicine too.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "should",
+       "shouldn't",
+       "don't"
+      ],
+      "ans": 0,
+      "why": "advice → should"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "should",
+       "shouldn't",
+       "need"
+      ],
+      "ans": 1,
+      "why": "negative advice → shouldn't"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "should",
+       "must",
+       "need"
+      ],
+      "ans": 2,
+      "why": "need to + verb"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "need",
+       "should",
+       "must"
+      ],
+      "ans": 0,
+      "why": "don't need to = not necessary"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "should",
+       "need",
+       "am"
+      ],
+      "ans": 0,
+      "why": "What should I …? (ask for advice)"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "need",
+       "should",
+       "have"
+      ],
+      "ans": 1,
+      "why": "should + verb (no to)"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Learning English",
+    "text": "Hi Sami,\nThanks for your email. You asked me what you (7) ______ do to improve your English. I think you should (8) ______ English books every day. You (9) ______ also watch films in English. You shouldn't (10) ______ worried about mistakes. You don't (11) ______ to buy expensive books — the library has a lot. (12) ______ you need help, call me.\nBest wishes,\nAdel",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "should"
+      ],
+      "why": "what should I do"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "read"
+      ],
+      "why": "should + verb"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "should",
+       "could",
+       "can"
+      ],
+      "why": "advice"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "be"
+      ],
+      "why": "shouldn't be + adjective"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "need",
+       "have"
+      ],
+      "why": "don't need to (not necessary)"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "If"
+      ],
+      "why": "If + present"
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "g": "G22",
+   "title": "Past Continuous",
+   "ar": "الماضي المستمر",
+   "sub": "was / were + verb-ing • when • while",
+   "head": [
+    "Subject",
+    "Affirmative (+)",
+    "Negative (−)",
+    "Question (?)"
+   ],
+   "rows": [
+    [
+     "I / He / She / It",
+     "I was working.",
+     "He wasn't working.",
+     "Was she working?"
+    ],
+    [
+     "You / We / They",
+     "We were working.",
+     "They weren't working.",
+     "Were you working?"
+    ]
+   ],
+   "note": "Long action (past continuous) + when + short action (past simple): I was walking home when it started to rain.",
+   "uses": [
+    [
+     "in progress",
+     "at + time + was / were + -ing",
+     "At eight o'clock, I was studying."
+    ],
+    [
+     "interrupted",
+     "past continuous + when + past simple",
+     "I was cooking when the phone rang."
+    ],
+    [
+     "together",
+     "while + past continuous",
+     "While I was cooking, she was reading."
+    ],
+    [
+     "background",
+     "set the scene in a story",
+     "It was raining and people were running."
+    ]
+   ],
+   "watch": [
+    [
+     "I was study.",
+     "I was studying."
+    ],
+    [
+     "They was playing.",
+     "They were playing."
+    ],
+    [
+     "Did you watching?",
+     "Were you watching?"
+    ]
+   ],
+   "p4": {
+    "title": "What I saw yesterday",
+    "text": "Yesterday I (1) ______ walking home from college when I saw something strange. Two cars (2) ______ waiting at the traffic lights. A small boy was (3) ______ the road alone. While he (4) ______ crossing, a car suddenly stopped. A police officer (5) ______ quickly and helped the boy. I (6) ______ thinking about it all evening.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "was",
+       "were",
+       "am"
+      ],
+      "ans": 0,
+      "why": "I was + -ing"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "was",
+       "were",
+       "are"
+      ],
+      "ans": 1,
+      "why": "cars (plural) → were"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "cross",
+       "crossing",
+       "crossed"
+      ],
+      "ans": 1,
+      "why": "was + -ing"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "is",
+       "were",
+       "was"
+      ],
+      "ans": 2,
+      "why": "he was + -ing"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "arrived",
+       "were arriving",
+       "arrive"
+      ],
+      "ans": 0,
+      "why": "short finished action → past simple"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "was",
+       "were",
+       "did"
+      ],
+      "ans": 0,
+      "why": "I was thinking (long action)"
+     }
+    ]
+   },
+   "p5": {
+    "title": "The lights went out",
+    "text": "Hi Rana,\nGuess what happened last night! I was (7) ______ dinner when the lights went out. My father (8) ______ reading the newspaper and my brothers (9) ______ watching TV. (10) ______ we were looking for candles, my little sister started to cry. (11) ______ were you doing at eight o'clock? Was it dark in your street (12) ______?\nLove, Amal",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "cooking",
+       "making"
+      ],
+      "why": "was + -ing"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "was"
+      ],
+      "why": "my father was"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "were"
+      ],
+      "why": "my brothers were"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "While"
+      ],
+      "why": "while + past continuous"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "What"
+      ],
+      "why": "What were you doing?"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "too"
+      ],
+      "why": "too = also (end of a question)"
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "g": "G23",
+   "title": "Present Perfect 1: ever, never, just",
+   "ar": "المضارع التام: ever / never / just",
+   "sub": "have / has + past participle • experiences • been vs gone",
+   "head": [
+    "",
+    "Affirmative (+)",
+    "Negative (−)",
+    "Question (?)"
+   ],
+   "rows": [
+    [
+     "I / You / We / They",
+     "I have ('ve) visited Abha.",
+     "I haven't visited Abha.",
+     "Have you ever visited Abha?"
+    ],
+    [
+     "He / She / It",
+     "She has ('s) seen it.",
+     "She hasn't seen it.",
+     "Has she ever seen it?"
+    ]
+   ],
+   "note": "Irregular participles: be → been • see → seen • eat → eaten • write → written • go → gone • do → done",
+   "uses": [
+    [
+     "experience",
+     "Have you ever + participle?",
+     "Have you ever been to Al-Ula? — Yes, I have."
+    ],
+    [
+     "never",
+     "have never + participle",
+     "My brother has never been there."
+    ],
+    [
+     "just",
+     "have just + participle",
+     "I've just finished a great book."
+    ],
+    [
+     "been / gone",
+     "been = went and came back; gone = is there now",
+     "Ahmed isn't here — he has gone to Jeddah."
+    ]
+   ],
+   "watch": [
+    [
+     "I have went to Abha.",
+     "I have been to Abha."
+    ],
+    [
+     "Did you ever see snow?",
+     "Have you ever seen snow?"
+    ],
+    [
+     "He has never went there.",
+     "He has never been there."
+    ]
+   ],
+   "p4": {
+    "title": "Have you been to Al-Ula?",
+    "text": "Have you (1) ______ been to Al-Ula? I (2) ______ visited it twice. My brother has (3) ______ been there, but he wants to go next year. I have just (4) ______ a great book about it. Have you (5) ______ the old tombs? They are amazing. My friend Ahmed isn't here this week — he has (6) ______ to Al-Ula again!",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "ever",
+       "yet",
+       "since"
+      ],
+      "ans": 0,
+      "why": "Have you ever …? (experience)"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "has",
+       "have",
+       "am"
+      ],
+      "ans": 1,
+      "why": "I have + participle"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "ever",
+       "never",
+       "yet"
+      ],
+      "ans": 1,
+      "why": "never = at no time"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "finish",
+       "finishing",
+       "finished"
+      ],
+      "ans": 2,
+      "why": "have just + participle"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "see",
+       "saw",
+       "seen"
+      ],
+      "ans": 2,
+      "why": "have + past participle (seen)"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "been",
+       "gone",
+       "went"
+      ],
+      "ans": 1,
+      "why": "gone = he is there now"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Back from Abha",
+    "text": "Hi Noor,\nI've (7) ______ come back from Abha! Have you ever (8) ______ there? It's beautiful. I (9) ______ never seen so many green mountains. My sister (10) ______ visited Abha three times. I've (11) ______ eaten such delicious honey! (12) ______ you ever tried mountain honey?\nLove, Shahad",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "just"
+      ],
+      "why": "have just + participle (a moment ago)"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "been"
+      ],
+      "why": "Have you ever been …?"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "have"
+      ],
+      "why": "I have never"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "has"
+      ],
+      "why": "she has + participle"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "never"
+      ],
+      "why": "never (no experience before)"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "Have"
+      ],
+      "why": "Have you ever …?"
+     }
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "g": "G24",
+   "title": "Present Perfect 2: for, since, yet, already",
+   "ar": "المضارع التام: for / since / yet / already",
+   "sub": "How long …? • for / since • already / yet • vs past simple",
+   "head": [
+    "Word",
+    "Meaning",
+    "Position",
+    "Example"
+   ],
+   "rows": [
+    [
+     "for",
+     "a period of time",
+     "+ two months / five years",
+     "I've lived here for two months."
+    ],
+    [
+     "since",
+     "a starting point",
+     "+ 2019 / Monday / the summer",
+     "I've lived here since 2019."
+    ],
+    [
+     "already",
+     "sooner than expected",
+     "have already + participle",
+     "I've already finished."
+    ],
+    [
+     "yet",
+     "until now (− / ?)",
+     "end of the sentence",
+     "Have you finished yet? I haven't finished yet."
+    ]
+   ],
+   "note": "Past simple with a finished time (yesterday, last month, ago, in 2020): I moved here two months ago.",
+   "uses": [
+    [
+     "duration",
+     "How long have you + participle?",
+     "How long have you known Saleh?"
+    ],
+    [
+     "period / point",
+     "for five years • since 2019",
+     "I've worked here for five years."
+    ],
+    [
+     "already / yet",
+     "already (+) • yet (− / ?)",
+     "Have you done your homework yet?"
+    ],
+    [
+     "finished time",
+     "past simple + yesterday / ago",
+     "I went to Makkah last month."
+    ]
+   ],
+   "watch": [
+    [
+     "I live here since 2019.",
+     "I've lived here since 2019."
+    ],
+    [
+     "I have gone to Makkah last month.",
+     "I went to Makkah last month."
+    ],
+    [
+     "I've lived here since two years.",
+     "I've lived here for two years."
+    ]
+   ],
+   "p4": {
+    "title": "Life in Riyadh",
+    "text": "I have lived in Riyadh (1) ______ 2019. My father has worked at the hospital (2) ______ five years. 'Have you finished your homework (3) ______?' 'Yes, I've (4) ______ finished it — I did it this morning.' Last month I (5) ______ to Makkah with my family. How long (6) ______ you known your best friend?",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "for",
+       "since",
+       "ago"
+      ],
+      "ans": 1,
+      "why": "since + a point in time"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "for",
+       "since",
+       "yet"
+      ],
+      "ans": 0,
+      "why": "for + a period"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "already",
+       "yet",
+       "just"
+      ],
+      "ans": 1,
+      "why": "yet in questions (end)"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "yet",
+       "already",
+       "ever"
+      ],
+      "ans": 1,
+      "why": "already in positive sentences"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "have gone",
+       "went",
+       "go"
+      ],
+      "ans": 1,
+      "why": "last month → past simple"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "have",
+       "did",
+       "are"
+      ],
+      "ans": 0,
+      "why": "How long have you + participle?"
+     }
+    ]
+   },
+   "p5": {
+    "title": "My new flat",
+    "text": "Hi Bader,\nI haven't seen you (7) ______ the summer! How are you? I've lived in my new flat (8) ______ two months now. I moved here two months (9) ______. I haven't bought a sofa (10) ______, but I've (11) ______ bought a new bed. How (12) ______ have you worked at the bank?\nSee you soon,\nTariq",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "since"
+      ],
+      "why": "since + a point (the summer)"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "for"
+      ],
+      "why": "for + a period"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "ago"
+      ],
+      "why": "past simple + ago"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "yet"
+      ],
+      "why": "yet in negatives (end)"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "already"
+      ],
+      "why": "already in positives"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "long"
+      ],
+      "why": "How long …?"
+     }
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "g": "G25",
+   "title": "Verb Patterns: to + verb / -ing",
+   "ar": "أنماط الأفعال: to + فعل / -ing",
+   "sub": "want to • enjoy -ing • good at -ing • easy to learn",
+   "head": [
+    "Pattern",
+    "Words",
+    "Example",
+    "Note"
+   ],
+   "rows": [
+    [
+     "verb + to + verb",
+     "want • need • decide • hope • plan • learn • would like",
+     "He decided to study medicine.",
+     "plans and wishes"
+    ],
+    [
+     "verb + -ing",
+     "enjoy • finish • mind • stop • love / like / hate",
+     "He enjoys helping people.",
+     "like / love / hate + to also OK"
+    ],
+    [
+     "adjective + to",
+     "easy • difficult • happy • nice",
+     "It isn't easy to study medicine.",
+     "It's + adj + to"
+    ],
+    [
+     "preposition + -ing",
+     "good at • interested in • thanks for",
+     "Thanks for helping me.",
+     "after a preposition → -ing"
+    ]
+   ],
+   "note": "Would you like to come? = an invitation.  Do you like coming? = a general question.",
+   "uses": [
+    [
+     "plans",
+     "want / decide / hope + to",
+     "I hope to see you on Saturday."
+    ],
+    [
+     "feelings",
+     "enjoy / don't mind + -ing",
+     "I don't mind getting up early."
+    ],
+    [
+     "adjective",
+     "It's + adjective + to",
+     "It's easy to learn Arabic letters."
+    ],
+    [
+     "preposition",
+     "at / in / for + -ing",
+     "I'm interested in fishing."
+    ]
+   ],
+   "watch": [
+    [
+     "I enjoy to cook.",
+     "I enjoy cooking."
+    ],
+    [
+     "I want going home.",
+     "I want to go home."
+    ],
+    [
+     "Thanks for help me.",
+     "Thanks for helping me."
+    ]
+   ],
+   "p4": {
+    "title": "My brother the doctor",
+    "text": "My brother wants (1) ______ a doctor. He enjoys (2) ______ people. He finished (3) ______ at secondary school last year. Then he decided (4) ______ medicine at university. He is very good at (5) ______ exams. It isn't easy (6) ______ medicine, but he works very hard.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "be",
+       "to be",
+       "being"
+      ],
+      "ans": 1,
+      "why": "want + to"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "help",
+       "to help",
+       "helping"
+      ],
+      "ans": 2,
+      "why": "enjoy + -ing"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "study",
+       "studying",
+       "to study"
+      ],
+      "ans": 1,
+      "why": "finish + -ing"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "study",
+       "studying",
+       "to study"
+      ],
+      "ans": 2,
+      "why": "decide + to"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "pass",
+       "passing",
+       "to pass"
+      ],
+      "ans": 1,
+      "why": "good at + -ing (preposition)"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "study",
+       "studying",
+       "to study"
+      ],
+      "ans": 2,
+      "why": "adjective + to"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Fishing on Saturday",
+    "text": "Hi Waleed,\nWould you like (7) ______ come fishing with me on Saturday? My dad is happy (8) ______ drive us to the lake. I'm really interested (9) ______ fishing these days. Thanks (10) ______ helping me with my homework last week, by the way. I'm not very good (11) ______ maths! I hope (12) ______ see you on Saturday.\nMajed",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "to"
+      ],
+      "why": "would like + to"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "to"
+      ],
+      "why": "adjective + to"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "in"
+      ],
+      "why": "interested in"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "for"
+      ],
+      "why": "thanks for + -ing"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "at"
+      ],
+      "why": "good at"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "to"
+      ],
+      "why": "hope + to"
+     }
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "g": "G26",
+   "title": "will / may / might / shall",
+   "ar": "التوقع والاحتمال والعرض",
+   "sub": "will (sure) • may / might (possible) • Shall I …? • Shall we …?",
+   "head": [
+    "Word",
+    "Meaning",
+    "+",
+    "−"
+   ],
+   "rows": [
+    [
+     "will",
+     "I'm sure (100%)",
+     "It will be busy.",
+     "It won't be busy."
+    ],
+    [
+     "may / might",
+     "possible (50%)",
+     "It might rain.",
+     "I might not have time."
+    ],
+    [
+     "Shall I …?",
+     "an offer",
+     "Shall I help you?",
+     "—"
+    ],
+    [
+     "Shall we …?",
+     "a suggestion",
+     "Shall we go to the beach?",
+     "—"
+    ]
+   ],
+   "note": "will / may / might / shall + verb (no to). Negative: won't • may not • might not.",
+   "uses": [
+    [
+     "sure",
+     "will / won't + verb",
+     "I'm sure I'll finish my project tonight."
+    ],
+    [
+     "possible",
+     "may / might (not) + verb",
+     "I'm not sure. It might rain later."
+    ],
+    [
+     "offer",
+     "Shall I + verb?",
+     "This box is heavy. — Shall I help you?"
+    ],
+    [
+     "suggestion",
+     "Shall we + verb?",
+     "Shall we meet on Sunday?"
+    ]
+   ],
+   "watch": [
+    [
+     "It might to rain.",
+     "It might rain."
+    ],
+    [
+     "I don't might come.",
+     "I might not come."
+    ],
+    [
+     "Will I help you? (offer)",
+     "Shall I help you?"
+    ]
+   ],
+   "p4": {
+    "title": "A busy weekend",
+    "text": "I have three exams, so tomorrow (1) ______ be a busy day. I'm not sure about the weather. It (2) ______ rain in the afternoon. 'This box is heavy.' '(3) ______ I help you?' '(4) ______ we go to the beach on Friday?' 'Maybe. I (5) ______ have time — I'm not sure yet.' I (6) ______ finish my project tonight — I'm sure.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "will",
+       "shall",
+       "is"
+      ],
+      "ans": 0,
+      "why": "sure (three exams) → will"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "might",
+       "shall",
+       "won't"
+      ],
+      "ans": 0,
+      "why": "not sure → might"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "Shall",
+       "Will",
+       "Might"
+      ],
+      "ans": 0,
+      "why": "offer → Shall I"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "Will",
+       "Shall",
+       "May"
+      ],
+      "ans": 1,
+      "why": "suggestion → Shall we"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "might not",
+       "won't",
+       "shall not"
+      ],
+      "ans": 0,
+      "why": "not sure → might not"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "might",
+       "will",
+       "shall"
+      ],
+      "ans": 1,
+      "why": "I'm sure → will"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Plans for Saturday",
+    "text": "Hi Hessa,\nI'm not sure what to do on Saturday. I (7) ______ go to the new library, or I might visit my aunt. (8) ______ we meet for coffee on Sunday? I'm sure the café (9) ______ be busy in the afternoon, so let's meet in the morning. My sister may (10) ______ come — she's got an exam. (11) ______ I book a table? I promise I (12) ______ be late!\nLove, Lulwa",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "might",
+       "may"
+      ],
+      "why": "not sure → might / may"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "Shall"
+      ],
+      "why": "suggestion → Shall we"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "will"
+      ],
+      "why": "I'm sure → will"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "not"
+      ],
+      "why": "may not (negative)"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "Shall"
+      ],
+      "why": "offer → Shall I"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "won't"
+      ],
+      "why": "promise (negative) → won't"
+     }
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "g": "G27",
+   "title": "Conditionals: zero and first",
+   "ar": "الجمل الشرطية: الصفرية والأولى",
+   "sub": "If + present, present • If + present, will + verb • unless • when",
+   "head": [
+    "Type",
+    "If-clause",
+    "Result",
+    "Example"
+   ],
+   "rows": [
+    [
+     "zero (always true)",
+     "If + present simple",
+     "present simple",
+     "If you heat water, it boils."
+    ],
+    [
+     "first (possible future)",
+     "If + present simple",
+     "will / won't + verb",
+     "If it rains, we'll stay at home."
+    ],
+    [
+     "unless",
+     "unless = if … not",
+     "will + verb",
+     "I won't go unless you come."
+    ],
+    [
+     "when",
+     "when = sure it will happen",
+     "will + verb",
+     "When I finish, I'll call you."
+    ]
+   ],
+   "note": "Never use will in the if-clause: If it rains (✓) — If it will rain (✗). Use a comma when the if-clause comes first.",
+   "uses": [
+    [
+     "fact",
+     "If + present, present",
+     "If you don't water plants, they die."
+    ],
+    [
+     "possible future",
+     "If + present, will",
+     "If you study hard, you'll pass."
+    ],
+    [
+     "unless",
+     "unless + present",
+     "We'll play outside unless it's very hot."
+    ],
+    [
+     "question",
+     "What will you do if …?",
+     "What will you do if it rains?"
+    ]
+   ],
+   "watch": [
+    [
+     "If it will rain, we stay home.",
+     "If it rains, we'll stay home."
+    ],
+    [
+     "If you will study, you pass.",
+     "If you study, you'll pass."
+    ],
+    [
+     "Unless you don't hurry, you'll be late.",
+     "Unless you hurry, you'll be late."
+    ]
+   ],
+   "p4": {
+    "title": "If and unless",
+    "text": "If you heat water to 100°C, it (1) ______. If it (2) ______ tomorrow, we will stay at home. If you study hard, you (3) ______ pass the exam. I won't go to the party (4) ______ you come with me. (5) ______ I finish work, I'll call you. If you (6) ______ hurry, you'll miss the bus.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "boil",
+       "boils",
+       "will boils"
+      ],
+      "ans": 1,
+      "why": "zero conditional: present + present"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "rains",
+       "will rain",
+       "rain"
+      ],
+      "ans": 0,
+      "why": "if + present (not will)"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "will",
+       "are",
+       "did"
+      ],
+      "ans": 0,
+      "why": "result → will + verb"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "if",
+       "unless",
+       "when"
+      ],
+      "ans": 1,
+      "why": "unless = if … not"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "When",
+       "Unless",
+       "If not"
+      ],
+      "ans": 0,
+      "why": "when = sure it will happen"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "won't",
+       "don't",
+       "aren't"
+      ],
+      "ans": 1,
+      "why": "if + present negative → don't"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Come on Friday",
+    "text": "Hi Turki,\n(7) ______ you come to my house on Friday, we'll watch the match together. If my dad (8) ______ not late from work, we'll all have dinner together. What (9) ______ you do if it's too hot to play football outside? We'll play in the garden (10) ______ it's very hot. If you're hungry, my mum (11) ______ make sandwiches. Call me when you (12) ______ ready to leave.\nAzzam",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "If"
+      ],
+      "why": "If + present"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "is"
+      ],
+      "why": "if + present (be)"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "will"
+      ],
+      "why": "What will you do if …?"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "unless"
+      ],
+      "why": "unless = if … not"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "will",
+       "can"
+      ],
+      "why": "result → will"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "are"
+      ],
+      "why": "when + present (are)"
+     }
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "g": "G28",
+   "title": "The Passive",
+   "ar": "المبني للمجهول",
+   "sub": "is / are + past participle • was / were + past participle • by",
+   "head": [
+    "",
+    "Affirmative (+)",
+    "Negative (−)",
+    "Question (?)"
+   ],
+   "rows": [
+    [
+     "present",
+     "Coffee is made with cardamom.",
+     "It isn't made with sugar.",
+     "How is it made?"
+    ],
+    [
+     "present (plural)",
+     "Dates are eaten with coffee.",
+     "They aren't sold here.",
+     "Where are they sold?"
+    ],
+    [
+     "past",
+     "The pot was made in 1970.",
+     "It wasn't made by hand.",
+     "Where were these cups made?"
+    ]
+   ],
+   "note": "Active: My grandfather made the pot.  →  Passive: The pot was made by my grandfather.",
+   "uses": [
+    [
+     "process",
+     "is / are + participle",
+     "Arabic coffee is served in small cups."
+    ],
+    [
+     "history",
+     "was / were + participle",
+     "The library was built in one year."
+    ],
+    [
+     "who did it",
+     "… by + person",
+     "The pot was made by my grandfather."
+    ],
+    [
+     "rules",
+     "must be + participle",
+     "Phones must be switched off."
+    ]
+   ],
+   "watch": [
+    [
+     "Coffee is make with cardamom.",
+     "Coffee is made with cardamom."
+    ],
+    [
+     "The cups was made in Riyadh.",
+     "The cups were made in Riyadh."
+    ],
+    [
+     "It made in 1970.",
+     "It was made in 1970."
+    ]
+   ],
+   "p4": {
+    "title": "Arabic coffee",
+    "text": "Arabic coffee (1) ______ made with cardamom. It is usually (2) ______ in small cups. Dates (3) ______ often eaten with it. This old coffee pot was (4) ______ by my grandfather. It (5) ______ made in 1970. My cousin wants to know where these small cups (6) ______ made.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "is",
+       "are",
+       "was"
+      ],
+      "ans": 0,
+      "why": "coffee (singular) + is"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "serve",
+       "served",
+       "serving"
+      ],
+      "ans": 1,
+      "why": "is + past participle"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "is",
+       "are",
+       "was"
+      ],
+      "ans": 1,
+      "why": "dates (plural) + are"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "make",
+       "made",
+       "making"
+      ],
+      "ans": 1,
+      "why": "was + past participle"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "is",
+       "was",
+       "were"
+      ],
+      "ans": 1,
+      "why": "in 1970 → was"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "was",
+       "is",
+       "were"
+      ],
+      "ans": 2,
+      "why": "cups (plural, past) → were"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Our new library",
+    "text": "Our new college library (7) ______ opened last month. It was (8) ______ in only one year. Thousands of books (9) ______ bought for the students. Today the library is (10) ______ by more than 500 students every day. Food and drinks are not allowed, and phones must (11) ______ switched off. The library (12) ______ cleaned every evening.",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "was"
+      ],
+      "why": "last month → was + participle"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "built"
+      ],
+      "why": "was + past participle"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "were"
+      ],
+      "why": "books (plural, past) → were"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "used",
+       "visited"
+      ],
+      "why": "is + participle"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "be"
+      ],
+      "why": "must be + participle"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "is"
+      ],
+      "why": "every evening → is (present)"
+     }
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "g": "G29",
+   "title": "Tenses Review + Plans and Timetables",
+   "ar": "مراجعة الأزمنة + الخطط والجداول",
+   "sub": "present continuous for arrangements • present simple for timetables • adverbs",
+   "head": [
+    "Use",
+    "Tense",
+    "Example",
+    "Time words"
+   ],
+   "rows": [
+    [
+     "timetable",
+     "present simple",
+     "The bus leaves at 7:15.",
+     "at 7:15 • on Monday"
+    ],
+    [
+     "arrangement",
+     "present continuous",
+     "I'm meeting my cousin at six.",
+     "tonight • tomorrow"
+    ],
+    [
+     "plan",
+     "going to",
+     "We're going to swim.",
+     "next week"
+    ],
+    [
+     "finished past",
+     "past simple",
+     "I booked the ticket yesterday.",
+     "yesterday • ago"
+    ],
+    [
+     "up to now",
+     "present perfect",
+     "I've already packed.",
+     "already • yet • just"
+    ]
+   ],
+   "note": "Adverbs of manner: careful → carefully • quick → quickly • good → well.  Extras: so that • because of • can't stand / don't mind / feel like + -ing",
+   "uses": [
+    [
+     "timetable",
+     "present simple",
+     "The train leaves at 4 pm."
+    ],
+    [
+     "arrangement",
+     "present continuous",
+     "We're staying in a hotel near the sea."
+    ],
+    [
+     "manner",
+     "verb + adverb",
+     "Ahmed drives very carefully."
+    ],
+    [
+     "purpose",
+     "so that + can",
+     "We're staying near the sea so that we can walk to the beach."
+    ]
+   ],
+   "watch": [
+    [
+     "The bus is leave at seven.",
+     "The bus leaves at seven."
+    ],
+    [
+     "He drives very careful.",
+     "He drives very carefully."
+    ],
+    [
+     "I feel like to go out.",
+     "I feel like going out."
+    ]
+   ],
+   "p4": {
+    "title": "A trip to Dammam",
+    "text": "The bus to Dammam (1) ______ at 7:15 tomorrow morning. I (2) ______ my cousin at the bus station. We (3) ______ to the beach in the afternoon. Yesterday I (4) ______ my ticket online. I've (5) ______ packed my bag. My cousin drives very (6) ______, so my mother is happy.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "leaves",
+       "is leave",
+       "left"
+      ],
+      "ans": 0,
+      "why": "timetable → present simple"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "meet",
+       "am meeting",
+       "met"
+      ],
+      "ans": 1,
+      "why": "arrangement → present continuous"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "are going",
+       "go",
+       "went"
+      ],
+      "ans": 0,
+      "why": "plan / arrangement → are going"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "book",
+       "have booked",
+       "booked"
+      ],
+      "ans": 2,
+      "why": "yesterday → past simple"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "already",
+       "yet",
+       "ever"
+      ],
+      "ans": 0,
+      "why": "already in positives"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "careful",
+       "carefully",
+       "care"
+      ],
+      "ans": 1,
+      "why": "verb + adverb (carefully)"
+     }
+    ]
+   },
+   "p5": {
+    "title": "Our trip",
+    "text": "Hi Saud,\nI'm writing (7) ______ tell you about our plans. We're leaving on Thursday (8) ______ my dad finishes work early that day. The train (9) ______ at 4 pm, so we'll arrive in Dammam at about 8. (10) ______ you feel like coming with us? We're staying in a hotel near the sea so (11) ______ we can walk to the beach. My brother can't stand (12) ______ in the car for a long time, so we're taking the train.\nAnas",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "to"
+      ],
+      "why": "purpose → to + verb"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "because",
+       "as"
+      ],
+      "why": "reason → because / as"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "leaves",
+       "goes"
+      ],
+      "why": "timetable → present simple"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "Do"
+      ],
+      "why": "Do you feel like …?"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "that"
+      ],
+      "why": "so that + reason"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "sitting",
+       "being"
+      ],
+      "why": "can't stand + -ing"
+     }
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "g": "A2 Key extras",
+   "title": "A2 Key Extras",
+   "ar": "قواعد إضافية لاختبار A2 Key",
+   "sub": "who / which / where • something / anything • too / enough • -ed / -ing • both",
+   "head": [
+    "Grammar",
+    "Rule",
+    "Example",
+    "Watch"
+   ],
+   "rows": [
+    [
+     "who / which / where",
+     "person / thing / place",
+     "a man who cooks • a café which … • the mall where …",
+     "that = who / which"
+    ],
+    [
+     "some- / any- / no-",
+     "+ / ? and − / no = not any",
+     "something • anything • nothing • everyone",
+     "there was nothing"
+    ],
+    [
+     "too / enough",
+     "too + adj • adj + enough",
+     "too expensive • old enough",
+     "not too enough"
+    ],
+    [
+     "-ed / -ing",
+     "feeling / cause",
+     "I'm bored. The film is boring.",
+     "tired / tiring"
+    ],
+    [
+     "both / all / every",
+     "2 / 3+ / each one",
+     "Both of my sisters • every day",
+     "every + singular"
+    ]
+   ],
+   "note": "This unit covers A2 Key areas that G1–G29 do not teach on their own.",
+   "uses": [
+    [
+     "person",
+     "… who + verb",
+     "Rakan is a man who loves cooking."
+    ],
+    [
+     "place",
+     "… where + subject + verb",
+     "This is the mall where my brother works."
+    ],
+    [
+     "degree",
+     "too + adjective / adjective + enough",
+     "The shoes were too expensive."
+    ],
+    [
+     "feeling",
+     "-ed (person) / -ing (thing)",
+     "I was bored because the film was boring."
+    ]
+   ],
+   "watch": [
+    [
+     "a man which loves cooking",
+     "a man who loves cooking"
+    ],
+    [
+     "I'm not enough old.",
+     "I'm not old enough."
+    ],
+    [
+     "I am boring in class.",
+     "I am bored in class."
+    ]
+   ],
+   "p4": {
+    "title": "People and places",
+    "text": "My cousin Rakan is a man (1) ______ loves cooking. He works in a restaurant (2) ______ serves Saudi food. I'm hungry, but there isn't (3) ______ in the fridge. Last night we watched a film, but it was (4) ______ and I fell asleep. This bag is too (5) ______ for me to carry. My little brother isn't old (6) ______ to drive.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "who",
+       "which",
+       "where"
+      ],
+      "ans": 0,
+      "why": "person → who"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "who",
+       "which",
+       "where"
+      ],
+      "ans": 1,
+      "why": "thing → which"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "anything",
+       "nothing",
+       "something"
+      ],
+      "ans": 0,
+      "why": "negative → anything"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "bored",
+       "boring",
+       "bore"
+      ],
+      "ans": 1,
+      "why": "the film causes the feeling → boring"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "heavy",
+       "heavier",
+       "heavily"
+      ],
+      "ans": 0,
+      "why": "too + adjective"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "too",
+       "enough",
+       "very"
+      ],
+      "ans": 1,
+      "why": "adjective + enough"
+     }
+    ]
+   },
+   "p5": {
+    "title": "At the new mall",
+    "text": "Hi Jana,\nI'm at the new mall (7) ______ my brother works. There's a café here (8) ______ sells amazing cakes! I looked for a new dress, but there was (9) ______ in my size. The shoes I liked were (10) ______ expensive, so I didn't buy them. (11) ______ of my sisters came with me — Sara and Huda. Is there (12) ______ you want me to buy for you?\nRahaf",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "where"
+      ],
+      "why": "place → where"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "which",
+       "that"
+      ],
+      "why": "thing → which / that"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "nothing"
+      ],
+      "why": "no dress → nothing"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "too"
+      ],
+      "why": "too + adjective"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "Both"
+      ],
+      "why": "two people → Both"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "anything"
+      ],
+      "why": "question → anything"
+     }
+    ]
+   }
+  },
+  {
+   "n": 17,
+   "g": "Mock",
+   "title": "A2 Key Mock Test",
+   "ar": "اختبار تجريبي A2 Key",
+   "sub": "Part 4 and Part 5: mixed grammar",
+   "head": [],
+   "rows": [],
+   "note": "",
+   "uses": [],
+   "watch": [],
+   "p4": {
+    "title": "A day at the souq",
+    "text": "Last Saturday, my family and I (1) ______ to the old souq in Riyadh. We go there every year, but this time it was (2) ______ busy than usual. While my father (3) ______ looking at old coffee pots, my sister found a beautiful scarf. 'This scarf (4) ______ made by hand,' the man said. My sister really wanted (5) ______ it, so she did. We have (6) ______ been back since then, but we're going again next month.",
+    "qs": [
+     {
+      "n": 1,
+      "opts": [
+       "go",
+       "went",
+       "have gone"
+      ],
+      "ans": 1,
+      "why": "last Saturday → past simple (G9)"
+     },
+     {
+      "n": 2,
+      "opts": [
+       "more",
+       "most",
+       "much"
+      ],
+      "ans": 0,
+      "why": "more … than (G13)"
+     },
+     {
+      "n": 3,
+      "opts": [
+       "is",
+       "was",
+       "were"
+      ],
+      "ans": 1,
+      "why": "while + was + -ing (G22)"
+     },
+     {
+      "n": 4,
+      "opts": [
+       "is",
+       "does",
+       "has"
+      ],
+      "ans": 0,
+      "why": "passive: is + participle (G28)"
+     },
+     {
+      "n": 5,
+      "opts": [
+       "buy",
+       "buying",
+       "to buy"
+      ],
+      "ans": 2,
+      "why": "want + to (G25)"
+     },
+     {
+      "n": 6,
+      "opts": [
+       "ever",
+       "never",
+       "already"
+      ],
+      "ans": 1,
+      "why": "have never been (G23)"
+     }
+    ]
+   },
+   "p5": {
+    "title": "A visit to Qassim",
+    "text": "Hi Abeer,\nHow are you? I (7) ______ just finished my exams and I'm (8) ______ tired! Next week I'm going (9) ______ visit my grandmother in Qassim. She lives in a house (10) ______ has a big garden with palm trees. If the weather (11) ______ nice, we will have lunch outside. (12) ______ you like to come with us?\nLove, Ghada",
+    "qs": [
+     {
+      "n": 7,
+      "answers": [
+       "have"
+      ],
+      "why": "have just + participle (G23)"
+     },
+     {
+      "n": 8,
+      "answers": [
+       "so",
+       "very",
+       "really"
+      ],
+      "why": "intensifier before an adjective"
+     },
+     {
+      "n": 9,
+      "answers": [
+       "to"
+      ],
+      "why": "going to + verb (G18)"
+     },
+     {
+      "n": 10,
+      "answers": [
+       "which",
+       "that"
+      ],
+      "why": "relative pronoun for a thing (Unit 16)"
+     },
+     {
+      "n": 11,
+      "answers": [
+       "is"
+      ],
+      "why": "if + present (G27)"
+     },
+     {
+      "n": 12,
+      "answers": [
+       "Would"
+      ],
+      "why": "Would you like to …? (G25)"
+     }
+    ]
+   }
+  }
+ ]
+}

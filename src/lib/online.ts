@@ -36,7 +36,7 @@ export function progressOf(s: Student): Partial<Student> {
     avatar: s.avatar.kind === 'photo' ? { kind: 'monster', seed: s.avatar.seed } : s.avatar,
     goal: s.goal, interests: s.interests, lessons: s.lessons, skillStats: s.skillStats, grammarStats: s.grammarStats,
     vocab: s.vocab, practiseAgain: s.practiseAgain, speaking: s.speaking, exams: s.exams, streak: s.streak,
-    activeDays: s.activeDays, badges: s.badges, log: s.log.slice(0, 80),
+    activeDays: s.activeDays, badges: s.badges, log: s.log.slice(0, 80), course: s.course,
   };
 }
 

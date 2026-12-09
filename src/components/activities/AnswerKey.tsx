@@ -26,6 +26,15 @@ export function answerLines(a: Activity): KeyLine[] {
       q: `Part ${pi + 1}: ${stripMarkup(x.q)}`, a: x.options[x.answer],
       note: x.say ? x.say.map(([who, t]) => `${who}: ${stripMarkup(t)}`).join(' / ') : undefined,
     })));
+    case 'ketChoice': return a.items.map((x) => ({ q: `${x.num}. ${x.q ?? x.notice?.split('\n')[0] ?? ''}`, a: `${'ABC'[x.answer]} ${x.options[x.answer]}`, note: x.why }));
+    case 'ketPeople': return a.items.map((x) => ({ q: `${x.num}. ${x.q ?? ''}`, a: `${'ABC'[x.answer]} ${a.people[x.answer]?.[0] ?? ''}`, note: x.why }));
+    case 'ketOpen': return a.items.map((x) => ({ q: `Gap ${x.num}`, a: x.answers.join(' / '), note: x.why }));
+    case 'ketListening': {
+      const p = a.part;
+      if (p.type === 'choice') return p.items.map((x) => ({ q: `${x.num}. ${x.q ?? ''}`, a: `${'ABC'[x.answer]} ${x.options[x.answer]}` }));
+      if (p.type === 'notes') return p.items.map((x) => ({ q: `${x.num}. ${x.label ?? ''}`, a: x.answers.join(' / ') }));
+      return p.items.map((x) => ({ q: `${x.num}. ${x.name}`, a: `${'ABCDEFGH'[x.answer]} ${p.options[x.answer]}` }));
+    }
     default: return [];
   }
 }

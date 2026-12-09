@@ -23,15 +23,15 @@ export function LogoMark({ size = 40, white = false, className = '' }: { size?: 
 }
 
 /** Logo mark + "English Path", with "A1 Learning Hub" underneath when there is room. */
-export function Logo({ size = 40, white = false, stacked = false, subtitle = size >= 40 }: { size?: number; white?: boolean; stacked?: boolean; subtitle?: boolean }) {
+export function Logo({ size = 40, white = false, stacked = false, subtitle = size >= 40, subtitleText = APP_SUBTITLE }: { size?: number; white?: boolean; stacked?: boolean; subtitle?: boolean; subtitleText?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${stacked ? 'flex-col text-center' : ''}`} aria-label={`${APP_NAME}, ${APP_SUBTITLE}`}>
+    <span className={`inline-flex items-center gap-2.5 ${stacked ? 'flex-col text-center' : ''}`} aria-label={`${APP_NAME}, ${subtitleText}`}>
       <LogoMark size={size} white={white} />
       <span className="flex flex-col leading-tight">
         <span className={`font-bold tracking-tight ${white ? 'text-white' : 'text-navy'}`} style={{ fontSize: Math.max(15, size * 0.42) }}>
           English <span className={white ? 'text-sky' : 'text-coral-700'}>Path</span>
         </span>
-        {subtitle && <span className={`text-xs font-semibold uppercase tracking-wider ${white ? 'text-navy-100' : 'text-navy-400'}`}>{APP_SUBTITLE}</span>}
+        {subtitle && <span className={`text-xs font-semibold uppercase tracking-wider ${white ? 'text-navy-100' : 'text-navy-400'}`}>{subtitleText}</span>}
       </span>
     </span>
   );

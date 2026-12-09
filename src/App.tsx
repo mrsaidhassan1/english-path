@@ -3,7 +3,7 @@ import { captureAuthFromUrl } from './lib/online';
 import { SetPasswordGate } from './components/SetPassword';
 import { useOnlineSync } from './hooks/useOnlineSync';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { AppProvider, useApp } from './store';
 import { Layout } from './components/Layout';
 import Welcome from './pages/Welcome';
@@ -25,6 +25,9 @@ import Classroom from './pages/Classroom';
 import { EmptyState, LinkButton } from './components/ui';
 import { ConfirmHost } from './components/Confirm';
 
+// The A2 course is a separate download: A1 learners never load it.
+const A2Routes = lazy(() => import('./pages/A2'));
+
 function TeacherOnly({ children }: { children: ReactNode }) {
   const { isTeacher } = useApp();
   return isTeacher ? <>{children}</> : <EmptyState icon="🔒" title="Teacher area" text="Please ask your teacher to open this page." action={<LinkButton to="/">Home</LinkButton>} />;
@@ -41,6 +44,7 @@ function Shell() {
         <Route path="/" element={<Home />} />
         <Route path="/learning" element={<MyLearning />} />
         <Route path="/lessons" element={<LessonsPage />} />
+        <Route path="/a2/*" element={<Suspense fallback={<p className="p-6 text-lg text-navy-500">Loading the A2 course…</p>}><A2Routes /></Suspense>} />
         <Route path="/lessons/:moduleId" element={<ModulePage />} />
         <Route path="/lessons/:moduleId/:lessonId" element={<LessonPlayer />} />
         <Route path="/vocabulary" element={<Vocabulary />} />
