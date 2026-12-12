@@ -16,6 +16,6 @@ export function useCourse(): [Course, (c: Course) => void] {
 
 /** Where each main page lives in the A2 course (pages not listed are the same in both courses). */
 export const A2_PATHS: Record<string, string> = {
-  '/lessons': '/a2', '/vocabulary': '/a2/words', '/grammar': '/a2/grammar', '/reading': '/a2/reading', '/conversations': '/a2/conversations',
+  '/lessons': '/a2', '/vocabulary': '/a2/words', '/grammar': '/a2/grammar', '/reading': '/a2/reading', '/writing': '/a2/writing', '/conversations': '/a2/conversations',
   '/speaking': '/a2/speaking', '/practice': '/a2/practice', '/review': '/a2/review', '/exams': '/a2/listening',
 };

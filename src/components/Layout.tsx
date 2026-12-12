@@ -3,10 +3,10 @@ import { onlineEnabled, teacherSignOut } from '../lib/online';
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Home, Route, BookOpen, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare,
+  Home, Route, BookOpen, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare, PenLine,
 } from 'lucide-react';
 import { useSyncState } from '../hooks/useOnlineSync';
-import { Cloud, CloudOff, PenLine, RefreshCw, UserRound } from 'lucide-react';
+import { Cloud, CloudOff, RefreshCw, UserRound } from 'lucide-react';
 import { ViewAsStudentBanner, useViewAsStudent } from './StaffPreview';
 import { useApp } from '../store';
 import { Logo, LogoMark } from './Logo';
@@ -21,6 +21,7 @@ export const NAV = [
   { to: '/vocabulary', label: 'Vocabulary', ar: 'المفردات', icon: Layers },
   { to: '/grammar', label: 'Grammar', ar: 'القواعد', icon: BookText },
   { to: '/reading', label: 'Reading', ar: 'القراءة', icon: LibraryBig },
+  { to: '/writing', label: 'Writing', ar: 'الكتابة', icon: PenLine },
   { to: '/conversations', label: 'Conversations', ar: 'المحادثات', icon: MessagesSquare },
   { to: '/speaking', label: 'Speaking', ar: 'التحدث', icon: Mic },
   { to: '/practice', label: 'Practice', ar: 'التدريب', icon: Dumbbell },
@@ -33,14 +34,10 @@ export const NAV = [
 
 type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string };
 
-/** The menu for the chosen level: in A2 every learning page opens its A2 version, and Writing is added. */
+/** The menu for the chosen level: in A2 every learning page opens its A2 version. */
 function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
   if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
-  return items.flatMap((n) => {
-    const entry: NavEntry = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end };
-    // A2 has its own Writing page (Parts 6 and 7 of every lesson), after Reading
-    return n.to === '/reading' ? [entry, { to: '/a2/writing', key: '/a2/writing', label: 'Writing', ar: 'الكتابة', icon: PenLine }] : [entry];
-  });
+  return items.map((n) => ({ ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end }));
 }
 
 function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
