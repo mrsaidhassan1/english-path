@@ -1,103 +1,38 @@
-// Speaking area: beginner role plays and A1 Speaking Part 1 questions.
-import type { Dialogue, SourceRef } from '../types';
-import { getDialogue } from './content';
+// Speaking page: the A1 Speaking sheets, Units 1-14, Lessons 1-5 (70 lessons, one per lesson).
+// Data: src/data/generated/speaking.json, made by scripts/import_speaking.py from the sheets' source (checked line by
+// line against the Speaking PDFs). Part 1 = Questions About You, Part 2 = Ask and Answer (two role cards).
+// Recorded with Chatterbox Multilingual (OpenVox) in British and American voices used nowhere else in the app:
+// scripts/build_speaking_voices.py → public/audio/speaking/ + generated/speaking-audio.json.
+import type { SourceRef } from '../types';
+import data from './generated/speaking.json';
 
-export interface RolePlay {
+export interface SpeakingQuestion1 { q: string; ar: string; a: string }
+export interface RoleCard { topic: string; title: string; prompts: string[]; answers: string[]; models: string[] }
+export type SpeakingAccent = 'British' | 'American';
+export interface SpeakingLesson {
   id: string;
+  unit: number;
+  lesson: number;
   title: string;
-  titleAr: string;
-  icon: string;
-  module: number;
-  dialogue: Dialogue;
-  useful: [string, string][];
+  accent: SpeakingAccent;
+  /** examiner asks Part 1, student says the model answers, partner asks the Part 2 questions */
+  voices: { examiner: string; student: string; partner: string };
+  p1: SpeakingQuestion1[];
+  /** [0] = Set 1: you ask about this; [1] = Set 2: you answer as this person / place */
+  p2: [RoleCard, RoleCard];
 }
 
-function fromIatc(id: string): Dialogue {
-  const d = getDialogue(id)!;
-  return { id: d.id, title: d.title, setting: d.setting, lines: d.lines, src: d.src };
-}
+/** The speaker id of a Chatterbox voice in the recordings (same in build_speaking_voices.py). */
+export const speakingSpeaker = (voice: string) => `sp-${voice.toLowerCase()}`;
 
-export const ROLE_PLAYS: RolePlay[] = [
-  {
-    id: 'rp-meet', title: 'Meeting someone', titleAr: 'التعرّف على شخص', icon: '🤝', module: 1,
-    dialogue: fromIatc('dlg-s1d1'),
-    useful: [['This is my friend, …', 'هذا صديقي …'], ['Nice to meet you.', 'تشرفت بمعرفتك.'], ['Nice to meet you too.', 'وأنا كذلك.']],
-  },
-  {
-    id: 'rp-intro', title: 'Introducing yourself', titleAr: 'التعريف بنفسك', icon: '👋', module: 1,
-    dialogue: fromIatc('dlg-s2d1'),
-    useful: [['My name is …', 'اسمي …'], ['I am from …', 'أنا من …'], ['I am a student here.', 'أنا طالب هنا.']],
-  },
-  {
-    id: 'rp-cafe', title: 'Ordering food or a drink', titleAr: 'طلب طعام أو مشروب', icon: '☕', module: 5,
-    dialogue: {
-      id: 'rp-cafe-dlg', title: 'At the College Café', setting: 'The IATC café at the break.', original: true,
-      lines: [
-        ['Waiter', 'Hello! What would you like?'],
-        ['Student', 'Can I have a chicken **sandwich**, please?'],
-        ['Waiter', 'Sure. Anything to **drink**?'],
-        ['Student', 'Yes, an orange **juice**, please.'],
-        ['Waiter', 'Small or large?'],
-        ['Student', 'Large, please. **How much** is it?'],
-        ['Waiter', 'That’s fifteen **riyals**.'],
-        ['Student', 'Here you are. Thank you!'],
-        ['Waiter', 'You’re welcome. Have a nice day!'],
-      ],
-    },
-    useful: [['Can I have …, please?', 'هل يمكنني الحصول على …؟'], ['How much is it?', 'كم السعر؟'], ['Here you are.', 'تفضل.']],
-  },
-  {
-    id: 'rp-family', title: 'Talking about family', titleAr: 'الحديث عن العائلة', icon: '👨‍👩‍👦', module: 4,
-    dialogue: fromIatc('dlg-s4d1'),
-    useful: [['This is my father.', 'هذا أبي.'], ['He is a …', 'هو …'], ['Where do they live?', 'أين يسكنون؟']],
-  },
-  {
-    id: 'rp-time', title: 'Asking the time', titleAr: 'السؤال عن الوقت', icon: '⏰', module: 6,
-    dialogue: {
-      id: 'rp-time-dlg', title: 'What Time Is It?', setting: 'Outside Building 3 at IATC.', original: true,
-      lines: [
-        ['Nawaf', 'Excuse me. What **time** is it, please?'],
-        ['Omar', 'It’s **half past** one.'],
-        ['Nawaf', 'Oh no! My lesson **starts** at half past one.'],
-        ['Omar', 'Which room are you in?'],
-        ['Nawaf', 'Room 212. When is the **break**?'],
-        ['Omar', 'At ten **past** three.'],
-        ['Nawaf', 'And what time do we **finish**?'],
-        ['Omar', 'At eight **o’clock**. Hurry up!'],
-        ['Nawaf', 'Thanks a lot. See you later!'],
-      ],
-    },
-    useful: [['What time is it?', 'كم الساعة؟'], ['It’s half past one.', 'الساعة الواحدة والنصف.'], ['It’s eight o’clock.', 'الساعة الثامنة.']],
-  },
-  {
-    id: 'rp-directions', title: 'Asking for directions', titleAr: 'السؤال عن الطريق', icon: '🧭', module: 8,
-    dialogue: fromIatc('dlg-s8d4'),
-    useful: [['Is there a … near here?', 'هل يوجد … قريب من هنا؟'], ['Go straight. Turn right.', 'امشِ مستقيماً ثم انعطف يميناً.'], ['It’s next to the …', 'إنه بجانب …']],
-  },
-  {
-    id: 'rp-hobbies', title: 'Talking about hobbies', titleAr: 'الحديث عن الهوايات', icon: '⚽', module: 7,
-    dialogue: {
-      id: 'rp-hobbies-dlg', title: 'What Do You Do in Your Free Time?', setting: 'The college gym after class.', original: true,
-      lines: [
-        ['Turki', 'What do you do in your **free time**?'],
-        ['Badr', 'I play **football** with my friends. And you?'],
-        ['Turki', 'I like **swimming**. I go to the pool on Friday.'],
-        ['Badr', 'Can you swim fast?'],
-        ['Turki', 'Yes, I can! Can you swim?'],
-        ['Badr', 'No, I can’t. But I can **ride** a horse.'],
-        ['Turki', 'Great! My uncle has **falcons**. I like them a lot.'],
-        ['Badr', 'Let’s go to the desert this weekend!'],
-        ['Turki', 'Good idea!'],
-      ],
-    },
-    useful: [['In my free time, I …', 'في وقت فراغي …'], ['I can … / I can’t …', 'أستطيع … / لا أستطيع …'], ['Let’s go …!', 'هيا نذهب …']],
-  },
-  {
-    id: 'rp-routine', title: 'Talking about daily routine', titleAr: 'الحديث عن الروتين اليومي', icon: '📅', module: 6,
-    dialogue: fromIatc('dlg-s6d2'),
-    useful: [['I usually get up at …', 'عادةً أستيقظ الساعة …'], ['I never …', 'أنا لا … أبداً'], ['Do you …?', 'هل …؟']],
-  },
-];
+export const SPEAKING_LESSONS: SpeakingLesson[] = (data as Omit<SpeakingLesson, 'id'>[]).map((l) => ({ ...l, id: `u${l.unit}-l${l.lesson}` }));
+export const SPEAKING_UNITS = [...new Set(SPEAKING_LESSONS.map((l) => l.unit))];
+export const speakingOf = (unit: number) => SPEAKING_LESSONS.filter((l) => l.unit === unit);
+export const SPEAKING_SHEETS_SRC: SourceRef = {
+  file: 'tools/skills-pack/content/wN.json (days[].speak)',
+  label: 'A1 Speaking sheets, Lessons 1-5 (Units 1-14)',
+  doc: 'Resources/A1/A1 Weekly Materials/Week N/Week_N_Speaking_A1.pdf',
+};
 
 // A1 Speaking Exam Part 1 (questions about you). Model answers are examples only.
 const SP_SRC: SourceRef = {

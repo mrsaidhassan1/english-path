@@ -3,7 +3,7 @@ import type { Cefr, ContentStatus, Skill, SourceRef } from '../types';
 import { IATC } from './content';
 import { UNIT_CFG } from './modules/units';
 import { GRAMMAR_KEYS } from './grammarKeys';
-import { ROLE_PLAYS, SPEAKING_SRC } from './speaking';
+import { SPEAKING_LESSONS, SPEAKING_SHEETS_SRC, SPEAKING_SRC } from './speaking';
 
 export interface ContentRecord {
   id: string;
@@ -90,8 +90,8 @@ export function buildContentIndex(): ContentRecord[] {
   for (const t of IATC.topics) {
     out.push(rec({ id: `topic:${t.id}`, type: 'Topic list', title: t.title, topic: t.title, vocabTheme: t.title, skill: 'writing', module: moduleForTheme(t.title), status: 'revision', src: { file: 'tools/weekly-pack/content/topic-words/a1_topics.txt', label: `A1 Vocabulary Topics · ${t.title}`, doc: 'FND68/CLass FND 68/A0 - A1 Resources/A1 Vocabulay/A1 Vocabulary Topics/FND_68_A1_Vocabulary_Topics_Words.docx' } }));
   }
-  for (const r of ROLE_PLAYS) {
-    out.push(rec({ id: `roleplay:${r.id}`, type: 'Role play', title: r.title, topic: r.title, vocabTheme: r.title, skill: 'speaking', module: r.module, status: 'lesson', src: r.dialogue.src ?? { file: 'src/data/speaking.ts', label: 'Original app dialogue (written for English Path)' } }));
+  for (const l of SPEAKING_LESSONS) {
+    out.push(rec({ id: `speaking:${l.id}`, type: 'Speaking task', title: `Unit ${l.unit} Lesson ${l.lesson}: ${l.title}`, topic: l.title, vocabTheme: l.title, skill: 'speaking', module: Math.min(UNIT_COUNT, l.unit), status: 'lesson', src: SPEAKING_SHEETS_SRC, cefr: 'A1' }));
   }
   out.push(rec({ id: 'speaking:part1', type: 'Speaking task', title: 'A1 Speaking Part 1 questions', topic: 'Questions about you', vocabTheme: 'personal information', skill: 'speaking', module: 1, status: 'exam', src: SPEAKING_SRC, cefr: 'A1' }));
   return out;

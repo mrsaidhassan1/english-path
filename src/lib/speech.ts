@@ -1,8 +1,10 @@
 // Audio for the app.
 // 1) Natural recorded voices (Kokoro, recorded offline with OpenVox) for the speaking parts:
 //    public/audio/*.mp3, looked up in src/data/generated/audio-manifest.json.
+//    The Speaking page has its own Chatterbox recordings: public/audio/speaking/*.mp3, in generated/speaking-audio.json.
 // 2) The browser's own voice (Web Speech API) for any line that has no recording yet.
 import manifest from '../data/generated/audio-manifest.json';
+import speakingManifest from '../data/generated/speaking-audio.json';
 import { audioKey } from './audioKey';
 import { stripMarkup } from './text';
 
@@ -12,6 +14,8 @@ for (const [key, file] of Object.entries(CLIPS)) {
   const text = key.slice(key.indexOf('|') + 1);
   if (!BY_TEXT.has(text) || key.startsWith('|')) BY_TEXT.set(text, file);
 }
+// Speaking page voices: found only by their own speaker id (never lent to other parts of the app).
+Object.assign(CLIPS, speakingManifest as Record<string, string>);
 const BASE = `${import.meta.env.BASE_URL}audio/`;
 const RECORDED_SPEED = 0.9; // the app's "normal" rate; recordings are already at a natural pace
 

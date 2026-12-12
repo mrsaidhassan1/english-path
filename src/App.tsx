@@ -15,7 +15,7 @@ import Vocabulary from './pages/Vocabulary';
 import GrammarPage from './pages/Grammar';
 import ReadingPage from './pages/Reading';
 import ConversationsPage from './pages/Conversations';
-import { SpeakingPage, RolePlayPage } from './pages/Speaking';
+import { SpeakingPage } from './pages/Speaking';
 import { PracticePage, GrammarBooster, ReviewPage } from './pages/Practice';
 import { ExamsPage, ExamRunner } from './pages/Exams';
 import { ProgressPage, CertificatePage } from './pages/Progress';
@@ -52,7 +52,7 @@ function Shell() {
         <Route path="/conversations" element={<ConversationsPage />} />
         <Route path="/grammar" element={<GrammarPage />} />
         <Route path="/speaking" element={<SpeakingPage />} />
-        <Route path="/speaking/:id" element={<RolePlayPage />} />
+        <Route path="/speaking/:id" element={<Navigate to="/speaking" replace />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/practice/grammar/:gid" element={<GrammarBooster />} />
         <Route path="/review" element={<ReviewPage />} />

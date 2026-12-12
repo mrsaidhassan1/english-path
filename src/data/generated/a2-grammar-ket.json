@@ -2806,9 +2806,9 @@
   },
   {
    "n": 16,
-   "g": "A2 Key extras",
-   "title": "A2 Key Extras",
-   "ar": "قواعد إضافية لاختبار A2 Key",
+   "g": "A2 KET extras",
+   "title": "A2 KET Extras",
+   "ar": "قواعد إضافية لاختبار A2 KET",
    "sub": "who / which / where • something / anything • too / enough • -ed / -ing • both",
    "head": [
     "Grammar",
@@ -2848,7 +2848,7 @@
      "every + singular"
     ]
    ],
-   "note": "This unit covers A2 Key areas that G1–G29 do not teach on their own.",
+   "note": "This unit covers A2 KET areas that G1–G29 do not teach on their own.",
    "uses": [
     [
      "person",
@@ -3004,8 +3004,8 @@
   {
    "n": 17,
    "g": "Mock",
-   "title": "A2 Key Mock Test",
-   "ar": "اختبار تجريبي A2 Key",
+   "title": "A2 KET Mock Test",
+   "ar": "اختبار تجريبي A2 KET",
    "sub": "Part 4 and Part 5: mixed grammar",
    "head": [],
    "rows": [],

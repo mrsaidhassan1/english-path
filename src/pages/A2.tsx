@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, BookText, Check, ClipboardCheck, Dumbbell, Headphones, Layers, LibraryBig, MessagesSquare, Mic, PenLine, Play, RefreshCcw, RotateCcw, Square } from 'lucide-react';
 import type { Skill, Student } from '../types';
-import { A2_UNITS, type A2Extra, type A2ExtraKind, type A2Lesson, type A2Part, a2Extras, getA2Extra, getA2Lesson, getA2Part, getA2Unit, nextA2Part, partsBySkill } from '../data/a2';
+import { A2_GRAMMAR_UNITS, A2_UNITS, type A2Extra, type A2ExtraKind, type A2Lesson, type A2Part, a2Extras, getA2Extra, getA2Lesson, getA2Part, getA2Unit, nextA2Part, partsBySkill } from '../data/a2';
 import a2Audio from '../data/generated/a2-audio.json';
 import { addClips, speakLines, stopSpeaking, ttsSupported } from '../lib/speech';
 import { useApp } from '../store';
@@ -66,7 +66,7 @@ function A2Units() {
   const { learner: s } = useLearner();
   return (
     <div>
-      <PageHeader title="A2 Lessons" ar="دروس المستوى A2" sub="14 units of A2 Key (KET) practice. Each unit has five lessons, and each lesson has Vocabulary, Reading, Writing, Listening and Speaking." icon={<BookOpen />} />
+      <PageHeader title="A2 Lessons" ar="دروس المستوى A2" sub="14 units of A2 KET practice. Each unit has five lessons, and each lesson has Vocabulary, Reading, Writing, Listening and Speaking." icon={<BookOpen />} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {A2_UNITS.map((u) => {
           const pct = unitProgress(s, u.lessons);
@@ -75,7 +75,7 @@ function A2Units() {
               <div className="flex items-center gap-4">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy text-xl font-bold text-white">{u.n}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm font-bold text-navy-400">A2 Unit {u.n}</div>
+                  <div className="text-sm font-bold text-navy-400">Unit {u.n}</div>
                   <h2 className="text-lg font-bold leading-tight text-navy">{u.lessons[0]?.title}</h2>
                 </div>
                 <ProgressRing pct={pct} />
@@ -100,7 +100,7 @@ function A2UnitPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <Link to="/a2" className="mb-3 inline-flex items-center gap-1 font-semibold text-navy-500 hover:text-navy"><ArrowLeft size={18} /> All A2 units</Link>
-      <PageHeader title={`A2 Unit ${u.n}`} ar={`الوحدة ${u.n}`} sub="Choose a lesson. Each lesson has five skills, always in the same order." />
+      <PageHeader title={`Unit ${u.n}`} ar={`الوحدة ${u.n}`} sub="Choose a lesson. Each lesson has five skills, always in the same order." />
       <div className="grid gap-4 md:grid-cols-2">
         {u.lessons.map((l) => {
           const p = lessonProgress(s, l);
@@ -141,11 +141,11 @@ function A2LessonPage() {
   const ordered = partsBySkill(l);
   return (
     <div className="mx-auto max-w-5xl">
-      <Link to={`/a2/a2-u${l.unit}`} className="mb-3 inline-flex items-center gap-1 font-semibold text-navy-500 hover:text-navy"><ArrowLeft size={18} /> A2 Unit {l.unit}</Link>
+      <Link to={`/a2/a2-u${l.unit}`} className="mb-3 inline-flex items-center gap-1 font-semibold text-navy-500 hover:text-navy"><ArrowLeft size={18} /> Unit {l.unit}</Link>
       <Card className="mb-5 p-5">
         <div className="flex flex-wrap items-center gap-4">
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-bold text-navy-400">A2 Unit {l.unit} · Lesson {l.n}</div>
+            <div className="text-sm font-bold text-navy-400">Unit {l.unit} · Lesson {l.n}</div>
             <h1 className="text-2xl font-bold text-navy sm:text-3xl">{l.title}</h1>
             {l.vocabTitle !== l.title && <p className="text-navy-500">{l.vocabTitle}</p>}
           </div>
@@ -237,7 +237,7 @@ function PartRun({ lesson, part }: { lesson: A2Lesson; part: A2Part }) {
       <div className="mb-4 flex items-center gap-3">
         <button onClick={() => nav(lessonUrl(lesson))} className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-navy shadow-card hover:bg-navy-50" aria-label="Back to the lesson"><ArrowLeft /></button>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-bold text-navy-400">A2 Unit {lesson.unit} · Lesson {lesson.n}: {lesson.title}</div>
+          <div className="truncate text-sm font-bold text-navy-400">Unit {lesson.unit} · Lesson {lesson.n}: {lesson.title}</div>
           <div className="flex items-center gap-2 truncate text-lg font-bold text-navy"><Icon size={18} /> {sectionLabel(part.skill)} · {part.lesson.title}</div>
         </div>
       </div>
@@ -329,7 +329,7 @@ const SKILL_PAGE = {
   reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.', Icon: LibraryBig },
   writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Writing Part 6 (an email) and Part 7 (a picture story) of every lesson. Your teacher reads what you write.', Icon: PenLine },
   speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Part 1 interview questions and Part 2 discussion cards for every lesson.', Icon: Mic },
-  listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 Key listening exam. Do the parts one by one.', Icon: ClipboardCheck },
+  listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
 
 function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
@@ -341,7 +341,7 @@ function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
       <div className="space-y-4">
         {A2_UNITS.map((u) => (
           <Card key={u.id} className="p-4">
-            <h2 className="mb-2 text-lg font-bold text-navy">A2 Unit {u.n}</h2>
+            <h2 className="mb-2 text-lg font-bold text-navy">Unit {u.n}</h2>
             <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
               {u.lessons.map((l) => {
                 const parts = l.parts.filter((p) => p.skill === skill);
@@ -371,7 +371,7 @@ function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
 
 // ------------------------------------------------------------------ Grammar, Conversations, Practice, Review
 const EXTRA_PAGE: Record<A2ExtraKind, { title: string; ar: string; sub: string; path: string; Icon: typeof BookOpen }> = {
-  grammar: { title: 'A2 Grammar', ar: 'القواعد A2', sub: 'A2 Key grammar, one unit at a time: the rules, examples to listen to, then exam questions (Reading Part 4 and Part 5).', path: 'grammar', Icon: BookText },
+  grammar: { title: 'A2 Grammar', ar: 'القواعد A2', sub: 'A2 KET grammar, one unit at a time: the rules, examples to listen to, then exam questions (Reading Part 4 and Part 5).', path: 'grammar', Icon: BookText },
   conversation: { title: 'A2 Conversations', ar: 'المحادثات A2', sub: 'The conversations from each lesson’s listening exam. Listen and read along.', path: 'conversations', Icon: MessagesSquare },
   practice: { title: 'A2 Practice', ar: 'التدريب A2', sub: 'Word quizzes for every unit: meanings, Arabic, and sentences with a gap.', path: 'practice', Icon: Dumbbell },
   review: { title: 'A2 Review', ar: 'المراجعة A2', sub: 'A review after every two units: grammar and words together.', path: 'review', Icon: RefreshCcw },
@@ -397,7 +397,22 @@ function A2ExtraList({ kind }: { kind: A2ExtraKind }) {
     return (
       <div>
         <PageHeader title={page.title} ar={page.ar} sub={page.sub} icon={<Icon />} />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{all.map((x) => <ExtraChip key={x.id} x={x} s={s} label={`${x.title} · ${x.sub}`} />)}</div>
+        <div className="grid gap-4 lg:grid-cols-2">
+          {A2_GRAMMAR_UNITS.map((u) => {
+            const mine = all.filter((x) => x.unit === u.n);
+            return (
+              <Card key={u.n} className="p-4">
+                <div className="mb-3">
+                  <div className="text-sm font-bold uppercase tracking-wide text-coral-700">{u.mock ? 'Mock test' : `Unit ${u.n} · ${u.g}`}</div>
+                  <h2 className="text-xl font-bold text-navy">{u.title}</h2>
+                  {!u.mock && <Ar className="text-base">{u.ar}</Ar>}
+                  <p className="text-sm text-navy-500">{u.sub}</p>
+                </div>
+                <div className="space-y-1.5">{mine.map((x) => <ExtraChip key={x.id} x={x} s={s} />)}</div>
+              </Card>
+            );
+          })}
+        </div>
       </div>
     );
   }
@@ -417,7 +432,7 @@ function A2ExtraList({ kind }: { kind: A2ExtraKind }) {
           const mine = all.filter((x) => x.unit === u.n);
           return (
             <Card key={u.id} className="p-4">
-              <h2 className="mb-2 text-lg font-bold text-navy">A2 Unit {u.n}</h2>
+              <h2 className="mb-2 text-lg font-bold text-navy">Unit {u.n}</h2>
               {kind === 'practice' ? (
                 <div className="grid gap-2 md:grid-cols-3">{mine.map((x) => <ExtraChip key={x.id} x={x} s={s} />)}</div>
               ) : (

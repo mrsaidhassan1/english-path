@@ -1,0 +1,6302 @@
+[
+ {
+  "unit": 1,
+  "lesson": 1,
+  "title": "Introductions: I'm … / This is …",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "What's your name?",
+    "ar": "ما اسمك؟",
+    "a": "My name is Saad. I'm a new student."
+   },
+   {
+    "q": "Are you a student?",
+    "ar": "هل أنت طالب؟",
+    "a": "Yes, I am. I'm a student at IATC."
+   },
+   {
+    "q": "What's your class?",
+    "ar": "ما فصلك؟",
+    "a": "My class is FND 68. It's a good class."
+   },
+   {
+    "q": "Who is your teacher?",
+    "ar": "من معلمك؟",
+    "a": "My teacher is Mr Saeed. He is very nice."
+   },
+   {
+    "q": "Who is your classmate?",
+    "ar": "من زميلك في الفصل؟",
+    "a": "This is Ali. He is my classmate."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A new student",
+    "title": "New Student",
+    "prompts": [
+     "name?",
+     "college?",
+     "class?",
+     "teacher?",
+     "from – where?"
+    ],
+    "answers": [
+     "Name: **Fahad**",
+     "College: **IATC**",
+     "Class: **FND 68**",
+     "Teacher: **Mr Saeed**",
+     "From: **Riyadh**"
+    ],
+    "models": [
+     "What's his name?",
+     "What's his college?",
+     "What's his class?",
+     "Who's his teacher?",
+     "Where is he from?"
+    ]
+   },
+   {
+    "topic": "A classmate",
+    "title": "Ali",
+    "prompts": [
+     "name?",
+     "from – where?",
+     "class?",
+     "partner – who?",
+     "teacher – nice?"
+    ],
+    "answers": [
+     "Name: **Ali**",
+     "From: **Jeddah**",
+     "Class: **FND 68**",
+     "Partner: **Fahad**",
+     "Teacher: **yes, very nice**"
+    ],
+    "models": [
+     "What's his name?",
+     "Where is he from?",
+     "What's his class?",
+     "Who is his partner?",
+     "Is his teacher nice?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 1,
+  "lesson": 2,
+  "title": "Greetings: How are you?",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "How are you?",
+    "ar": "كيف حالك؟",
+    "a": "I'm fine, thank you. And you?"
+   },
+   {
+    "q": "What's your name?",
+    "ar": "ما اسمك؟",
+    "a": "My name is Turki. T-U-R-K-I."
+   },
+   {
+    "q": "Who is your partner?",
+    "ar": "من شريكك في الفصل؟",
+    "a": "My partner is Saud. He's my classmate."
+   },
+   {
+    "q": "Is this your book?",
+    "ar": "هل هذا كتابك؟",
+    "a": "Yes, it is. It's my English book."
+   },
+   {
+    "q": "What's your teacher's name?",
+    "ar": "ما اسم معلمك؟",
+    "a": "His name is Mr Saeed. He's very nice."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Turki's partner",
+    "title": "Saud",
+    "prompts": [
+     "name?",
+     "class?",
+     "how – today?",
+     "book – English?",
+     "teacher?"
+    ],
+    "answers": [
+     "Name: **Saud**",
+     "Class: **FND 68**",
+     "Today: **very well**",
+     "Book: **yes, it's in English**",
+     "Teacher: **Mr Ibrahim**"
+    ],
+    "models": [
+     "What's his name?",
+     "What's his class?",
+     "How is he today?",
+     "Is his book in English?",
+     "Who's his teacher?"
+    ]
+   },
+   {
+    "topic": "A new teacher",
+    "title": "Mr Karim",
+    "prompts": [
+     "name?",
+     "from – where?",
+     "room?",
+     "how – today?",
+     "phone?"
+    ],
+    "answers": [
+     "Name: **Mr Karim**",
+     "From: **Egypt**",
+     "Room: **Room 9**",
+     "Today: **fine, thanks**",
+     "Phone: **050 467 2139**"
+    ],
+    "models": [
+     "What's his name?",
+     "Where is he from?",
+     "What's his room?",
+     "How is he today?",
+     "What's his phone number?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 1,
+  "lesson": 3,
+  "title": "Everyday English: Good morning! Good night!",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "Good morning! How are you?",
+    "ar": "صباح الخير! كيف حالك؟",
+    "a": "Good morning! I'm fine, thank you."
+   },
+   {
+    "q": "What do you drink in the morning?",
+    "ar": "ماذا تشرب في الصباح؟",
+    "a": "I drink tea with milk. No sugar."
+   },
+   {
+    "q": "What do you say at night?",
+    "ar": "ماذا تقول في الليل؟",
+    "a": "Good night! Sleep well!"
+   },
+   {
+    "q": "What do you say to your teacher after class?",
+    "ar": "ماذا تقول لمعلمك بعد الحصة؟",
+    "a": "Goodbye, Mr Saeed! See you later!"
+   },
+   {
+    "q": "Is it a lovely day today?",
+    "ar": "هل اليوم جميل؟",
+    "a": "Yes, it is. It's sunny."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college café",
+    "title": "College Café",
+    "prompts": [
+     "open – when?",
+     "tea – price?",
+     "coffee – price?",
+     "milk?",
+     "sandwiches?"
+    ],
+    "answers": [
+     "Open: **8 am to 8 pm**",
+     "Tea: **3 riyals**",
+     "Coffee: **5 riyals**",
+     "Milk: **yes**",
+     "Sandwiches: **yes, cheese and chicken**"
+    ],
+    "models": [
+     "When is it open?",
+     "How much is the tea?",
+     "How much is the coffee?",
+     "Is there milk?",
+     "Are there sandwiches?"
+    ]
+   },
+   {
+    "topic": "Faisal's day",
+    "title": "Faisal",
+    "prompts": [
+     "morning – say?",
+     "college – how?",
+     "café – drink?",
+     "friend – say?",
+     "night – say?"
+    ],
+    "answers": [
+     "Morning: **Good morning, Dad!**",
+     "College: **very well, thanks**",
+     "Café: **a coffee, no milk**",
+     "Friend: **See you tomorrow!**",
+     "Night: **Good night! Sleep well!**"
+    ],
+    "models": [
+     "What does he say in the morning?",
+     "How is he at college?",
+     "What does he drink at the café?",
+     "What does his friend say?",
+     "What does his father say at night?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 1,
+  "lesson": 4,
+  "title": "What's this in English?",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "What's in your bag?",
+    "ar": "ماذا يوجد في حقيبتك؟",
+    "a": "A book, a notebook and a pen."
+   },
+   {
+    "q": "What's this in English?",
+    "ar": "ما هذا بالإنجليزية؟",
+    "a": "It's a phone. It's my phone."
+   },
+   {
+    "q": "Is this a pen or a pencil?",
+    "ar": "هل هذا قلم حبر أم قلم رصاص؟",
+    "a": "It's a pencil. It's black."
+   },
+   {
+    "q": "What's in our classroom?",
+    "ar": "ماذا يوجد في فصلنا؟",
+    "a": "A computer, a board and a window."
+   },
+   {
+    "q": "Is your phone new?",
+    "ar": "هل هاتفك جديد؟",
+    "a": "No, it isn't. It's old."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Yousef's bag",
+    "title": "In Yousef's Bag",
+    "prompts": [
+     "book?",
+     "phone?",
+     "camera?",
+     "food?",
+     "drink?"
+    ],
+    "answers": [
+     "Book: **an English book**",
+     "Phone: **yes, a black phone**",
+     "Camera: **yes, a small camera**",
+     "Food: **a sandwich**",
+     "Drink: **a bottle of water**"
+    ],
+    "models": [
+     "What book is in his bag?",
+     "Is there a phone?",
+     "Is there a camera?",
+     "What food is in his bag?",
+     "What drink is in his bag?"
+    ]
+   },
+   {
+    "topic": "Our classroom",
+    "title": "Room 12",
+    "prompts": [
+     "room – number?",
+     "computer?",
+     "television?",
+     "windows – how many?",
+     "board – colour?"
+    ],
+    "answers": [
+     "Room: **12**",
+     "Computer: **yes, one computer**",
+     "Television: **yes**",
+     "Windows: **two**",
+     "Board: **white**"
+    ],
+    "models": [
+     "What's the room number?",
+     "Is there a computer?",
+     "Is there a television?",
+     "How many windows are there?",
+     "What colour is the board?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 1,
+  "lesson": 5,
+  "title": "Numbers 1–10, names and plurals",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "What's your first name?",
+    "ar": "ما اسمك الأول؟",
+    "a": "My first name is Ahmed."
+   },
+   {
+    "q": "How do you spell it?",
+    "ar": "كيف تتهجّاه؟",
+    "a": "A-H-M-E-D."
+   },
+   {
+    "q": "What's your surname?",
+    "ar": "ما اسم عائلتك؟",
+    "a": "My surname is Alqahtani."
+   },
+   {
+    "q": "What's your ID number?",
+    "ar": "ما رقمك الجامعي؟",
+    "a": "My ID number is 123456."
+   },
+   {
+    "q": "How many students are in your group?",
+    "ar": "كم طالبًا في مجموعتك؟",
+    "a": "There are ten students in my group."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Abdullah's ID card",
+    "title": "Student ID Card",
+    "prompts": [
+     "first name?",
+     "surname?",
+     "number?",
+     "group?",
+     "students – how many?"
+    ],
+    "answers": [
+     "First name: **Abdullah**",
+     "Surname: **Alharbi**",
+     "Number: **993416**",
+     "Group: **3**",
+     "Students in the group: **8**"
+    ],
+    "models": [
+     "What's his first name?",
+     "What's his surname?",
+     "What's his student number?",
+     "What's his group?",
+     "How many students are in his group?"
+    ]
+   },
+   {
+    "topic": "A group photograph",
+    "title": "Group 3 Photo",
+    "prompts": [
+     "students – how many?",
+     "teachers – how many?",
+     "computers?",
+     "books?",
+     "class?"
+    ],
+    "answers": [
+     "Students: **8**",
+     "Teachers: **2**",
+     "Computers: **3**",
+     "Books: **10**",
+     "Class: **FND 68**"
+    ],
+    "models": [
+     "How many students are there?",
+     "How many teachers are there?",
+     "How many computers are there?",
+     "How many books are there?",
+     "What's the class?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 2,
+  "lesson": 1,
+  "title": "Countries and the world",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "Where are you from?",
+    "ar": "من أين أنت؟",
+    "a": "I'm from Tabuk. It's in the north."
+   },
+   {
+    "q": "Are you from Saudi Arabia?",
+    "ar": "هل أنت من السعودية؟",
+    "a": "Yes, I am. I'm Saudi."
+   },
+   {
+    "q": "What's the capital of Saudi Arabia?",
+    "ar": "ما عاصمة السعودية؟",
+    "a": "Riyadh. It's a big city."
+   },
+   {
+    "q": "Where is your teacher from?",
+    "ar": "من أين معلمك؟",
+    "a": "He's from Egypt. Egypt is in Africa."
+   },
+   {
+    "q": "Where do you live?",
+    "ar": "أين تسكن؟",
+    "a": "I live in Riyadh. I live with my family."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An English teacher",
+    "title": "Mr Adam",
+    "prompts": [
+     "name?",
+     "country?",
+     "capital?",
+     "England – where?",
+     "subject?"
+    ],
+    "answers": [
+     "Name: **Mr Adam**",
+     "Country: **England**",
+     "Capital: **London**",
+     "England is in: **Europe**",
+     "Subject: **English**"
+    ],
+    "models": [
+     "What's his name?",
+     "Where is he from?",
+     "What's the capital of his country?",
+     "Where is England?",
+     "What's his subject?"
+    ]
+   },
+   {
+    "topic": "Egypt",
+    "title": "Egypt",
+    "prompts": [
+     "where?",
+     "capital?",
+     "language?",
+     "teacher – from Egypt?",
+     "Cairo – big?"
+    ],
+    "answers": [
+     "Continent: **Africa**",
+     "Capital: **Cairo**",
+     "Language: **Arabic**",
+     "Teacher: **Mr Karim**",
+     "Cairo: **yes, very big**"
+    ],
+    "models": [
+     "Where is Egypt?",
+     "What's the capital of Egypt?",
+     "What's the language?",
+     "Who is from Egypt?",
+     "Is Cairo big?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 2,
+  "lesson": 2,
+  "title": "He / she / they • his / her",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "Do you have brothers or sisters?",
+    "ar": "هل لديك إخوة أو أخوات؟",
+    "a": "I have two brothers and one sister."
+   },
+   {
+    "q": "What's your father's name?",
+    "ar": "ما اسم والدك؟",
+    "a": "His name is Ibrahim. He's an engineer."
+   },
+   {
+    "q": "Who is your best friend?",
+    "ar": "من أفضل صديق لك؟",
+    "a": "My best friend is Bader. He's very nice."
+   },
+   {
+    "q": "Where is he from?",
+    "ar": "من أين هو؟",
+    "a": "He's from Jeddah. He's a student in Riyadh."
+   },
+   {
+    "q": "Where are your cousins from?",
+    "ar": "من أين أبناء عمك؟",
+    "a": "They're from Abha. They're students."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Saleh's friend",
+    "title": "Bader",
+    "prompts": [
+     "name?",
+     "from – where?",
+     "student – where?",
+     "brother – name?",
+     "brother – job?"
+    ],
+    "answers": [
+     "Name: **Bader**",
+     "From: **Jeddah**",
+     "Student: **in Riyadh**",
+     "Brother: **Faris**",
+     "Brother's job: **doctor**"
+    ],
+    "models": [
+     "What's his name?",
+     "Where is he from?",
+     "Where is he a student?",
+     "What's his brother's name?",
+     "What's his brother's job?"
+    ]
+   },
+   {
+    "topic": "Saleh's cousins",
+    "title": "Hamza and Talal",
+    "prompts": [
+     "names?",
+     "from – where?",
+     "students?",
+     "college – where?",
+     "Saleh – who?"
+    ],
+    "answers": [
+     "Names: **Hamza and Talal**",
+     "From: **Abha**",
+     "Students: **yes**",
+     "College: **a university in Abha**",
+     "Saleh: **their cousin**"
+    ],
+    "models": [
+     "What are their names?",
+     "Where are they from?",
+     "Are they students?",
+     "Where is their college?",
+     "Who is Saleh?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 2,
+  "lesson": 3,
+  "title": "Numbers 11–20",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "How old are you?",
+    "ar": "كم عمرك؟",
+    "a": "I'm eighteen years old. I'm a student."
+   },
+   {
+    "q": "What's your room number?",
+    "ar": "ما رقم فصلك؟",
+    "a": "It's Room 13. It's on the first floor."
+   },
+   {
+    "q": "How many students are in your class?",
+    "ar": "كم طالبًا في فصلك؟",
+    "a": "There are twenty-six students."
+   },
+   {
+    "q": "Is your teacher from Riyadh?",
+    "ar": "هل معلمك من الرياض؟",
+    "a": "No, he isn't. He's from Egypt."
+   },
+   {
+    "q": "What's twelve plus eight?",
+    "ar": "كم يساوي اثنا عشر زائد ثمانية؟",
+    "a": "It's twenty."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The maths class",
+    "title": "Maths Class",
+    "prompts": [
+     "room?",
+     "teacher?",
+     "page?",
+     "students – how many?",
+     "time?"
+    ],
+    "answers": [
+     "Room: **13**",
+     "Teacher: **Mr Tariq**",
+     "Page: **14**",
+     "Students: **18**",
+     "Time: **11 o'clock**"
+    ],
+    "models": [
+     "What's the room number?",
+     "Who's the teacher?",
+     "What page is it?",
+     "How many students are there?",
+     "What time is it?"
+    ]
+   },
+   {
+    "topic": "A student",
+    "title": "Fahad",
+    "prompts": [
+     "name?",
+     "age?",
+     "from – where?",
+     "room?",
+     "bus – number?"
+    ],
+    "answers": [
+     "Name: **Fahad**",
+     "Age: **18**",
+     "From: **Hail**",
+     "Room: **16**",
+     "Bus: **12**"
+    ],
+    "models": [
+     "What's his name?",
+     "How old is he?",
+     "Where is he from?",
+     "What's his room number?",
+     "What's his bus number?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 2,
+  "lesson": 4,
+  "title": "Numbers 21–30 • How old are you?",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "How old are you?",
+    "ar": "كم عمرك؟",
+    "a": "I'm twenty-one. I'm a student."
+   },
+   {
+    "q": "How old is your brother?",
+    "ar": "كم عمر أخيك؟",
+    "a": "He's twenty-five. He's an engineer."
+   },
+   {
+    "q": "Are you tall or short?",
+    "ar": "هل أنت طويل أم قصير؟",
+    "a": "I'm tall. My brother is short."
+   },
+   {
+    "q": "What's your bus number?",
+    "ar": "ما رقم حافلتك؟",
+    "a": "It's bus twenty-three."
+   },
+   {
+    "q": "Is there a big mall near your house?",
+    "ar": "هل يوجد مركز تسوق كبير قرب بيتك؟",
+    "a": "Yes, there is. It's very big."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The Kingdom Tower",
+    "title": "Kingdom Tower",
+    "prompts": [
+     "city?",
+     "tall?",
+     "mall?",
+     "road?",
+     "bus – number?"
+    ],
+    "answers": [
+     "City: **Riyadh**",
+     "Tall: **yes, very tall**",
+     "Mall: **yes, a big mall**",
+     "Road: **King Fahd Road**",
+     "Bus: **23**"
+    ],
+    "models": [
+     "Where is it?",
+     "Is it tall?",
+     "Is there a mall?",
+     "What road is it on?",
+     "What's the bus number?"
+    ]
+   },
+   {
+    "topic": "Fawaz's brothers",
+    "title": "Mansour and Ibrahim",
+    "prompts": [
+     "names?",
+     "Mansour – age?",
+     "Ibrahim – age?",
+     "Ibrahim – job?",
+     "married – who?"
+    ],
+    "answers": [
+     "Names: **Mansour and Ibrahim**",
+     "Mansour: **25**",
+     "Ibrahim: **29**",
+     "Ibrahim's job: **teacher**",
+     "Married: **Ibrahim**"
+    ],
+    "models": [
+     "What are their names?",
+     "How old is Mansour?",
+     "How old is Ibrahim?",
+     "What's Ibrahim's job?",
+     "Who is married?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 2,
+  "lesson": 5,
+  "title": "Where are they from? Fantastic / awful",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "What's your city like?",
+    "ar": "كيف مدينتك؟",
+    "a": "It's big and beautiful. The weather is hot."
+   },
+   {
+    "q": "Is the weather hot today?",
+    "ar": "هل الطقس حار اليوم؟",
+    "a": "Yes, it is. It's very hot."
+   },
+   {
+    "q": "What's a beautiful building in Riyadh?",
+    "ar": "ما مبنى جميل في الرياض؟",
+    "a": "The Kingdom Tower. It's fantastic."
+   },
+   {
+    "q": "Is there a big hospital near your house?",
+    "ar": "هل يوجد مستشفى كبير قرب بيتك؟",
+    "a": "Yes, there is. It's very near."
+   },
+   {
+    "q": "Is the traffic awful in Riyadh?",
+    "ar": "هل الزحام سيئ في الرياض؟",
+    "a": "Yes, it is! It's awful in the evening."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Tourists in Riyadh",
+    "title": "Imran and Bilal",
+    "prompts": [
+     "from – where?",
+     "jobs?",
+     "hotel – where?",
+     "Riyadh – like?",
+     "weather?"
+    ],
+    "answers": [
+     "From: **Pakistan**",
+     "Jobs: **a doctor and an engineer**",
+     "Hotel: **near the city centre**",
+     "Riyadh: **fantastic**",
+     "Weather: **hot and windy**"
+    ],
+    "models": [
+     "Where are they from?",
+     "What are their jobs?",
+     "Where is their hotel?",
+     "What is Riyadh like?",
+     "What is the weather like?"
+    ]
+   },
+   {
+    "topic": "A hotel in Jeddah",
+    "title": "Sea View Hotel",
+    "prompts": [
+     "name?",
+     "where?",
+     "price?",
+     "restaurant?",
+     "beach – near?"
+    ],
+    "answers": [
+     "Name: **Sea View Hotel**",
+     "Place: **on the Corniche, Jeddah**",
+     "Price: **400 riyals a night**",
+     "Restaurant: **yes, a fish restaurant**",
+     "Beach: **yes, very near**"
+    ],
+    "models": [
+     "What's the name of the hotel?",
+     "Where is it?",
+     "How much is it?",
+     "Is there a restaurant?",
+     "Is the beach near?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 3,
+  "lesson": 1,
+  "title": "Jobs",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What's your father's job?",
+    "ar": "ما وظيفة والدك؟",
+    "a": "He's an engineer. He works at the airport."
+   },
+   {
+    "q": "Are you a student or do you work?",
+    "ar": "هل أنت طالب أم تعمل؟",
+    "a": "I'm a student. I study English."
+   },
+   {
+    "q": "What job do you want?",
+    "ar": "ما الوظيفة التي تريدها؟",
+    "a": "I want to be an aircraft technician."
+   },
+   {
+    "q": "What's your brother's job?",
+    "ar": "ما وظيفة أخيك؟",
+    "a": "He's a police officer. He works in Riyadh."
+   },
+   {
+    "q": "Is your uncle a doctor?",
+    "ar": "هل عمك طبيب؟",
+    "a": "No, he isn't. He's a businessman."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A police officer",
+    "title": "Faisal",
+    "prompts": [
+     "job?",
+     "work – where?",
+     "soldier?",
+     "from – where?",
+     "age?"
+    ],
+    "answers": [
+     "Job: **police officer**",
+     "Works: **at the airport**",
+     "Soldier: **no, he isn't**",
+     "From: **Riyadh**",
+     "Age: **30**"
+    ],
+    "models": [
+     "What's his job?",
+     "Where does he work?",
+     "Is he a soldier?",
+     "Where is he from?",
+     "How old is he?"
+    ]
+   },
+   {
+    "topic": "A chef",
+    "title": "Saleh",
+    "prompts": [
+     "name?",
+     "restaurant – where?",
+     "food – good?",
+     "from – where?",
+     "work – days?"
+    ],
+    "answers": [
+     "Name: **Saleh**",
+     "Restaurant: **the airport café**",
+     "Food: **very good**",
+     "From: **Dammam**",
+     "Days: **Sunday to Thursday**"
+    ],
+    "models": [
+     "What's his name?",
+     "Where's his restaurant?",
+     "Is his food good?",
+     "Where is he from?",
+     "What days does he work?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 3,
+  "lesson": 2,
+  "title": "Personal information",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "What's your address?",
+    "ar": "ما عنوانك؟",
+    "a": "It's 14 King Abdullah Road, Riyadh."
+   },
+   {
+    "q": "What's your phone number?",
+    "ar": "ما رقم هاتفك؟",
+    "a": "It's 055 321 7489."
+   },
+   {
+    "q": "Are you married?",
+    "ar": "هل أنت متزوج؟",
+    "a": "No, I'm not. I'm single."
+   },
+   {
+    "q": "Where do you live?",
+    "ar": "أين تسكن؟",
+    "a": "I live in Riyadh. I live in a house."
+   },
+   {
+    "q": "What's your nationality?",
+    "ar": "ما جنسيتك؟",
+    "a": "I'm Saudi. I'm from Riyadh."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Nawaf's student form",
+    "title": "Student Form",
+    "prompts": [
+     "full name?",
+     "age?",
+     "address?",
+     "phone?",
+     "married?"
+    ],
+    "answers": [
+     "Name: **Nawaf Alshehri**",
+     "Age: **19**",
+     "Address: **14 King Abdullah Road, Riyadh**",
+     "Phone: **055 321 7489**",
+     "Married: **no, single**"
+    ],
+    "models": [
+     "What's his full name?",
+     "How old is he?",
+     "What's his address?",
+     "What's his phone number?",
+     "Is he married?"
+    ]
+   },
+   {
+    "topic": "A new teacher",
+    "title": "Mr Pedro",
+    "prompts": [
+     "name?",
+     "nationality?",
+     "email?",
+     "office – number?",
+     "married?"
+    ],
+    "answers": [
+     "Name: **Mr Pedro**",
+     "Nationality: **Brazilian**",
+     "Email: **pedro.t@email.com**",
+     "Office: **Room 7**",
+     "Married: **yes, with two children**"
+    ],
+    "models": [
+     "What's his name?",
+     "What's his nationality?",
+     "What's his email address?",
+     "What's his office number?",
+     "Is he married?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 3,
+  "lesson": 3,
+  "title": "The charity walk: We're on a mountain!",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "Are you tired today?",
+    "ar": "هل أنت متعب اليوم؟",
+    "a": "No, I'm not. I'm fine."
+   },
+   {
+    "q": "Are you happy at IATC?",
+    "ar": "هل أنت سعيد في الكلية؟",
+    "a": "Yes, I am. My classmates are nice."
+   },
+   {
+    "q": "Do you like walking?",
+    "ar": "هل تحب المشي؟",
+    "a": "Yes, I do. I walk in the park at the weekend."
+   },
+   {
+    "q": "Is your brother a student?",
+    "ar": "هل أخوك طالب؟",
+    "a": "No, he isn't. He's a soldier."
+   },
+   {
+    "q": "Are your friends from Riyadh?",
+    "ar": "هل أصدقاؤك من الرياض؟",
+    "a": "Yes, they are. They're my classmates."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The charity walk",
+    "title": "College Charity Walk",
+    "prompts": [
+     "where?",
+     "how long?",
+     "for – who?",
+     "students – how many?",
+     "finish – time?"
+    ],
+    "answers": [
+     "Place: **Wadi Hanifah**",
+     "Length: **12 kilometres**",
+     "For: **a hospital in Riyadh**",
+     "Students: **200**",
+     "Finish: **5 o'clock**"
+    ],
+    "models": [
+     "Where is it?",
+     "How long is it?",
+     "Who is it for?",
+     "How many students are there?",
+     "What time does it finish?"
+    ]
+   },
+   {
+    "topic": "Hassan and Saeed",
+    "title": "Hassan and Saeed",
+    "prompts": [
+     "from – where?",
+     "brothers?",
+     "tired?",
+     "happy?",
+     "friend – name?"
+    ],
+    "answers": [
+     "From: **Riyadh**",
+     "Brothers: **yes, they are**",
+     "Tired: **Saeed is tired**",
+     "Happy: **yes, happy and excited**",
+     "Friend: **Waleed**"
+    ],
+    "models": [
+     "Where are they from?",
+     "Are they brothers?",
+     "Are they tired?",
+     "Are they happy?",
+     "What's their friend's name?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 3,
+  "lesson": 4,
+  "title": "Social expressions: Excuse me! Sorry!",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "What do you say when you don't understand?",
+    "ar": "ماذا تقول عندما لا تفهم؟",
+    "a": "Sorry, I don't understand. Can you repeat, please?"
+   },
+   {
+    "q": "Is the train station near your house?",
+    "ar": "هل محطة القطار قريبة من بيتك؟",
+    "a": "No, it isn't. It's far."
+   },
+   {
+    "q": "Is the town centre busy?",
+    "ar": "هل وسط المدينة مزدحم؟",
+    "a": "Yes, it is. It's very busy in the evening."
+   },
+   {
+    "q": "What do you say when you need help?",
+    "ar": "ماذا تقول عندما تحتاج مساعدة؟",
+    "a": "Excuse me! Can you help me, please?"
+   },
+   {
+    "q": "What do you say when someone says thank you?",
+    "ar": "ماذا تقول عندما يشكرك شخص؟",
+    "a": "You're welcome!"
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The train station",
+    "title": "Riyadh Train Station",
+    "prompts": [
+     "where?",
+     "ticket office – where?",
+     "café?",
+     "train to Dammam – time?",
+     "platform?"
+    ],
+    "answers": [
+     "Place: **next to the big mall**",
+     "Ticket office: **next to the café**",
+     "Café: **yes**",
+     "Train to Dammam: **10:30**",
+     "Platform: **2**"
+    ],
+    "models": [
+     "Where is the station?",
+     "Where's the ticket office?",
+     "Is there a café?",
+     "What time is the train to Dammam?",
+     "What platform is it?"
+    ]
+   },
+   {
+    "topic": "The town centre",
+    "title": "Town Centre",
+    "prompts": [
+     "far?",
+     "shops?",
+     "bank?",
+     "bus – number?",
+     "mosque?"
+    ],
+    "answers": [
+     "Far: **no, 10 minutes on foot**",
+     "Shops: **yes, a lot of shops**",
+     "Bank: **yes, next to the bus station**",
+     "Bus: **number 9**",
+     "Mosque: **yes, a big mosque**"
+    ],
+    "models": [
+     "Is it far?",
+     "Are there any shops?",
+     "Is there a bank?",
+     "What's the bus number?",
+     "Is there a mosque?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 3,
+  "lesson": 5,
+  "title": "Adjectives • questions and short answers",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "Is English easy or difficult?",
+    "ar": "هل الإنجليزية سهلة أم صعبة؟",
+    "a": "It's difficult, but it's important."
+   },
+   {
+    "q": "Is your classroom quiet or noisy?",
+    "ar": "هل فصلك هادئ أم مزعج؟",
+    "a": "It's noisy! But it's clean."
+   },
+   {
+    "q": "Is your English class interesting?",
+    "ar": "هل حصة الإنجليزية ممتعة؟",
+    "a": "Yes, it is. It's very interesting."
+   },
+   {
+    "q": "Are your answers usually correct?",
+    "ar": "هل إجاباتك صحيحة عادة؟",
+    "a": "Yes, they are. But spelling is difficult for me."
+   },
+   {
+    "q": "What's an important subject for you?",
+    "ar": "ما المادة المهمة بالنسبة لك؟",
+    "a": "English. It's important for my job."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college magazine",
+    "title": "College Magazine",
+    "prompts": [
+     "pages – how many?",
+     "quiz – page?",
+     "questions – how many?",
+     "price?",
+     "where?"
+    ],
+    "answers": [
+     "Pages: **40**",
+     "Quiz: **page 4**",
+     "Questions: **20**",
+     "Price: **free**",
+     "Place: **the library**"
+    ],
+    "models": [
+     "How many pages are there?",
+     "What page is the quiz on?",
+     "How many questions are there?",
+     "How much is it?",
+     "Where is it?"
+    ]
+   },
+   {
+    "topic": "The quiz winner",
+    "title": "Mansour",
+    "prompts": [
+     "name?",
+     "class?",
+     "answers – correct?",
+     "happy?",
+     "test – boring?"
+    ],
+    "answers": [
+     "Name: **Mansour**",
+     "Class: **FND 64**",
+     "Answers: **all correct**",
+     "Happy: **yes, very happy**",
+     "Test: **no, very interesting**"
+    ],
+    "models": [
+     "What's his name?",
+     "What's his class?",
+     "Are all his answers correct?",
+     "Is he happy?",
+     "Is the test boring?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 4,
+  "lesson": 1,
+  "title": "My family: our / their",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "Tell me about your family.",
+    "ar": "حدثني عن عائلتك.",
+    "a": "There are six people in my family. We live in Riyadh."
+   },
+   {
+    "q": "How many brothers and sisters do you have?",
+    "ar": "كم أخًا وأختًا لديك؟",
+    "a": "I have three brothers and one sister."
+   },
+   {
+    "q": "What are your parents' names?",
+    "ar": "ما اسما والديك؟",
+    "a": "My father is Mohammed, and my mother is Latifa."
+   },
+   {
+    "q": "Where do your grandparents live?",
+    "ar": "أين يسكن جدّاك؟",
+    "a": "They live in Qassim. Their house is big."
+   },
+   {
+    "q": "Is your brother married?",
+    "ar": "هل أخوك متزوج؟",
+    "a": "Yes, he is. He has a son."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Abdulaziz's family",
+    "title": "Abdulaziz's Family",
+    "prompts": [
+     "parents – names?",
+     "children – how many?",
+     "sister – name?",
+     "Sami – married?",
+     "grandparents – where?"
+    ],
+    "answers": [
+     "Parents: **Mohammed and Latifa**",
+     "Children: **four (three sons, one daughter)**",
+     "Sister: **Reem**",
+     "Sami: **yes, his wife is Hessa**",
+     "Grandparents: **Qassim**"
+    ],
+    "models": [
+     "What are his parents' names?",
+     "How many children are there?",
+     "What's his sister's name?",
+     "Is Sami married?",
+     "Where are his grandparents?"
+    ]
+   },
+   {
+    "topic": "Fahad's family",
+    "title": "Fahad's Family",
+    "prompts": [
+     "father – name?",
+     "children – how many?",
+     "Turki's daughter – name?",
+     "sister – job?",
+     "grandparents – where?"
+    ],
+    "answers": [
+     "Father: **Saad**",
+     "Children: **five**",
+     "Turki's daughter: **Lulu (2)**",
+     "Sister: **nurse**",
+     "Grandparents: **with the family**"
+    ],
+    "models": [
+     "What's his father's name?",
+     "How many children are there?",
+     "What's Turki's daughter's name?",
+     "What's his sister's job?",
+     "Where do his grandparents live?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 4,
+  "lesson": 2,
+  "title": "Possessive 's: jobs and places",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "What's your father's job?",
+    "ar": "ما وظيفة والدك؟",
+    "a": "He's an accountant. His office is in a big company."
+   },
+   {
+    "q": "Where's your father's office?",
+    "ar": "أين مكتب والدك؟",
+    "a": "It's in the city centre. It's near the bank."
+   },
+   {
+    "q": "Is your house near the college?",
+    "ar": "هل بيتك قريب من الكلية؟",
+    "a": "No, it isn't. It's far."
+   },
+   {
+    "q": "What's your brother's job?",
+    "ar": "ما وظيفة أخيك؟",
+    "a": "He's a bank manager. He works in a bank."
+   },
+   {
+    "q": "What's your uncle's job?",
+    "ar": "ما وظيفة عمك؟",
+    "a": "He's a chef. He works in a hotel."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Adel Alghamdi",
+    "title": "Adel Alghamdi",
+    "prompts": [
+     "job?",
+     "office – where?",
+     "office – big?",
+     "wife – job?",
+     "father's hotel – where?"
+    ],
+    "answers": [
+     "Job: **bank manager**",
+     "Office: **in a bank near his home**",
+     "Big: **yes**",
+     "Wife: **part-time teacher**",
+     "Father's hotel: **Taif**"
+    ],
+    "models": [
+     "What's his job?",
+     "Where's his office?",
+     "Is his office big?",
+     "What's his wife's job?",
+     "Where is his father's hotel?"
+    ]
+   },
+   {
+    "topic": "Yasser",
+    "title": "Yasser",
+    "prompts": [
+     "job?",
+     "company – where?",
+     "office – big?",
+     "brother – name?",
+     "brother's college – where?"
+    ],
+    "answers": [
+     "Job: **accountant**",
+     "Company: **in the city centre**",
+     "Office: **small**",
+     "Brother: **Talal**",
+     "Talal's college: **IATC, near the airport**"
+    ],
+    "models": [
+     "What's his job?",
+     "Where's his company?",
+     "Is his office big?",
+     "What's his brother's name?",
+     "Where's his brother's college?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 4,
+  "lesson": 3,
+  "title": "My best friend",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "Describe your best friend.",
+    "ar": "صف أفضل صديق لك.",
+    "a": "My best friend is Ali. He is friendly and funny."
+   },
+   {
+    "q": "Where is he from?",
+    "ar": "من أين هو؟",
+    "a": "He's from a village in the north. He lives in Riyadh now."
+   },
+   {
+    "q": "What does he look like?",
+    "ar": "كيف يبدو شكله؟",
+    "a": "He's tall. He has short black hair."
+   },
+   {
+    "q": "What do you do together?",
+    "ar": "ماذا تفعلان معًا؟",
+    "a": "We play football. We chat a lot."
+   },
+   {
+    "q": "Do you have a lot of friends?",
+    "ar": "هل لديك الكثير من الأصدقاء؟",
+    "a": "Yes, I do. I have a lot of friends at college."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Sultan's best friend",
+    "title": "Omar",
+    "prompts": [
+     "name?",
+     "from – where?",
+     "hair?",
+     "eyes?",
+     "favourite team?"
+    ],
+    "answers": [
+     "Name: **Omar**",
+     "From: **a village near Tabuk**",
+     "Hair: **short and black**",
+     "Eyes: **brown**",
+     "Team: **Al Hilal**"
+    ],
+    "models": [
+     "What's his name?",
+     "Where is he from?",
+     "What colour is his hair?",
+     "What colour are his eyes?",
+     "What's his favourite team?"
+    ]
+   },
+   {
+    "topic": "Hamza",
+    "title": "Hamza",
+    "prompts": [
+     "age?",
+     "town?",
+     "car?",
+     "university?",
+     "gym – when?"
+    ],
+    "answers": [
+     "Age: **20**",
+     "Town: **Al-Kharj**",
+     "Car: **a white car**",
+     "University: **King Saud University**",
+     "Gym: **Monday and Wednesday**"
+    ],
+    "models": [
+     "How old is he?",
+     "Where is he from?",
+     "What colour is his car?",
+     "Where does he study?",
+     "When does he go to the gym?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 4,
+  "lesson": 4,
+  "title": "has / have • sport",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What's your favourite sport?",
+    "ar": "ما رياضتك المفضلة؟",
+    "a": "Football. I play every Friday."
+   },
+   {
+    "q": "What's your favourite team?",
+    "ar": "ما فريقك المفضل؟",
+    "a": "Al Hilal. They have good players."
+   },
+   {
+    "q": "Do you have a football?",
+    "ar": "هل لديك كرة قدم؟",
+    "a": "Yes, I do. I have a new football."
+   },
+   {
+    "q": "Who is the best player in your class?",
+    "ar": "من أفضل لاعب في فصلك؟",
+    "a": "Badr. He has a lot of goals."
+   },
+   {
+    "q": "Is there a sports centre near your house?",
+    "ar": "هل يوجد مركز رياضي قرب بيتك؟",
+    "a": "Yes, there is. It's very big."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The football match",
+    "title": "College Football Match",
+    "prompts": [
+     "day?",
+     "place?",
+     "time?",
+     "tickets – price?",
+     "shirts – colour?"
+    ],
+    "answers": [
+     "Day: **Thursday, 1 October**",
+     "Place: **the college sports centre**",
+     "Time: **5 o'clock**",
+     "Tickets: **free for students**",
+     "Shirts: **blue**"
+    ],
+    "models": [
+     "What day is it?",
+     "Where is it?",
+     "What time is it?",
+     "How much are the tickets?",
+     "What colour are the shirts?"
+    ]
+   },
+   {
+    "topic": "The college team",
+    "title": "College Football Team",
+    "prompts": [
+     "coach – name?",
+     "players – how many?",
+     "best player?",
+     "goals – how many?",
+     "matches – when?"
+    ],
+    "answers": [
+     "Coach: **Mr Nabil**",
+     "Players: **11**",
+     "Best player: **Badr**",
+     "Goals: **20 this year**",
+     "Matches: **every Thursday**"
+    ],
+    "models": [
+     "What's the coach's name?",
+     "How many players are there?",
+     "Who is the best player?",
+     "How many goals does he have?",
+     "When are the matches?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 4,
+  "lesson": 5,
+  "title": "The alphabet • on the phone",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "How do you spell your first name?",
+    "ar": "كيف تتهجّى اسمك الأول؟",
+    "a": "T-U-R-K-I. Turki."
+   },
+   {
+    "q": "How do you spell your surname?",
+    "ar": "كيف تتهجّى اسم عائلتك؟",
+    "a": "A-L-Q-A-H-T-A-N-I."
+   },
+   {
+    "q": "What's your mobile number?",
+    "ar": "ما رقم جوالك؟",
+    "a": "It's 050 418 2736."
+   },
+   {
+    "q": "Do you have an email address?",
+    "ar": "هل لديك بريد إلكتروني؟",
+    "a": "Yes, I do. It's turki.q@email.com."
+   },
+   {
+    "q": "Who do you call every day?",
+    "ar": "بمن تتصل كل يوم؟",
+    "a": "I call my brother. He's in Qassim."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A phone message",
+    "title": "Message",
+    "prompts": [
+     "for – who?",
+     "from – who?",
+     "surname – spell?",
+     "phone number?",
+     "email?"
+    ],
+    "answers": [
+     "For: **Mr Hamdan**",
+     "From: **Faris**",
+     "Surname: **A-L-S-U-B-A-I-E**",
+     "Phone: **050 418 2736**",
+     "Email: **faris.s@email.com**"
+    ],
+    "models": [
+     "Who is the message for?",
+     "Who is it from?",
+     "How do you spell his surname?",
+     "What's his phone number?",
+     "What's his email address?"
+    ]
+   },
+   {
+    "topic": "The student office",
+    "title": "Student Office",
+    "prompts": [
+     "phone number?",
+     "open – when?",
+     "manager – name?",
+     "email?",
+     "where?"
+    ],
+    "answers": [
+     "Phone: **011 465 1200**",
+     "Open: **Sunday to Thursday, 8 to 4**",
+     "Manager: **Mr Hamdan**",
+     "Email: **students@college.com**",
+     "Place: **Building 1, ground floor**"
+    ],
+    "models": [
+     "What's the phone number?",
+     "When is it open?",
+     "What's the manager's name?",
+     "What's the email address?",
+     "Where is it?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 5,
+  "lesson": 1,
+  "title": "Sports, food and drinks",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "What's your favourite food?",
+    "ar": "ما طعامك المفضل؟",
+    "a": "Kabsa. It's delicious."
+   },
+   {
+    "q": "What do you drink in the morning?",
+    "ar": "ماذا تشرب في الصباح؟",
+    "a": "I drink tea with milk."
+   },
+   {
+    "q": "What do you eat at college?",
+    "ar": "ماذا تأكل في الكلية؟",
+    "a": "I eat sandwiches in the café."
+   },
+   {
+    "q": "What sport do you play?",
+    "ar": "ما الرياضة التي تمارسها؟",
+    "a": "I play football. I play with my friends."
+   },
+   {
+    "q": "Do you like swimming?",
+    "ar": "هل تحب السباحة؟",
+    "a": "Yes, I do. I go swimming in the summer."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college café",
+    "title": "College Café",
+    "prompts": [
+     "open – when?",
+     "food – what?",
+     "drinks?",
+     "sandwich – price?",
+     "sit – outside?"
+    ],
+    "answers": [
+     "Open: **7 am to 8 pm**",
+     "Food: **sandwiches, salads, pizza**",
+     "Drinks: **tea, coffee, orange juice**",
+     "Sandwich: **10 riyals**",
+     "Outside: **yes**"
+    ],
+    "models": [
+     "When is it open?",
+     "What food is there?",
+     "What drinks are there?",
+     "How much is a sandwich?",
+     "Can I sit outside?"
+    ]
+   },
+   {
+    "topic": "A tennis club",
+    "title": "City Tennis Club",
+    "prompts": [
+     "where?",
+     "open – days?",
+     "price?",
+     "coach?",
+     "shop?"
+    ],
+    "answers": [
+     "Place: **near the Kingdom Tower**",
+     "Open: **every day**",
+     "Price: **50 riyals an hour**",
+     "Coach: **Mr Pedro, from Brazil**",
+     "Shop: **yes, balls and rackets**"
+    ],
+    "models": [
+     "Where is it?",
+     "What days is it open?",
+     "How much is it?",
+     "Who is the coach?",
+     "Is there a shop?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 5,
+  "lesson": 2,
+  "title": "I like … / I don't like …",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "What do you like doing at the weekend?",
+    "ar": "ماذا تحب أن تفعل في نهاية الأسبوع؟",
+    "a": "I like camping. I go with my friends."
+   },
+   {
+    "q": "Do you like reading?",
+    "ar": "هل تحب القراءة؟",
+    "a": "No, I don't. I like football."
+   },
+   {
+    "q": "Do you like cooking?",
+    "ar": "هل تحب الطبخ؟",
+    "a": "Yes, I do. I cook eggs for breakfast."
+   },
+   {
+    "q": "What don't you like?",
+    "ar": "ما الذي لا تحبه؟",
+    "a": "I don't like television. It's boring."
+   },
+   {
+    "q": "Do you like animals?",
+    "ar": "هل تحب الحيوانات؟",
+    "a": "Yes, I do. I love horses."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Ali, the twin",
+    "title": "Ali",
+    "prompts": [
+     "loves – what?",
+     "likes – what?",
+     "doesn't like – what?",
+     "camping – where?",
+     "lives – where?"
+    ],
+    "answers": [
+     "Loves: **football**",
+     "Likes: **reading**",
+     "Doesn't like: **television**",
+     "Camping: **in the mountains**",
+     "Lives: **in a flat in Riyadh**"
+    ],
+    "models": [
+     "What does he love?",
+     "What does he like?",
+     "What doesn't he like?",
+     "Where does he go camping?",
+     "Where does he live?"
+    ]
+   },
+   {
+    "topic": "Grandfather's farm",
+    "title": "Grandfather's Farm",
+    "prompts": [
+     "where?",
+     "animals – what?",
+     "horses – how many?",
+     "visit – when?",
+     "big?"
+    ],
+    "answers": [
+     "Place: **near Qassim**",
+     "Animals: **a camel and two horses**",
+     "Horses: **2**",
+     "Visit: **at the weekend**",
+     "Big: **yes, very big**"
+    ],
+    "models": [
+     "Where is the farm?",
+     "What animals are there?",
+     "How many horses are there?",
+     "When do they visit?",
+     "Is it big?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 5,
+  "lesson": 3,
+  "title": "Restaurants and languages • a / an",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "What languages do you speak?",
+    "ar": "ما اللغات التي تتحدثها؟",
+    "a": "I speak Arabic and a little English."
+   },
+   {
+    "q": "Do you like spicy food?",
+    "ar": "هل تحب الطعام الحار؟",
+    "a": "Yes, I do. I love Indian food."
+   },
+   {
+    "q": "What's your favourite restaurant?",
+    "ar": "ما مطعمك المفضل؟",
+    "a": "An Italian restaurant near my house. I love pizza."
+   },
+   {
+    "q": "What do you order in a restaurant?",
+    "ar": "ماذا تطلب في المطعم؟",
+    "a": "I order chicken and rice. And a juice."
+   },
+   {
+    "q": "Where do you live and study?",
+    "ar": "أين تسكن وتدرس؟",
+    "a": "I live in Riyadh, and I study at IATC."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An Indian restaurant",
+    "title": "Taj Restaurant",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "menu – languages?",
+     "spicy food?",
+     "curry – price?"
+    ],
+    "answers": [
+     "Place: **Olaya Street**",
+     "Open: **1 pm to midnight**",
+     "Menu: **English and Arabic**",
+     "Spicy food: **yes, and food that isn't spicy**",
+     "Curry: **35 riyals**"
+    ],
+    "models": [
+     "Where is the restaurant?",
+     "When is it open?",
+     "What languages is the menu in?",
+     "Is the food spicy?",
+     "How much is the curry?"
+    ]
+   },
+   {
+    "topic": "Joseph, the waiter",
+    "title": "Joseph",
+    "prompts": [
+     "from – where?",
+     "languages – how many?",
+     "work – days?",
+     "day off – where?",
+     "food – likes?"
+    ],
+    "answers": [
+     "From: **the Philippines**",
+     "Languages: **4**",
+     "Works: **six days a week**",
+     "Day off: **an Italian restaurant with friends**",
+     "Likes: **pizza (no spicy food)**"
+    ],
+    "models": [
+     "Where is he from?",
+     "How many languages does he speak?",
+     "How many days does he work?",
+     "Where does he go on his day off?",
+     "What food does he like?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 5,
+  "lesson": 4,
+  "title": "Nationalities • adjective + noun",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "What's your nationality?",
+    "ar": "ما جنسيتك؟",
+    "a": "I'm Saudi Arabian. I'm from Riyadh."
+   },
+   {
+    "q": "Where is your teacher from?",
+    "ar": "من أين معلمك؟",
+    "a": "He's British. He's from London."
+   },
+   {
+    "q": "Is your father's car Japanese?",
+    "ar": "هل سيارة والدك يابانية؟",
+    "a": "No, it isn't. It's German."
+   },
+   {
+    "q": "What food from other countries do you like?",
+    "ar": "ما الطعام من بلدان أخرى الذي تحبه؟",
+    "a": "I like Italian pizza and Turkish coffee."
+   },
+   {
+    "q": "What language do they speak in Pakistan?",
+    "ar": "ما اللغة التي يتحدثونها في باكستان؟",
+    "a": "They speak Urdu and English."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A hotel guest",
+    "title": "Mr Tanaka",
+    "prompts": [
+     "name?",
+     "nationality?",
+     "room?",
+     "languages?",
+     "breakfast – time?"
+    ],
+    "answers": [
+     "Name: **Mr Tanaka**",
+     "Nationality: **Japanese**",
+     "Room: **204**",
+     "Languages: **Japanese and English**",
+     "Breakfast: **7 o'clock**"
+    ],
+    "models": [
+     "What's his name?",
+     "What's his nationality?",
+     "What's his room number?",
+     "What languages does he speak?",
+     "What time is breakfast?"
+    ]
+   },
+   {
+    "topic": "Ziyad's things",
+    "title": "Ziyad's Things",
+    "prompts": [
+     "father's car?",
+     "brother's car?",
+     "phone?",
+     "computer?",
+     "coffee?"
+    ],
+    "answers": [
+     "Father's car: **Japanese**",
+     "Brother's car: **German**",
+     "Phone: **Chinese**",
+     "Computer: **American**",
+     "Coffee: **Turkish**"
+    ],
+    "models": [
+     "Where's his father's car from?",
+     "Where's his brother's car from?",
+     "Where's his phone from?",
+     "Where's his computer from?",
+     "What coffee does he drink?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 5,
+  "lesson": 5,
+  "title": "Numbers 50–100 • prices",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "How much is a coffee at college?",
+    "ar": "كم سعر القهوة في الكلية؟",
+    "a": "It's five riyals. It's cheap."
+   },
+   {
+    "q": "Do you pay by cash or card?",
+    "ar": "هل تدفع نقدًا أم بالبطاقة؟",
+    "a": "I pay by card. I don't carry a lot of cash."
+   },
+   {
+    "q": "What do you want to buy?",
+    "ar": "ماذا تريد أن تشتري؟",
+    "a": "I want new football shoes. They're ninety riyals."
+   },
+   {
+    "q": "How much is your bag?",
+    "ar": "كم سعر حقيبتك؟",
+    "a": "It's seventy riyals. It's a sports bag."
+   },
+   {
+    "q": "Where do you go shopping?",
+    "ar": "أين تتسوق؟",
+    "a": "I go to the mall. The prices are good."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A sports shop",
+    "title": "Sports World",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "football shoes – price?",
+     "bags – price?",
+     "card?"
+    ],
+    "answers": [
+     "Place: **in the mall, first floor**",
+     "Open: **10 am to 11 pm**",
+     "Football shoes: **95 riyals**",
+     "Bags: **60 riyals**",
+     "Card: **yes, cash or card**"
+    ],
+    "models": [
+     "Where is the shop?",
+     "When is it open?",
+     "How much are the football shoes?",
+     "How much are the bags?",
+     "Can I pay by card?"
+    ]
+   },
+   {
+    "topic": "Majed's shopping",
+    "title": "Majed",
+    "prompts": [
+     "want – what?",
+     "bag – price?",
+     "shoes – price?",
+     "pay – how?",
+     "change?"
+    ],
+    "answers": [
+     "Wants: **a bag and football shoes**",
+     "Bag: **75 riyals**",
+     "Shoes: **90 riyals (on sale)**",
+     "Pays: **cash**",
+     "Change: **35 riyals**"
+    ],
+    "models": [
+     "What does he want?",
+     "How much is the bag?",
+     "How much are the shoes?",
+     "How does he pay?",
+     "How much is his change?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 6,
+  "lesson": 1,
+  "title": "The time • days of the week",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "What time do your classes start?",
+    "ar": "متى تبدأ حصصك؟",
+    "a": "At half past one. They finish at ten to eight."
+   },
+   {
+    "q": "What days do you study?",
+    "ar": "ما الأيام التي تدرس فيها؟",
+    "a": "From Sunday to Thursday. Friday and Saturday are the weekend."
+   },
+   {
+    "q": "What's your favourite day? Why?",
+    "ar": "ما يومك المفضل؟ لماذا؟",
+    "a": "Thursday, because we have IT."
+   },
+   {
+    "q": "What time do you get up at the weekend?",
+    "ar": "متى تستيقظ في نهاية الأسبوع؟",
+    "a": "At ten o'clock. I get up late."
+   },
+   {
+    "q": "What time is it now?",
+    "ar": "كم الساعة الآن؟",
+    "a": "It's half past two."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Our timetable",
+    "title": "Our Timetable",
+    "prompts": [
+     "classes – start?",
+     "classes – finish?",
+     "breaks – time?",
+     "English Lab – day?",
+     "IT – when?"
+    ],
+    "answers": [
+     "Start: **1:30**",
+     "Finish: **7:50**",
+     "Breaks: **3:10 and 6:00**",
+     "English Lab: **Wednesday**",
+     "IT: **Thursday, 5:30**"
+    ],
+    "models": [
+     "What time do classes start?",
+     "What time do they finish?",
+     "What time are the breaks?",
+     "What day is English Lab?",
+     "When is IT?"
+    ]
+   },
+   {
+    "topic": "Ali's busy week",
+    "title": "Ali",
+    "prompts": [
+     "test – when?",
+     "gym – when?",
+     "uncle – when?",
+     "Friday – get up?",
+     "football – when?"
+    ],
+    "answers": [
+     "Test: **Sunday, 9 am**",
+     "Gym: **Monday, 5:30**",
+     "Uncle: **Wednesday, 7 pm**",
+     "Friday: **6:30**",
+     "Football: **Saturday, 4 pm**"
+    ],
+    "models": [
+     "When is his test?",
+     "When does he go to the gym?",
+     "When does he visit his uncle?",
+     "What time does he get up on Friday?",
+     "When does he play football?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 6,
+  "lesson": 2,
+  "title": "What time do you get up?",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What time do you get up?",
+    "ar": "متى تستيقظ؟",
+    "a": "At seven o'clock. Then I have a shower."
+   },
+   {
+    "q": "What do you have for breakfast?",
+    "ar": "ماذا تتناول على الفطور؟",
+    "a": "Eggs, bread and tea."
+   },
+   {
+    "q": "What time do you leave home?",
+    "ar": "متى تغادر البيت؟",
+    "a": "At quarter to one. I go by bus."
+   },
+   {
+    "q": "What time do you get home?",
+    "ar": "متى تصل إلى البيت؟",
+    "a": "At half past eight in the evening."
+   },
+   {
+    "q": "What time does your father get up?",
+    "ar": "متى يستيقظ والدك؟",
+    "a": "He gets up at six. He goes to work at seven."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Abdulrahman's day",
+    "title": "Abdulrahman",
+    "prompts": [
+     "get up – time?",
+     "breakfast – what?",
+     "lunch – time?",
+     "leave home – time?",
+     "bed – time?"
+    ],
+    "answers": [
+     "Gets up: **9 o'clock**",
+     "Breakfast: **eggs, toast and tea**",
+     "Lunch: **12 o'clock**",
+     "Leaves home: **quarter to one**",
+     "Bed: **11 o'clock**"
+    ],
+    "models": [
+     "What time does he get up?",
+     "What does he have for breakfast?",
+     "What time does he have lunch?",
+     "What time does he leave home?",
+     "What time does he go to bed?"
+    ]
+   },
+   {
+    "topic": "Majid, the nurse",
+    "title": "Majid",
+    "prompts": [
+     "job?",
+     "work – when?",
+     "dinner – where?",
+     "get home – time?",
+     "get up – time?"
+    ],
+    "answers": [
+     "Job: **nurse**",
+     "Works: **at night**",
+     "Dinner: **at the hospital, at midnight**",
+     "Gets home: **8 am**",
+     "Gets up: **4 pm**"
+    ],
+    "models": [
+     "What's his job?",
+     "When does he work?",
+     "Where does he have dinner?",
+     "What time does he get home?",
+     "What time does he get up?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 6,
+  "lesson": 3,
+  "title": "always • usually • often • never",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "How often do you walk?",
+    "ar": "كم مرة تمشي؟",
+    "a": "I walk every evening. I walk in the park."
+   },
+   {
+    "q": "Do you always have breakfast?",
+    "ar": "هل تتناول الفطور دائمًا؟",
+    "a": "Yes, I always have breakfast. I have eggs and tea."
+   },
+   {
+    "q": "How often do you eat fast food?",
+    "ar": "كم مرة تأكل الوجبات السريعة؟",
+    "a": "Sometimes. I eat burgers at the weekend."
+   },
+   {
+    "q": "What do you never do?",
+    "ar": "ما الذي لا تفعله أبدًا؟",
+    "a": "I never drink Coke. It's not healthy."
+   },
+   {
+    "q": "Is your lifestyle healthy?",
+    "ar": "هل أسلوب حياتك صحي؟",
+    "a": "Yes, it is. I play football three times a week."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Talal's lifestyle",
+    "title": "Talal",
+    "prompts": [
+     "breakfast?",
+     "walk – how often?",
+     "fast food?",
+     "Coke?",
+     "TV – how often?"
+    ],
+    "answers": [
+     "Breakfast: **always**",
+     "Walk: **usually, every evening**",
+     "Fast food: **sometimes**",
+     "Coke: **never**",
+     "TV: **twice a week**"
+    ],
+    "models": [
+     "Does he have breakfast?",
+     "How often does he walk?",
+     "Does he eat fast food?",
+     "Does he drink Coke?",
+     "How often does he watch TV?"
+    ]
+   },
+   {
+    "topic": "A healthy café",
+    "title": "Green Life Café",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "food – what?",
+     "salad – price?",
+     "drinks?"
+    ],
+    "answers": [
+     "Place: **next to the gym**",
+     "Open: **7 am to 10 pm**",
+     "Food: **salads, fruit, chicken**",
+     "Salad: **25 riyals**",
+     "Drinks: **water, juice, green tea**"
+    ],
+    "models": [
+     "Where is the café?",
+     "When is it open?",
+     "What food is there?",
+     "How much is a salad?",
+     "What drinks are there?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 6,
+  "lesson": 4,
+  "title": "Words that go together: go out, go shopping",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "What do you do on Friday?",
+    "ar": "ماذا تفعل يوم الجمعة؟",
+    "a": "I go to the mosque. Then I visit my grandparents."
+   },
+   {
+    "q": "Who cooks in your family?",
+    "ar": "من يطبخ في عائلتك؟",
+    "a": "My mother cooks. Sometimes my father cooks kabsa."
+   },
+   {
+    "q": "Where do you go shopping?",
+    "ar": "أين تتسوق؟",
+    "a": "I go to the mall. I buy clothes there."
+   },
+   {
+    "q": "Do you go out at night?",
+    "ar": "هل تخرج في الليل؟",
+    "a": "Sometimes. I go out with my friends on Thursday."
+   },
+   {
+    "q": "Do you invite friends to your house?",
+    "ar": "هل تدعو أصدقاءك إلى بيتك؟",
+    "a": "Yes, I do. We have dinner together."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Saad's Friday",
+    "title": "Saad's Friday",
+    "prompts": [
+     "morning – where?",
+     "lunch – who cooks?",
+     "afternoon – where?",
+     "buy – what?",
+     "evening – what?"
+    ],
+    "answers": [
+     "Morning: **the mosque, then his grandparents**",
+     "Lunch: **his uncle cooks kabsa**",
+     "Afternoon: **the mall**",
+     "Buys: **food and a phone**",
+     "Evening: **dinner with three friends**"
+    ],
+    "models": [
+     "Where does he go in the morning?",
+     "Who cooks lunch?",
+     "Where does he go in the afternoon?",
+     "What does he buy?",
+     "What does he do in the evening?"
+    ]
+   },
+   {
+    "topic": "A new mall",
+    "title": "Al-Waha Mall",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "shops – how many?",
+     "restaurants?",
+     "car park?"
+    ],
+    "answers": [
+     "Place: **north Riyadh**",
+     "Open: **10 am to midnight**",
+     "Shops: **200**",
+     "Restaurants: **yes, 30**",
+     "Car park: **yes, free**"
+    ],
+    "models": [
+     "Where is the mall?",
+     "When is it open?",
+     "How many shops are there?",
+     "Are there any restaurants?",
+     "Is there a car park?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 6,
+  "lesson": 5,
+  "title": "People and places: a working day (he / she)",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "What does your father do?",
+    "ar": "ماذا يعمل والدك؟",
+    "a": "He's an engineer. He works in Riyadh."
+   },
+   {
+    "q": "Does he work at the weekend?",
+    "ar": "هل يعمل في نهاية الأسبوع؟",
+    "a": "No, he doesn't. He relaxes at home."
+   },
+   {
+    "q": "What time does he get up?",
+    "ar": "متى يستيقظ؟",
+    "a": "He gets up at six. He prays and has breakfast."
+   },
+   {
+    "q": "Do you like the sea?",
+    "ar": "هل تحب البحر؟",
+    "a": "Yes, I do. I swim at the beach in Jeddah."
+   },
+   {
+    "q": "Your friend says 'Let's go out!' What do you say?",
+    "ar": "صديقك يقول 'Let's go out!' ماذا تقول؟",
+    "a": "Good idea! Where do you want to go?"
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Captain Saleh",
+    "title": "Captain Saleh",
+    "prompts": [
+     "job?",
+     "live – where?",
+     "fly – where?",
+     "breakfast – where?",
+     "weekend – do?"
+    ],
+    "answers": [
+     "Job: **pilot**",
+     "Lives: **in Jeddah, near the sea**",
+     "Flies: **between Jeddah and Riyadh**",
+     "Breakfast: **at the airport (coffee and dates)**",
+     "Weekend: **takes his boat to an island**"
+    ],
+    "models": [
+     "What's his job?",
+     "Where does he live?",
+     "Where does he fly?",
+     "Where does he have breakfast?",
+     "What does he do at the weekend?"
+    ]
+   },
+   {
+    "topic": "The Farasan ferry",
+    "title": "Jizan – Farasan Ferry",
+    "prompts": [
+     "leave – from where?",
+     "days?",
+     "journey – how long?",
+     "passengers – how many?",
+     "leave – what time?"
+    ],
+    "answers": [
+     "From: **Jizan**",
+     "Days: **Sunday, Tuesday, Thursday**",
+     "Journey: **about 1 hour**",
+     "Passengers: **about 200**",
+     "Leaves: **7 am**"
+    ],
+    "models": [
+     "Where does it leave from?",
+     "What days does it go?",
+     "How long is the journey?",
+     "How many passengers are there?",
+     "What time does it leave?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 7,
+  "lesson": 1,
+  "title": "Favourites and the weather • a holiday postcard",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "What's your favourite place in Saudi Arabia? Why?",
+    "ar": "ما مكانك المفضل في السعودية؟ لماذا؟",
+    "a": "Abha, because the weather is wonderful."
+   },
+   {
+    "q": "What's the weather like today?",
+    "ar": "كيف حال الطقس اليوم؟",
+    "a": "It's hot and sunny. It's thirty-five degrees."
+   },
+   {
+    "q": "What do you do in your free time?",
+    "ar": "ماذا تفعل في وقت فراغك؟",
+    "a": "I play football with my friends."
+   },
+   {
+    "q": "What do you hate?",
+    "ar": "ما الذي تكرهه؟",
+    "a": "I hate the traffic in Riyadh!"
+   },
+   {
+    "q": "Who is your favourite person in your family?",
+    "ar": "من الشخص المفضل لديك في عائلتك؟",
+    "a": "My grandfather. He's very kind."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A hotel in Abha",
+    "title": "Green Mountain Hotel",
+    "prompts": [
+     "where?",
+     "price?",
+     "view?",
+     "restaurant?",
+     "weather – now?"
+    ],
+    "answers": [
+     "Place: **near the Green Mountain**",
+     "Price: **350 riyals a night**",
+     "View: **yes, of the city**",
+     "Restaurant: **yes, open until midnight**",
+     "Weather: **18 degrees, foggy in the morning**"
+    ],
+    "models": [
+     "Where is the hotel?",
+     "How much is it?",
+     "Is there a view?",
+     "Is there a restaurant?",
+     "What's the weather like now?"
+    ]
+   },
+   {
+    "topic": "Khalid's holiday",
+    "title": "Khalid",
+    "prompts": [
+     "where?",
+     "who – with?",
+     "how long?",
+     "favourite place?",
+     "weather?"
+    ],
+    "answers": [
+     "Place: **Abha**",
+     "With: **his family**",
+     "How long: **a week**",
+     "Favourite place: **the Green Mountain**",
+     "Weather: **wonderful, 18 degrees**"
+    ],
+    "models": [
+     "Where is he?",
+     "Who is he with?",
+     "How long is he there?",
+     "What's his favourite place?",
+     "What's the weather like?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 7,
+  "lesson": 2,
+  "title": "Clothes and colours • this / that • Can I try it on?",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "What clothes do you wear to college?",
+    "ar": "ماذا ترتدي إلى الكلية؟",
+    "a": "I wear a white thobe and black shoes."
+   },
+   {
+    "q": "What's your favourite colour?",
+    "ar": "ما لونك المفضل؟",
+    "a": "Grey. My jacket is grey."
+   },
+   {
+    "q": "Where do you buy your clothes?",
+    "ar": "أين تشتري ملابسك؟",
+    "a": "At the mall. The prices are good."
+   },
+   {
+    "q": "Do you like expensive clothes?",
+    "ar": "هل تحب الملابس الغالية؟",
+    "a": "No, I don't. I like cheap and comfortable clothes."
+   },
+   {
+    "q": "What size are you?",
+    "ar": "ما مقاسك؟",
+    "a": "I'm large. Sometimes medium."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A clothes shop",
+    "title": "Style Corner",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "jackets – price?",
+     "T-shirts – price?",
+     "changing rooms?"
+    ],
+    "answers": [
+     "Place: **City Mall, ground floor**",
+     "Open: **10 am to 11 pm**",
+     "Jackets: **90 riyals (half price)**",
+     "T-shirts: **25 riyals**",
+     "Changing rooms: **yes, on the first floor**"
+    ],
+    "models": [
+     "Where is the shop?",
+     "When is it open?",
+     "How much are the jackets?",
+     "How much are the T-shirts?",
+     "Are there changing rooms?"
+    ]
+   },
+   {
+    "topic": "Yazeed's shopping",
+    "title": "Yazeed",
+    "prompts": [
+     "want – what?",
+     "black jacket – price?",
+     "grey jacket – price?",
+     "T-shirts – how many?",
+     "T-shirts – colour?"
+    ],
+    "answers": [
+     "Wants: **a warm jacket**",
+     "Black jacket: **350 riyals**",
+     "Grey jacket: **180 riyals**",
+     "T-shirts: **two**",
+     "Colour: **white**"
+    ],
+    "models": [
+     "What does he want?",
+     "How much is the black jacket?",
+     "How much is the grey jacket?",
+     "How many T-shirts does he buy?",
+     "What colour are the T-shirts?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 7,
+  "lesson": 3,
+  "title": "Shopping: the chemist's and the Post Office",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "What do you buy at the chemist's?",
+    "ar": "ماذا تشتري من الصيدلية؟",
+    "a": "I buy toothpaste and shampoo."
+   },
+   {
+    "q": "What do you do when you have a headache?",
+    "ar": "ماذا تفعل عندما يصيبك صداع؟",
+    "a": "I take an aspirin and rest."
+   },
+   {
+    "q": "Do you send parcels?",
+    "ar": "هل ترسل طرودًا؟",
+    "a": "Sometimes. I send gifts to my brother in Dammam."
+   },
+   {
+    "q": "Do you pay by credit card or cash?",
+    "ar": "هل تدفع بالبطاقة أم نقدًا؟",
+    "a": "By credit card. I don't carry a lot of cash."
+   },
+   {
+    "q": "What do you say in a shop?",
+    "ar": "ماذا تقول في المتجر؟",
+    "a": "Can I have …, please? How much is it?"
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The chemist's",
+    "title": "City Chemist's",
+    "prompts": [
+     "where?",
+     "open – 24 hours?",
+     "aspirin – price?",
+     "shampoo?",
+     "credit card?"
+    ],
+    "answers": [
+     "Place: **next to the Post Office**",
+     "Open: **yes, 24 hours**",
+     "Aspirin: **8 riyals**",
+     "Shampoo: **yes, 15 riyals**",
+     "Credit card: **yes**"
+    ],
+    "models": [
+     "Where is it?",
+     "Is it open 24 hours?",
+     "How much is the aspirin?",
+     "Do they have shampoo?",
+     "Can I pay by credit card?"
+    ]
+   },
+   {
+    "topic": "The Post Office",
+    "title": "Main Post Office",
+    "prompts": [
+     "open – when?",
+     "parcel to Dubai – price?",
+     "stamps – price?",
+     "ID card – need?",
+     "closed – when?"
+    ],
+    "answers": [
+     "Open: **8 am to 9 pm**",
+     "Parcel to Dubai: **60 riyals**",
+     "Stamps: **2 riyals each**",
+     "ID card: **yes, for parcels**",
+     "Closed: **on Friday**"
+    ],
+    "models": [
+     "When is it open?",
+     "How much is a parcel to Dubai?",
+     "How much are the stamps?",
+     "Do I need my ID card?",
+     "When is it closed?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 7,
+  "lesson": 4,
+  "title": "Travel: at the railway station",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "How do you travel to other cities?",
+    "ar": "كيف تسافر إلى المدن الأخرى؟",
+    "a": "By car. Sometimes by train."
+   },
+   {
+    "q": "Do you like trains? Why?",
+    "ar": "هل تحب القطارات؟ لماذا؟",
+    "a": "Yes, I do, because they're fast and easy."
+   },
+   {
+    "q": "Is there a railway station in your city?",
+    "ar": "هل توجد محطة قطار في مدينتك؟",
+    "a": "Yes, there is. It's near the city centre."
+   },
+   {
+    "q": "Who meets you when you travel?",
+    "ar": "من يستقبلك عندما تسافر؟",
+    "a": "My uncle. He meets me at the station."
+   },
+   {
+    "q": "How long is the journey to Dammam?",
+    "ar": "كم تستغرق الرحلة إلى الدمام؟",
+    "a": "About four hours by train."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The train to Dammam",
+    "title": "Riyadh → Dammam",
+    "prompts": [
+     "time?",
+     "platform?",
+     "single – price?",
+     "return – price?",
+     "journey – how long?"
+    ],
+    "answers": [
+     "Time: **10 o'clock**",
+     "Platform: **3**",
+     "Single: **75 riyals**",
+     "Return: **150 riyals**",
+     "Journey: **about 4 hours**"
+    ],
+    "models": [
+     "What time does it leave?",
+     "What platform is it?",
+     "How much is a single ticket?",
+     "How much is a return ticket?",
+     "How long is the journey?"
+    ]
+   },
+   {
+    "topic": "Mansour's trip",
+    "title": "Mansour",
+    "prompts": [
+     "going – where?",
+     "why?",
+     "ticket – single or return?",
+     "price?",
+     "meet – who?"
+    ],
+    "answers": [
+     "Going: **to Dammam**",
+     "Why: **to visit his uncle**",
+     "Ticket: **return**",
+     "Price: **150 riyals**",
+     "Meets: **his uncle at the station**"
+    ],
+    "models": [
+     "Where is he going?",
+     "Why is he going?",
+     "Is his ticket single or return?",
+     "How much is it?",
+     "Who does he meet?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 7,
+  "lesson": 5,
+  "title": "Question words • pronouns: me, him, them",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "Who are your neighbours?",
+    "ar": "من جيرانك؟",
+    "a": "Abu Majed's family. They're very friendly."
+   },
+   {
+    "q": "Why do you study English?",
+    "ar": "لماذا تدرس الإنجليزية؟",
+    "a": "Because I want a good job in aviation."
+   },
+   {
+    "q": "How many bedrooms are in your house?",
+    "ar": "كم غرفة نوم في بيتك؟",
+    "a": "There are four bedrooms."
+   },
+   {
+    "q": "Who do you visit at the weekend?",
+    "ar": "من تزور في نهاية الأسبوع؟",
+    "a": "My grandparents. I visit them on Friday."
+   },
+   {
+    "q": "Do you have a pet?",
+    "ar": "هل لديك حيوان أليف؟",
+    "a": "No, I don't. But my cousin has a cat."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The new neighbours",
+    "title": "The Al Shammari Family",
+    "prompts": [
+     "family name?",
+     "from – where?",
+     "why – Riyadh?",
+     "kids – how many?",
+     "pet?"
+    ],
+    "answers": [
+     "Name: **Al Shammari**",
+     "From: **Hail**",
+     "Why: **the father has a new job**",
+     "Kids: **three (two boys and a baby)**",
+     "Pet: **a cat**"
+    ],
+    "models": [
+     "What's their family name?",
+     "Where are they from?",
+     "Why are they in Riyadh?",
+     "How many kids do they have?",
+     "Do they have a pet?"
+    ]
+   },
+   {
+    "topic": "A house for rent",
+    "title": "House for Rent",
+    "prompts": [
+     "where?",
+     "bedrooms – how many?",
+     "price?",
+     "garden?",
+     "mosque – near?"
+    ],
+    "answers": [
+     "Place: **Al Malaz, Riyadh**",
+     "Bedrooms: **5**",
+     "Price: **5,000 riyals a month**",
+     "Garden: **yes, a small garden**",
+     "Mosque: **yes, next to the house**"
+    ],
+    "models": [
+     "Where is the house?",
+     "How many bedrooms are there?",
+     "How much is it?",
+     "Is there a garden?",
+     "Is there a mosque near the house?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 8,
+  "lesson": 1,
+  "title": "Rooms and furniture • there is / there are",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "Do you live in a house or an apartment?",
+    "ar": "هل تسكن في بيت أم شقة؟",
+    "a": "I live in a house. It's in north Riyadh."
+   },
+   {
+    "q": "Is your home big or small?",
+    "ar": "هل بيتكم كبير أم صغير؟",
+    "a": "My home is big. There are seven rooms."
+   },
+   {
+    "q": "How many bedrooms are there in your home?",
+    "ar": "كم غرفة نوم في بيتك؟",
+    "a": "There are four bedrooms."
+   },
+   {
+    "q": "What's your favourite room?",
+    "ar": "ما غرفتك المفضلة؟",
+    "a": "The living room. There's a big TV."
+   },
+   {
+    "q": "What's in your kitchen?",
+    "ar": "ماذا يوجد في مطبخكم؟",
+    "a": "There's a cooker, a fridge and a big table."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An apartment for rent",
+    "title": "Apartment in Al Yasmin",
+    "prompts": [
+     "where?",
+     "bedrooms – how many?",
+     "floor?",
+     "price?",
+     "balcony?"
+    ],
+    "answers": [
+     "Place: **Al Yasmin, north Riyadh**",
+     "Bedrooms: **2**",
+     "Floor: **second**",
+     "Price: **3,000 riyals a month**",
+     "Balcony: **yes**"
+    ],
+    "models": [
+     "Where is the apartment?",
+     "How many bedrooms are there?",
+     "What floor is it on?",
+     "How much is it?",
+     "Is there a balcony?"
+    ]
+   },
+   {
+    "topic": "Abdulaziz's apartment",
+    "title": "Abdulaziz's Apartment",
+    "prompts": [
+     "floor?",
+     "bedrooms – how many?",
+     "living room – what?",
+     "kitchen – table?",
+     "garden?"
+    ],
+    "answers": [
+     "Floor: **fifth**",
+     "Bedrooms: **3**",
+     "Living room: **a big sofa and two armchairs**",
+     "Kitchen table: **no**",
+     "Garden: **no, but there's a park near**"
+    ],
+    "models": [
+     "What floor is it on?",
+     "How many bedrooms are there?",
+     "What's in the living room?",
+     "Is there a table in the kitchen?",
+     "Is there a garden?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 8,
+  "lesson": 2,
+  "title": "In my room • prepositions • some / any",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "What's on your desk at home?",
+    "ar": "ماذا يوجد على مكتبك في البيت؟",
+    "a": "There's a laptop and some books."
+   },
+   {
+    "q": "Where's your phone now?",
+    "ar": "أين هاتفك الآن؟",
+    "a": "It's in my bag, under my desk."
+   },
+   {
+    "q": "What's in your bag today?",
+    "ar": "ماذا يوجد في حقيبتك اليوم؟",
+    "a": "There's a notebook, some pens and my ID card."
+   },
+   {
+    "q": "Is your room tidy?",
+    "ar": "هل غرفتك مرتبة؟",
+    "a": "No, it isn't! There are some clothes on the floor."
+   },
+   {
+    "q": "Do you have an alarm clock?",
+    "ar": "هل لديك منبّه؟",
+    "a": "No, I don't. I use my phone."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Waleed's room",
+    "title": "Waleed's Room",
+    "prompts": [
+     "desk – what?",
+     "drawer – what?",
+     "under the bed?",
+     "laptop – where?",
+     "car keys – where?"
+    ],
+    "answers": [
+     "Desk: **a lamp, an alarm clock, some books**",
+     "Drawer: **some pens**",
+     "Under the bed: **trainers and a sports bag**",
+     "Laptop: **on the sofa in the living room**",
+     "Car keys: **next to the laptop**"
+    ],
+    "models": [
+     "What's on his desk?",
+     "What's in the drawer?",
+     "What's under the bed?",
+     "Where is his laptop?",
+     "Where are his car keys?"
+    ]
+   },
+   {
+    "topic": "Dad's things",
+    "title": "Dad's Message",
+    "prompts": [
+     "passport – where?",
+     "laptop – where?",
+     "charger – where?",
+     "car keys – where?",
+     "bring – when?"
+    ],
+    "answers": [
+     "Passport: **in the top drawer of the desk**",
+     "Laptop: **under the bed, in a black bag**",
+     "Charger: **next to the lamp**",
+     "Car keys: **behind the door**",
+     "Bring: **at 4 o'clock**"
+    ],
+    "models": [
+     "Where is his passport?",
+     "Where is his laptop?",
+     "Where is the charger?",
+     "Where are the car keys?",
+     "When does Omar bring them?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 8,
+  "lesson": 3,
+  "title": "My home town: what to do and where to go",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "Where is your home town?",
+    "ar": "أين مدينتك؟",
+    "a": "My home town is Hail. It's in the north."
+   },
+   {
+    "q": "What's your home town like?",
+    "ar": "كيف مدينتك؟",
+    "a": "It's small and quiet. The people are friendly."
+   },
+   {
+    "q": "Are there any museums in your city?",
+    "ar": "هل توجد متاحف في مدينتك؟",
+    "a": "Yes, there are. There's a big museum in the centre."
+   },
+   {
+    "q": "What do people do there at the weekend?",
+    "ar": "ماذا يفعل الناس هناك في نهاية الأسبوع؟",
+    "a": "They go to the parks. Some people go camping."
+   },
+   {
+    "q": "Is there a lot of entertainment in Riyadh?",
+    "ar": "هل يوجد الكثير من الترفيه في الرياض؟",
+    "a": "Yes, there is. There are a lot of malls and parks."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An old castle museum",
+    "title": "The Old Castle Museum",
+    "prompts": [
+     "where?",
+     "old?",
+     "open – when?",
+     "ticket – price?",
+     "photos?"
+    ],
+    "answers": [
+     "Place: **the city centre**",
+     "Old: **yes, about 150 years old**",
+     "Open: **8 am to 9 pm**",
+     "Ticket: **free**",
+     "Photos: **yes**"
+    ],
+    "models": [
+     "Where is it?",
+     "Is it old?",
+     "When is it open?",
+     "How much is a ticket?",
+     "Can I take photos?"
+    ]
+   },
+   {
+    "topic": "Jeddah",
+    "title": "Jeddah",
+    "prompts": [
+     "old town – name?",
+     "sea?",
+     "restaurants – kind?",
+     "weather – winter?",
+     "desert?"
+    ],
+    "answers": [
+     "Old town: **Al Balad**",
+     "Sea: **the Red Sea**",
+     "Restaurants: **a lot of fish restaurants**",
+     "Winter: **warm and lovely**",
+     "Desert: **not a lot**"
+    ],
+    "models": [
+     "What's the name of the old town?",
+     "What sea is it next to?",
+     "What kind of restaurants are there?",
+     "What's the weather like in winter?",
+     "Is there a lot of desert?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 8,
+  "lesson": 4,
+  "title": "Directions and transport",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "How do you come to college?",
+    "ar": "كيف تأتي إلى الكلية؟",
+    "a": "By car. My brother drives me."
+   },
+   {
+    "q": "Is there a bus station near your house?",
+    "ar": "هل توجد محطة حافلات قرب بيتك؟",
+    "a": "No, there isn't. But there's a metro station."
+   },
+   {
+    "q": "Is your house near the college?",
+    "ar": "هل بيتك قريب من الكلية؟",
+    "a": "No, it isn't. It's twenty minutes by car."
+   },
+   {
+    "q": "What's opposite your house?",
+    "ar": "ماذا يوجد مقابل بيتك؟",
+    "a": "There's a mosque opposite my house."
+   },
+   {
+    "q": "How do you ask for directions?",
+    "ar": "كيف تسأل عن الطريق؟",
+    "a": "Excuse me. Is there a bank near here?"
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The Riyadh Metro",
+    "title": "Riyadh Metro",
+    "prompts": [
+     "lines – how many?",
+     "trains – clean?",
+     "fast?",
+     "car park?",
+     "buses?"
+    ],
+    "answers": [
+     "Lines: **6**",
+     "Trains: **clean and comfortable**",
+     "Fast: **yes, fast and cheap**",
+     "Car park: **yes, at many stations**",
+     "Buses: **yes, there are metro buses too**"
+    ],
+    "models": [
+     "How many lines are there?",
+     "Are the trains clean?",
+     "Is it fast?",
+     "Is there a car park?",
+     "Are there any buses?"
+    ]
+   },
+   {
+    "topic": "Directions to the college",
+    "title": "To the College",
+    "prompts": [
+     "metro – turn?",
+     "go past – what?",
+     "traffic lights – turn?",
+     "college – where?",
+     "on foot – how long?"
+    ],
+    "answers": [
+     "Turn: **left**",
+     "Go past: **the supermarket and the petrol station**",
+     "Traffic lights: **turn right**",
+     "College: **on the corner, opposite a park**",
+     "On foot: **about 10 minutes**"
+    ],
+    "models": [
+     "Which way do I turn?",
+     "What do I go past?",
+     "Which way do I turn at the traffic lights?",
+     "Where is the college?",
+     "How long is it on foot?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 8,
+  "lesson": 5,
+  "title": "In and out of town • seasons and sports",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "What's your favourite season? Why?",
+    "ar": "ما فصلك المفضل؟ لماذا؟",
+    "a": "Winter, because the weather is cool."
+   },
+   {
+    "q": "What's the weather like in summer in Riyadh?",
+    "ar": "كيف الطقس في الصيف في الرياض؟",
+    "a": "It's very hot. It's forty-five degrees."
+   },
+   {
+    "q": "Where do you go in summer?",
+    "ar": "أين تذهب في الصيف؟",
+    "a": "We go to Abha. It's cool in the mountains."
+   },
+   {
+    "q": "Do you like water sports?",
+    "ar": "هل تحب الرياضات المائية؟",
+    "a": "Yes, I do. I like swimming and fishing."
+   },
+   {
+    "q": "What do you do in winter?",
+    "ar": "ماذا تفعل في الشتاء؟",
+    "a": "I go camping in the desert with my friends."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A Farasan Islands trip",
+    "title": "Farasan Tours",
+    "prompts": [
+     "ferry – from where?",
+     "weather – winter?",
+     "sports?",
+     "hotels?",
+     "best season?"
+    ],
+    "answers": [
+     "Ferry: **from Jizan**",
+     "Winter: **warm and sunny, 28 degrees**",
+     "Sports: **sailing, fishing, swimming**",
+     "Hotels: **two small hotels**",
+     "Best seasons: **winter and spring**"
+    ],
+    "models": [
+     "Where does the ferry leave from?",
+     "What's the weather like in winter?",
+     "What sports are there?",
+     "Are there any hotels?",
+     "What are the best seasons?"
+    ]
+   },
+   {
+    "topic": "A cycling club",
+    "title": "City Cycling Club",
+    "prompts": [
+     "where?",
+     "when?",
+     "price?",
+     "bikes?",
+     "age – how old?"
+    ],
+    "answers": [
+     "Place: **Wadi Hanifah**",
+     "When: **Friday at 7 am**",
+     "Price: **free**",
+     "Bikes: **yes, 30 riyals a day**",
+     "Age: **16 and older**"
+    ],
+    "models": [
+     "Where is it?",
+     "When is it?",
+     "How much is it?",
+     "Can I get a bike there?",
+     "How old do I need to be?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 9,
+  "lesson": 1,
+  "title": "Saying years: When was he born?",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "When were you born?",
+    "ar": "متى وُلدت؟",
+    "a": "I was born in 2007. I was born in Riyadh."
+   },
+   {
+    "q": "Where was your father born?",
+    "ar": "أين وُلد والدك؟",
+    "a": "He was born in Hail. He works in Riyadh now."
+   },
+   {
+    "q": "How old are you?",
+    "ar": "كم عمرك؟",
+    "a": "I'm nineteen. I'm a student at IATC."
+   },
+   {
+    "q": "Who is a famous person from the past?",
+    "ar": "من شخص مشهور من الماضي؟",
+    "a": "Ibn Sina. He was a famous doctor."
+   },
+   {
+    "q": "What year is it now?",
+    "ar": "في أي سنة نحن الآن؟",
+    "a": "It's 2026. It's two thousand and twenty-six."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A famous scientist",
+    "title": "Al-Khwarizmi",
+    "prompts": [
+     "name?",
+     "born – when?",
+     "born – where?",
+     "job?",
+     "famous – why?"
+    ],
+    "answers": [
+     "Name: **Al-Khwarizmi**",
+     "Born: **about 780**",
+     "Place: **Khwarazm, in Central Asia**",
+     "Job: **scientist** (he worked in Baghdad)",
+     "Famous for: **his maths books**"
+    ],
+    "models": [
+     "What was his name?",
+     "When was he born?",
+     "Where was he born?",
+     "What was his job?",
+     "Why was he famous?"
+    ]
+   },
+   {
+    "topic": "A famous traveller",
+    "title": "Ibn Battuta",
+    "prompts": [
+     "name?",
+     "born – when?",
+     "from – where?",
+     "travel – how many years?",
+     "countries – how many?"
+    ],
+    "answers": [
+     "Name: **Ibn Battuta**",
+     "Born: **1304**",
+     "From: **Tangier, Morocco**",
+     "Travelled: **for 29 years**",
+     "Visited: **more than 40 countries**"
+    ],
+    "models": [
+     "What was his name?",
+     "When was he born?",
+     "Where was he from?",
+     "How many years did he travel?",
+     "How many countries did he visit?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 9,
+  "lesson": 2,
+  "title": "Months: When's your date of birth?",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "When's your date of birth?",
+    "ar": "ما تاريخ ميلادك؟",
+    "a": "It's 14 March 2007. I was born in Riyadh."
+   },
+   {
+    "q": "What's your favourite month? Why?",
+    "ar": "ما شهرك المفضل؟ لماذا؟",
+    "a": "December, because the weather is cool."
+   },
+   {
+    "q": "What month is it now?",
+    "ar": "في أي شهر نحن الآن؟",
+    "a": "It's November. It's the eleventh month."
+   },
+   {
+    "q": "When is the final exam?",
+    "ar": "متى الاختبار النهائي؟",
+    "a": "It's in December. I'm studying hard."
+   },
+   {
+    "q": "What do you do in Ramadan?",
+    "ar": "ماذا تفعل في رمضان؟",
+    "a": "I fast and pray. We eat with the family in the evening."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Our college calendar",
+    "title": "Al-Noor Training Centre: Calendar",
+    "prompts": [
+     "first day – when?",
+     "mid-term exam – when?",
+     "final exam – month?",
+     "second semester – start?",
+     "National Day – holiday?"
+    ],
+    "answers": [
+     "First day: **6 September**",
+     "Mid-term exam: **8–12 November**",
+     "Final exam: **in December**",
+     "Second semester: **starts in January**",
+     "National Day: **23 September (holiday)**"
+    ],
+    "models": [
+     "When is the first day?",
+     "When is the mid-term exam?",
+     "What month is the final exam?",
+     "When does the second semester start?",
+     "Is National Day a holiday?"
+    ]
+   },
+   {
+    "topic": "A dentist appointment",
+    "title": "Al-Shifa Clinic",
+    "prompts": [
+     "clinic – name?",
+     "appointment – day?",
+     "time?",
+     "bring – what?",
+     "closed – when?"
+    ],
+    "answers": [
+     "Clinic: **Al-Shifa Clinic**",
+     "Day: **Tuesday, 10 November**",
+     "Time: **4 o'clock**",
+     "Bring: **your ID card**",
+     "Closed: **on Friday**"
+    ],
+    "models": [
+     "What is the name of the clinic?",
+     "What day is the appointment?",
+     "What time is it?",
+     "What do I need to bring?",
+     "When is the clinic closed?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 9,
+  "lesson": 3,
+  "title": "Ordinal numbers: the first, the second …",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What's the date today?",
+    "ar": "ما تاريخ اليوم؟",
+    "a": "It's the third of November. It's Tuesday."
+   },
+   {
+    "q": "What's your favourite sport?",
+    "ar": "ما رياضتك المفضلة؟",
+    "a": "Football. I play with my cousins every Friday."
+   },
+   {
+    "q": "Did you win a prize at school?",
+    "ar": "هل فزت بجائزة في المدرسة؟",
+    "a": "Yes, I did. I was second in a race."
+   },
+   {
+    "q": "When's the next holiday?",
+    "ar": "متى العطلة القادمة؟",
+    "a": "It's on the twenty-second of November."
+   },
+   {
+    "q": "What's the ninth month?",
+    "ar": "ما الشهر التاسع؟",
+    "a": "It's September. It's a hot month."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "College sports day",
+    "title": "College Sports Day",
+    "prompts": [
+     "date?",
+     "place?",
+     "first race – what?",
+     "first prize?",
+     "water – where?"
+    ],
+    "answers": [
+     "Date: **5 November**",
+     "Place: **the college sports field**",
+     "First race: **the 100 metres**",
+     "First prize: **a new laptop**",
+     "Water and juice: **next to the gym**"
+    ],
+    "models": [
+     "What is the date?",
+     "Where is it?",
+     "What is the first race?",
+     "What is the first prize?",
+     "Where is the water?"
+    ]
+   },
+   {
+    "topic": "Race results",
+    "title": "100 Metres: Results",
+    "prompts": [
+     "first – who?",
+     "second – who?",
+     "Turki – place?",
+     "runners – how many?",
+     "next sports day – when?"
+    ],
+    "answers": [
+     "1st: **Fahad**",
+     "2nd: **Saad**",
+     "Turki: **10th**",
+     "Runners: **20**",
+     "Next sports day: **20 March**"
+    ],
+    "models": [
+     "Who was first?",
+     "Who was second?",
+     "What place was Turki?",
+     "How many runners were there?",
+     "When is the next sports day?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 9,
+  "lesson": 4,
+  "title": "When I was a child",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "Where was your grandfather born?",
+    "ar": "أين وُلد جدك؟",
+    "a": "He was born in Qassim. He was a farmer."
+   },
+   {
+    "q": "Was your house big when you were a child?",
+    "ar": "هل كان بيتكم كبيرًا عندما كنت طفلًا؟",
+    "a": "No, it wasn't. It was small, but it was nice."
+   },
+   {
+    "q": "Who was your best friend at primary school?",
+    "ar": "من كان أفضل صديق لك في المرحلة الابتدائية؟",
+    "a": "My cousin Ali. We played football every day."
+   },
+   {
+    "q": "Were you a naughty child?",
+    "ar": "هل كنت طفلًا مشاغبًا؟",
+    "a": "Yes, I was! But I was a good student."
+   },
+   {
+    "q": "What was your favourite toy?",
+    "ar": "ما كانت لعبتك المفضلة؟",
+    "a": "A small red car. It was a gift from my father."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Grandfather's childhood",
+    "title": "My grandfather, Abu Saad",
+    "prompts": [
+     "born – where?",
+     "year?",
+     "house – big?",
+     "school – go?",
+     "job?"
+    ],
+    "answers": [
+     "Born: **in a village near Al-Ahsa**",
+     "Year: **1950**",
+     "House: **small, with no lamps**",
+     "School: **no, he worked on the farm**",
+     "Job: **farmer**"
+    ],
+    "models": [
+     "Where was he born?",
+     "What year was he born?",
+     "Was his house big?",
+     "Did he go to school?",
+     "What was his job?"
+    ]
+   },
+   {
+    "topic": "Father's childhood",
+    "title": "My father, Ibrahim",
+    "prompts": [
+     "born – where?",
+     "brothers and sisters – how many?",
+     "school – near?",
+     "best friend – name?",
+     "TV?"
+    ],
+    "answers": [
+     "Born: **in Abha, in 1975**",
+     "Brothers and sisters: **5**",
+     "School: **far, 40 minutes on foot**",
+     "Best friend: **Mansour**",
+     "TV: **no, but there was a radio**"
+    ],
+    "models": [
+     "Where was he born?",
+     "How many brothers and sisters did he have?",
+     "Was his school near his house?",
+     "What was his best friend's name?",
+     "Was there a TV in the house?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 9,
+  "lesson": 5,
+  "title": "Yesterday: went, did, had, saw",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "What did you do yesterday?",
+    "ar": "ماذا فعلت أمس؟",
+    "a": "I went to the mall. I bought a new jacket."
+   },
+   {
+    "q": "What did you have for breakfast?",
+    "ar": "ماذا تناولت على الفطور؟",
+    "a": "I had eggs and tea. I ate at home."
+   },
+   {
+    "q": "Where did you go last weekend?",
+    "ar": "أين ذهبت في نهاية الأسبوع الماضي؟",
+    "a": "I went to my uncle's farm. We had lunch there."
+   },
+   {
+    "q": "What time did you go to bed last night?",
+    "ar": "متى نمت ليلة أمس؟",
+    "a": "I went to bed at eleven. I was very tired."
+   },
+   {
+    "q": "Did you see your friends yesterday?",
+    "ar": "هل رأيت أصدقاءك أمس؟",
+    "a": "Yes, I did. We played football in the park."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Ali's trip to Jeddah",
+    "title": "Ali's Trip",
+    "prompts": [
+     "go – when?",
+     "travel – how?",
+     "leave – what time?",
+     "lunch – where?",
+     "come back – when?"
+    ],
+    "answers": [
+     "Day: **yesterday (Wednesday)**",
+     "Transport: **by train**",
+     "Left home: **at 6 o'clock in the morning**",
+     "Lunch: **at a fish restaurant**",
+     "Came back: **at midnight**"
+    ],
+    "models": [
+     "When did he go?",
+     "How did he travel?",
+     "What time did he leave?",
+     "Where did he have lunch?",
+     "When did he come back?"
+    ]
+   },
+   {
+    "topic": "Saad's busy day",
+    "title": "Saad's Day Yesterday",
+    "prompts": [
+     "get up – time?",
+     "gym – how long?",
+     "breakfast – what?",
+     "airport – who with?",
+     "dinner – what?"
+    ],
+    "answers": [
+     "Got up: **at 7 o'clock**",
+     "Gym: **for one hour**",
+     "Breakfast: **eggs, bread and tea**",
+     "Airport: **with his uncle**",
+     "Dinner: **kabsa and Arabic coffee**"
+    ],
+    "models": [
+     "What time did he get up?",
+     "How long was he at the gym?",
+     "What did he have for breakfast?",
+     "Who did he go to the airport with?",
+     "What did he have for dinner?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 10,
+  "lesson": 1,
+  "title": "Yesterday was Sunday: regular verbs (-ed)",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "What did you do last weekend?",
+    "ar": "ماذا فعلت في نهاية الأسبوع الماضي؟",
+    "a": "I visited my grandmother. We had lunch together."
+   },
+   {
+    "q": "Did you visit your family?",
+    "ar": "هل زرت عائلتك؟",
+    "a": "Yes, I did. I visited my uncle in Al-Kharj."
+   },
+   {
+    "q": "Did you play any sport?",
+    "ar": "هل مارست أي رياضة؟",
+    "a": "Yes, I played football. I played with my cousins."
+   },
+   {
+    "q": "What did you watch on TV?",
+    "ar": "ماذا شاهدت على التلفزيون؟",
+    "a": "I watched a football match. Al Hilal played well."
+   },
+   {
+    "q": "What time did you finish your homework?",
+    "ar": "متى أنهيت واجبك؟",
+    "a": "I finished at nine. Then I called my friend."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Sultan's weekend",
+    "title": "Sultan's Weekend",
+    "prompts": [
+     "Friday – where?",
+     "lunch – who cooked?",
+     "afternoon – play?",
+     "Saturday – stay where?",
+     "study – how long?"
+    ],
+    "answers": [
+     "Friday: **the mosque, then his grandmother's house**",
+     "Lunch: **his aunt cooked**",
+     "Afternoon: **football with his cousins**",
+     "Saturday: **at home**",
+     "Study: **two hours**"
+    ],
+    "models": [
+     "Where did he go on Friday?",
+     "Who cooked lunch?",
+     "What did he play in the afternoon?",
+     "Where did he stay on Saturday?",
+     "How long did he study?"
+    ]
+   },
+   {
+    "topic": "Majed's trip to Taif",
+    "title": "Majed's Trip",
+    "prompts": [
+     "travel – when?",
+     "stay – who with?",
+     "Friday morning – what?",
+     "evening – watch?",
+     "return – what time?"
+    ],
+    "answers": [
+     "Travelled: **on Thursday night**",
+     "Stayed: **with his uncle**",
+     "Friday morning: **walked in the mountains**",
+     "Evening: **a film about pilots**",
+     "Returned: **at 4 o'clock on Saturday**"
+    ],
+    "models": [
+     "When did he travel?",
+     "Who did he stay with?",
+     "What did he do on Friday morning?",
+     "What did he watch in the evening?",
+     "What time did he return?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 10,
+  "lesson": 2,
+  "title": "Did you …? Questions and negatives",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "Did you sleep well last night?",
+    "ar": "هل نمت جيدًا ليلة أمس؟",
+    "a": "Yes, I did. I slept for eight hours."
+   },
+   {
+    "q": "Did you have breakfast this morning?",
+    "ar": "هل تناولت الفطور هذا الصباح؟",
+    "a": "No, I didn't. I didn't have time."
+   },
+   {
+    "q": "Did you watch TV yesterday?",
+    "ar": "هل شاهدت التلفزيون أمس؟",
+    "a": "Yes, I did. I watched the news."
+   },
+   {
+    "q": "Did you finish your homework?",
+    "ar": "هل أنهيت واجبك؟",
+    "a": "Yes, I did. I finished it last night."
+   },
+   {
+    "q": "What didn't you do last weekend?",
+    "ar": "ما الذي لم تفعله في نهاية الأسبوع الماضي؟",
+    "a": "I didn't go out. I stayed at home and rested."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Khalid's weekend",
+    "title": "Khalid's Weekend",
+    "prompts": [
+     "good weekend?",
+     "go out – Friday?",
+     "nap?",
+     "watch – the match?",
+     "homework – finish?"
+    ],
+    "answers": [
+     "Weekend: **not bad**",
+     "Friday: **no, he stayed at home**",
+     "Nap: **yes, on Friday afternoon**",
+     "Match: **no, he wasn't interested**",
+     "Homework: **no, not yet**"
+    ],
+    "models": [
+     "Did he have a good weekend?",
+     "Did he go out on Friday?",
+     "Did he have a nap?",
+     "Did he watch the match?",
+     "Did he finish his homework?"
+    ]
+   },
+   {
+    "topic": "Last night's match",
+    "title": "The Football Match",
+    "prompts": [
+     "teams – who?",
+     "result?",
+     "where?",
+     "who – go?",
+     "ticket – how?"
+    ],
+    "answers": [
+     "Teams: **Al Ittihad and Al Nassr**",
+     "Result: **Al Ittihad won 3–1**",
+     "Place: **the stadium in Jeddah**",
+     "Went: **Omar and his uncle**",
+     "Ticket: **his uncle had a special ticket**"
+    ],
+    "models": [
+     "Which teams played?",
+     "What was the result?",
+     "Where was the match?",
+     "Who went to the match?",
+     "How did they get a ticket?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 10,
+  "lesson": 3,
+  "title": "Sport and leisure",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "What leisure activities do you like?",
+    "ar": "ما الأنشطة الترفيهية التي تحبها؟",
+    "a": "I like swimming and padel. I play padel on Saturday."
+   },
+   {
+    "q": "Did you go swimming last month?",
+    "ar": "هل ذهبت للسباحة الشهر الماضي؟",
+    "a": "No, I didn't. I went bowling with my friends."
+   },
+   {
+    "q": "Can you skate?",
+    "ar": "هل تستطيع التزلج؟",
+    "a": "No, I can't. But I want to try it."
+   },
+   {
+    "q": "Where did you go last Thursday?",
+    "ar": "أين ذهبت يوم الخميس الماضي؟",
+    "a": "I went to the sports centre. I played table tennis."
+   },
+   {
+    "q": "What sport did you play at school?",
+    "ar": "ما الرياضة التي مارستها في المدرسة؟",
+    "a": "I played football. I was the goalkeeper."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A sports centre",
+    "title": "Al-Nakheel Sports Centre",
+    "prompts": [
+     "open – when?",
+     "swimming pool – where?",
+     "padel – price?",
+     "ice rink – open?",
+     "students – cheap?"
+    ],
+    "answers": [
+     "Open: **every day, 8 am to 11 pm**",
+     "Swimming pool: **ground floor**",
+     "Padel: **80 riyals an hour**",
+     "Ice rink: **from 4 pm**",
+     "Students: **half price on Sunday**"
+    ],
+    "models": [
+     "When is it open?",
+     "Where is the swimming pool?",
+     "How much is padel?",
+     "When does the ice rink open?",
+     "Is it cheap for students?"
+    ]
+   },
+   {
+    "topic": "The class trip last Thursday",
+    "title": "Our Class Trip",
+    "prompts": [
+     "go – where?",
+     "morning – do?",
+     "lunch – where?",
+     "afternoon – go?",
+     "teacher – skate?"
+    ],
+    "answers": [
+     "Place: **a big sports centre in Riyadh**",
+     "Morning: **swimming and padel**",
+     "Lunch: **at the centre café**",
+     "Afternoon: **the ice rink**",
+     "Teacher: **no, he sat and watched**"
+    ],
+    "models": [
+     "Where did they go?",
+     "What did they do in the morning?",
+     "Where did they have lunch?",
+     "Where did they go in the afternoon?",
+     "Did the teacher skate?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 10,
+  "lesson": 4,
+  "title": "Going sightseeing",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "Where did you go on your last holiday?",
+    "ar": "أين ذهبت في عطلتك الأخيرة؟",
+    "a": "I went to AlUla. I went with my family."
+   },
+   {
+    "q": "When did you go?",
+    "ar": "متى ذهبت؟",
+    "a": "Two months ago. It was in August."
+   },
+   {
+    "q": "What did you see there?",
+    "ar": "ماذا رأيت هناك؟",
+    "a": "I saw ancient rocks. The view was amazing."
+   },
+   {
+    "q": "Did you take a bus tour?",
+    "ar": "هل قمت بجولة بالحافلة؟",
+    "a": "Yes, I did. The guide spoke English."
+   },
+   {
+    "q": "Where do you want to go next?",
+    "ar": "أين تريد أن تذهب في المرة القادمة؟",
+    "a": "I want to go to Abha. It's cool in the summer."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A bus tour",
+    "title": "Heritage Bus Tour",
+    "prompts": [
+     "start – what time?",
+     "how long?",
+     "price?",
+     "guide – language?",
+     "water?"
+    ],
+    "answers": [
+     "Start: **9 o'clock**",
+     "Length: **3 hours**",
+     "Price: **90 riyals**",
+     "Guide: **Arabic and English**",
+     "Water: **yes, free on the bus**"
+    ],
+    "models": [
+     "What time does it start?",
+     "How long is it?",
+     "How much is it?",
+     "What language does the guide speak?",
+     "Is there any water?"
+    ]
+   },
+   {
+    "topic": "Ahmed's holiday",
+    "title": "Ahmed's Holiday",
+    "prompts": [
+     "go – where?",
+     "when?",
+     "stay – where?",
+     "see – what?",
+     "tourists – from where?"
+    ],
+    "answers": [
+     "Place: **AlUla**",
+     "When: **two months ago**",
+     "Stayed: **in a villa near the old town**",
+     "Saw: **ancient rocks with writing**",
+     "Tourists: **from Europe, China and India**"
+    ],
+    "models": [
+     "Where did he go?",
+     "When did he go?",
+     "Where did he stay?",
+     "What did he see?",
+     "Where were the tourists from?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 10,
+  "lesson": 5,
+  "title": "Eating out at the weekend",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "Where did you eat last weekend?",
+    "ar": "أين أكلت في نهاية الأسبوع الماضي؟",
+    "a": "I ate at a diner in the mall. It was busy."
+   },
+   {
+    "q": "What did you order?",
+    "ar": "ماذا طلبت؟",
+    "a": "I ordered chicken shawarma. It was tasty."
+   },
+   {
+    "q": "Did you like the food?",
+    "ar": "هل أعجبك الطعام؟",
+    "a": "Yes, I did. But it was expensive."
+   },
+   {
+    "q": "What's your favourite restaurant?",
+    "ar": "ما مطعمك المفضل؟",
+    "a": "A kabsa restaurant near my house. The food is great."
+   },
+   {
+    "q": "What do you usually drink with a meal?",
+    "ar": "ماذا تشرب عادة مع الوجبة؟",
+    "a": "I drink water or juice. I don't drink fizzy drinks."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A new diner",
+    "title": "Star Diner",
+    "prompts": [
+     "where?",
+     "open – what time?",
+     "pasta – price?",
+     "sit – outside?",
+     "book a table – how?"
+    ],
+    "answers": [
+     "Place: **in the mall, second floor**",
+     "Open: **12 noon to midnight**",
+     "Pasta: **45 riyals**",
+     "Outside: **yes, there are 10 tables**",
+     "Book: **call 011 455 3020**"
+    ],
+    "models": [
+     "Where is the diner?",
+     "What time does it open?",
+     "How much is the pasta?",
+     "Can we sit outside?",
+     "How can we book a table?"
+    ]
+   },
+   {
+    "topic": "Sultan's meal last Saturday",
+    "title": "Sultan's Meal",
+    "prompts": [
+     "go – who with?",
+     "eat – what?",
+     "drink?",
+     "food – good?",
+     "pay – how much?"
+    ],
+    "answers": [
+     "With: **his brothers**",
+     "Ate: **pasta with chicken**",
+     "Drank: **orange juice**",
+     "Food: **tasty, but the roast beef was cold**",
+     "Paid: **210 riyals**"
+    ],
+    "models": [
+     "Who did he go with?",
+     "What did he eat?",
+     "What did he drink?",
+     "Was the food good?",
+     "How much did they pay?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 11,
+  "lesson": 1,
+  "title": "What can they do? Jobs and skills",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What can a pilot do?",
+    "ar": "ماذا يستطيع الطيار أن يفعل؟",
+    "a": "He can fly a plane. He can speak English well."
+   },
+   {
+    "q": "Can you speak English fluently?",
+    "ar": "هل تستطيع التحدث بالإنجليزية بطلاقة؟",
+    "a": "Not yet. But I can speak a little."
+   },
+   {
+    "q": "What job do you want?",
+    "ar": "ما الوظيفة التي تريدها؟",
+    "a": "I want to be an aircraft technician. I like engines."
+   },
+   {
+    "q": "Can you use tools?",
+    "ar": "هل تستطيع استخدام الأدوات؟",
+    "a": "Yes, I can. I help my father in the garage."
+   },
+   {
+    "q": "What can't you do yet?",
+    "ar": "ما الذي لا تستطيع فعله بعد؟",
+    "a": "I can't fly a plane. But I want to learn."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An airport job advert",
+    "title": "Aircraft Technician",
+    "prompts": [
+     "job – what?",
+     "place?",
+     "work – nights?",
+     "English – need?",
+     "apply – how?"
+    ],
+    "answers": [
+     "Job: **aircraft technician**",
+     "Place: **the international airport**",
+     "Nights: **yes, two nights a week**",
+     "English: **yes, good English**",
+     "Apply: **call 011 220 4500**"
+    ],
+    "models": [
+     "What is the job?",
+     "Where is the job?",
+     "Do you work at night?",
+     "Do you need English?",
+     "How can I apply?"
+    ]
+   },
+   {
+    "topic": "Captain Nasser",
+    "title": "Captain Nasser",
+    "prompts": [
+     "job?",
+     "fly – what?",
+     "languages?",
+     "repair – engines?",
+     "work – where?"
+    ],
+    "answers": [
+     "Job: **pilot**",
+     "Flies: **a jumbo jet**",
+     "Languages: **Arabic and English**",
+     "Engines: **no, he can't repair them**",
+     "Works: **King Khalid International Airport**"
+    ],
+    "models": [
+     "What is his job?",
+     "What can he fly?",
+     "What languages can he speak?",
+     "Can he repair engines?",
+     "Where does he work?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 11,
+  "lesson": 2,
+  "title": "Can you …? Games and sport",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "Can you play chess?",
+    "ar": "هل تستطيع لعب الشطرنج؟",
+    "a": "Yes, I can. But I can't play very well."
+   },
+   {
+    "q": "Can you swim? How well?",
+    "ar": "هل تستطيع السباحة؟ إلى أي حد؟",
+    "a": "Yes, I can swim a little bit. I swim in the summer."
+   },
+   {
+    "q": "What computer games can you play?",
+    "ar": "ما ألعاب الكمبيوتر التي تستطيع لعبها؟",
+    "a": "I can play football games. I play online with my cousins."
+   },
+   {
+    "q": "Can you ride a horse?",
+    "ar": "هل تستطيع ركوب الخيل؟",
+    "a": "No, I can't. I want to learn."
+   },
+   {
+    "q": "What can you do really well?",
+    "ar": "ما الذي تستطيع فعله جيدًا جدًا؟",
+    "a": "I can cook really well. I make kabsa for my family."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college games club",
+    "title": "College Games Club",
+    "prompts": [
+     "meet – when?",
+     "where?",
+     "games – what?",
+     "price?",
+     "bring – what?"
+    ],
+    "answers": [
+     "Meets: **Tuesday at 6 o'clock**",
+     "Place: **Room 15**",
+     "Games: **chess, board games, computer games**",
+     "Price: **free**",
+     "Bring: **your student ID card**"
+    ],
+    "models": [
+     "When does it meet?",
+     "Where is it?",
+     "What games can you play?",
+     "How much is it?",
+     "What do I need to bring?"
+    ]
+   },
+   {
+    "topic": "Talal, the chess champion",
+    "title": "Talal",
+    "prompts": [
+     "age?",
+     "start – when?",
+     "play – where?",
+     "beat – who?",
+     "other sports?"
+    ],
+    "answers": [
+     "Age: **19**",
+     "Started: **when he was eight**",
+     "Plays: **online every evening**",
+     "Beat: **a player from Argentina**",
+     "Other sports: **he can swim a little bit**"
+    ],
+    "models": [
+     "How old is he?",
+     "When did he start?",
+     "Where does he play?",
+     "Who did he beat?",
+     "Can he do other sports?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 11,
+  "lesson": 3,
+  "title": "The Internet",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "How often do you use the Internet?",
+    "ar": "كم مرة تستخدم الإنترنت؟",
+    "a": "Every day. I use it for about three hours."
+   },
+   {
+    "q": "What apps do you use for English?",
+    "ar": "ما التطبيقات التي تستخدمها لتعلم الإنجليزية؟",
+    "a": "I use Cambridge One. I also watch English videos."
+   },
+   {
+    "q": "Can you type fast?",
+    "ar": "هل تستطيع الكتابة بسرعة؟",
+    "a": "Yes, I can. I type fast in Arabic and slowly in English."
+   },
+   {
+    "q": "What's your favourite app?",
+    "ar": "ما تطبيقك المفضل؟",
+    "a": "WhatsApp. I talk to my family every day."
+   },
+   {
+    "q": "Do you make video calls?",
+    "ar": "هل تجري مكالمات فيديو؟",
+    "a": "Yes, I do. I call my brother in Jeddah."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An English learning app",
+    "title": "SkyWords English",
+    "prompts": [
+     "name?",
+     "price?",
+     "levels – how many?",
+     "lessons – how long?",
+     "phone – use?"
+    ],
+    "answers": [
+     "Name: **SkyWords**",
+     "Price: **free for one month**",
+     "Levels: **5**",
+     "Lessons: **10 minutes**",
+     "Phone: **yes, phone and tablet**"
+    ],
+    "models": [
+     "What is the name of the app?",
+     "How much is it?",
+     "How many levels are there?",
+     "How long are the lessons?",
+     "Can I use it on my phone?"
+    ]
+   },
+   {
+    "topic": "Yousef in the US",
+    "title": "Yousef",
+    "prompts": [
+     "study – where?",
+     "call home – when?",
+     "call – price?",
+     "blog – write?",
+     "English – how?"
+    ],
+    "answers": [
+     "Study: **at a university in the US**",
+     "Calls home: **every Friday**",
+     "Price: **free (a video call)**",
+     "Blog: **yes, every week**",
+     "English: **he speaks fluently now**"
+    ],
+    "models": [
+     "Where does he study?",
+     "When does he call home?",
+     "How much is the call?",
+     "Does he write a blog?",
+     "How is his English?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 11,
+  "lesson": 4,
+  "title": "Safe or dangerous? Adjective + noun",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "Is motor racing a safe sport?",
+    "ar": "هل سباق السيارات رياضة آمنة؟",
+    "a": "No, it isn't. It's a dangerous sport."
+   },
+   {
+    "q": "What is a dangerous job?",
+    "ar": "ما الوظيفة الخطرة؟",
+    "a": "A firefighter's job is dangerous. They are very brave."
+   },
+   {
+    "q": "What's your favourite subject?",
+    "ar": "ما مادتك المفضلة؟",
+    "a": "Science. It's an interesting subject."
+   },
+   {
+    "q": "Are you a careful driver?",
+    "ar": "هل أنت سائق حذر؟",
+    "a": "Yes, I am. I always drive slowly in the city."
+   },
+   {
+    "q": "What do you do to be safe at work?",
+    "ar": "ماذا تفعل لتكون آمنًا في العمل؟",
+    "a": "I wear gloves and glasses. I'm always careful."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college workshop",
+    "title": "Aircraft Workshop",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "wear – what?",
+     "first project?",
+     "start – what time?"
+    ],
+    "answers": [
+     "Place: **Building 5, ground floor**",
+     "Open: **Lessons 1–5, 8 am to 3 pm**",
+     "Wear: **safety glasses and gloves**",
+     "First project: **a small model plane**",
+     "Start: **9:10**"
+    ],
+    "models": [
+     "Where is the workshop?",
+     "When is it open?",
+     "What do we need to wear?",
+     "What is the first project?",
+     "What time does it start?"
+    ]
+   },
+   {
+    "topic": "Bader, the racing driver",
+    "title": "Bader",
+    "prompts": [
+     "sport?",
+     "dangerous – why?",
+     "helmet?",
+     "study – what?",
+     "future job?"
+    ],
+    "answers": [
+     "Sport: **motor racing**",
+     "Dangerous: **the cars are fast and heavy**",
+     "Helmet: **yes, a strong helmet**",
+     "Study: **science and history**",
+     "Future job: **engineer (safe cars)**"
+    ],
+    "models": [
+     "What sport does he do?",
+     "Why is it dangerous?",
+     "Does he wear a helmet?",
+     "What does he study?",
+     "What job does he want?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 11,
+  "lesson": 5,
+  "title": "Everyday problems: What's the matter?",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "What's the matter?",
+    "ar": "ما المشكلة؟",
+    "a": "My head hurts. I'm very tired."
+   },
+   {
+    "q": "Did you have a problem last week?",
+    "ar": "هل واجهت مشكلة الأسبوع الماضي؟",
+    "a": "Yes, I did. I lost my wallet."
+   },
+   {
+    "q": "What do you say when you need help?",
+    "ar": "ماذا تقول عندما تحتاج إلى مساعدة؟",
+    "a": "Excuse me, can you help me, please?"
+   },
+   {
+    "q": "Did you go to a doctor last month?",
+    "ar": "هل ذهبت إلى طبيب الشهر الماضي؟",
+    "a": "Yes, I did. I had a toothache."
+   },
+   {
+    "q": "What do you do when you miss the bus?",
+    "ar": "ماذا تفعل عندما يفوتك الباص؟",
+    "a": "I call my brother. He drives me to college."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college clinic",
+    "title": "College Clinic",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "doctor – every day?",
+     "bring – what?",
+     "phone number?"
+    ],
+    "answers": [
+     "Place: **Building 2, next to the canteen**",
+     "Open: **8 am to 4 pm**",
+     "Doctor: **Sunday, Tuesday and Thursday**",
+     "Bring: **your student ID card**",
+     "Phone: **011 465 0090**"
+    ],
+    "models": [
+     "Where is the clinic?",
+     "When is it open?",
+     "Is the doctor there every day?",
+     "What do I need to bring?",
+     "What is the phone number?"
+    ]
+   },
+   {
+    "topic": "Hamad's bad day",
+    "title": "Hamad's Bad Day",
+    "prompts": [
+     "morning – problem?",
+     "metro – problem?",
+     "lunch – what happened?",
+     "arm – broken?",
+     "passport – where?"
+    ],
+    "answers": [
+     "Morning: **he missed the bus**",
+     "Metro: **the ticket machine was broken**",
+     "Lunch: **he fell down and hurt his arm**",
+     "Arm: **no, it wasn't broken**",
+     "Passport: **in his jacket**"
+    ],
+    "models": [
+     "What was the problem in the morning?",
+     "What was the problem at the metro?",
+     "What happened at lunch?",
+     "Was his arm broken?",
+     "Where was his passport?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 12,
+  "lesson": 1,
+  "title": "Shops: What can you buy where?",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "Where can you buy medicine?",
+    "ar": "أين تستطيع شراء الدواء؟",
+    "a": "At the pharmacy. There's one near my house."
+   },
+   {
+    "q": "What shops are near your house?",
+    "ar": "ما المحلات القريبة من بيتك؟",
+    "a": "There's a bakery and a supermarket. They're very near."
+   },
+   {
+    "q": "Where can you get a coffee near the college?",
+    "ar": "أين تستطيع شراء قهوة قرب الكلية؟",
+    "a": "At the coffee shop opposite the gate. It opens at seven."
+   },
+   {
+    "q": "Where do you buy notebooks?",
+    "ar": "أين تشتري الدفاتر؟",
+    "a": "At the bookshop. It's next to the main gate."
+   },
+   {
+    "q": "How often do you go to the barber's?",
+    "ar": "كم مرة تذهب إلى الحلاق؟",
+    "a": "Every two weeks. It costs thirty riyals."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The college bookshop",
+    "title": "College Bookshop",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "dictionaries?",
+     "notebook – price?",
+     "pay – card?"
+    ],
+    "answers": [
+     "Place: **next to the main gate**",
+     "Open: **7 am to 5 pm**",
+     "Dictionaries: **yes, English–Arabic**",
+     "Notebook: **6 riyals**",
+     "Pay: **card or cash**"
+    ],
+    "models": [
+     "Where is the bookshop?",
+     "When is it open?",
+     "Does it have dictionaries?",
+     "How much is a notebook?",
+     "Can I pay by card?"
+    ]
+   },
+   {
+    "topic": "A bakery",
+    "title": "Al-Khobz Bakery",
+    "prompts": [
+     "where?",
+     "open – what time?",
+     "bread – fresh?",
+     "bread – price?",
+     "cakes?"
+    ],
+    "answers": [
+     "Place: **near the coffee shop**",
+     "Opens: **at 6 o'clock**",
+     "Bread: **yes, fresh every morning**",
+     "Bread: **2 riyals**",
+     "Cakes: **yes, on Thursday**"
+    ],
+    "models": [
+     "Where is the bakery?",
+     "What time does it open?",
+     "Is the bread fresh?",
+     "How much is the bread?",
+     "Does it have cakes?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 12,
+  "lesson": 2,
+  "title": "I'd like some … / Would you like …?",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "Would you like a coffee?",
+    "ar": "هل تريد قهوة؟",
+    "a": "Yes, please. I'd like a small coffee."
+   },
+   {
+    "q": "What would you like for lunch today?",
+    "ar": "ماذا تريد على الغداء اليوم؟",
+    "a": "I'd like chicken and rice. And a salad."
+   },
+   {
+    "q": "What do you have in your lunch box?",
+    "ar": "ماذا يوجد في صندوق غدائك؟",
+    "a": "A cheese sandwich and an apple."
+   },
+   {
+    "q": "Who does the shopping in your family?",
+    "ar": "من يتسوق في عائلتك؟",
+    "a": "My father. Sometimes I go with him."
+   },
+   {
+    "q": "Do you drink sparkling water?",
+    "ar": "هل تشرب الماء الفوار؟",
+    "a": "No, I don't. I like normal water."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A sandwich shop",
+    "title": "Quick Bite Sandwiches",
+    "prompts": [
+     "where?",
+     "sandwiches – kinds?",
+     "chicken sandwich – price?",
+     "drinks?",
+     "open – Friday?"
+    ],
+    "answers": [
+     "Place: **opposite the college gate**",
+     "Sandwiches: **chicken, cheese, egg, falafel**",
+     "Chicken sandwich: **14 riyals**",
+     "Drinks: **water, juice, tea**",
+     "Friday: **yes, after 4 pm**"
+    ],
+    "models": [
+     "Where is the shop?",
+     "What kinds of sandwiches are there?",
+     "How much is a chicken sandwich?",
+     "What drinks are there?",
+     "Is it open on Friday?"
+    ]
+   },
+   {
+    "topic": "Badr's shopping",
+    "title": "Badr's Shopping",
+    "prompts": [
+     "shop – where?",
+     "cheese – how much?",
+     "eggs – how many?",
+     "water – sparkling?",
+     "total – price?"
+    ],
+    "answers": [
+     "Shop: **the supermarket**",
+     "Cheese: **six slices**",
+     "Eggs: **a dozen (large)**",
+     "Water: **no, normal**",
+     "Total: **45 riyals**"
+    ],
+    "models": [
+     "Where did he shop?",
+     "How much cheese did he buy?",
+     "How many eggs did he buy?",
+     "Was the water sparkling?",
+     "How much was it?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 12,
+  "lesson": 3,
+  "title": "In a restaurant",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "What's your favourite starter?",
+    "ar": "ما مقبّلاتك المفضلة؟",
+    "a": "Lentil soup. My mother makes it in winter."
+   },
+   {
+    "q": "Do you like fish?",
+    "ar": "هل تحب السمك؟",
+    "a": "Yes, I do. I like grilled fish with rice."
+   },
+   {
+    "q": "What do you usually drink with a meal?",
+    "ar": "ماذا تشرب عادة مع الوجبة؟",
+    "a": "Water. Sometimes I drink juice."
+   },
+   {
+    "q": "Is there any food you don't like?",
+    "ar": "هل هناك طعام لا تحبه؟",
+    "a": "Yes, there is. I don't like olives."
+   },
+   {
+    "q": "What did you order last time in a restaurant?",
+    "ar": "ماذا طلبت آخر مرة في مطعم؟",
+    "a": "I ordered a chicken burger and chips."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A restaurant",
+    "title": "Al-Bustan Restaurant",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "fish?",
+     "desserts – what?",
+     "meal – price?"
+    ],
+    "answers": [
+     "Place: **Olaya Street, next to the bank**",
+     "Open: **1 pm to midnight**",
+     "Fish: **yes, grilled fish**",
+     "Desserts: **chocolate cake, fruit salad**",
+     "Meal: **about 75 riyals**"
+    ],
+    "models": [
+     "Where is the restaurant?",
+     "When is it open?",
+     "Does it have any fish?",
+     "What desserts are there?",
+     "How much is a meal?"
+    ]
+   },
+   {
+    "topic": "Saud's order",
+    "title": "Saud's Order",
+    "prompts": [
+     "starter?",
+     "main dish?",
+     "side order?",
+     "sauce?",
+     "drink?"
+    ],
+    "answers": [
+     "Starter: **lentil soup**",
+     "Main: **grilled salmon with rice**",
+     "Side order: **a mixed salad**",
+     "Sauce: **no, they didn't have any lemon sauce**",
+     "Drink: **a bottle of water**"
+    ],
+    "models": [
+     "What was his starter?",
+     "What was his main dish?",
+     "What side order did he have?",
+     "Did he have any sauce?",
+     "What did he drink?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 12,
+  "lesson": 4,
+  "title": "Signs all around",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What signs can you see in this room?",
+    "ar": "ما اللافتات التي تراها في هذه الغرفة؟",
+    "a": "I can see an EXIT sign. It's above the door."
+   },
+   {
+    "q": "What does OUT OF ORDER mean?",
+    "ar": "ماذا تعني OUT OF ORDER؟",
+    "a": "It means it isn't working. You can't use it."
+   },
+   {
+    "q": "Where can you see a STAFF ONLY sign?",
+    "ar": "أين ترى لافتة STAFF ONLY؟",
+    "a": "At the airport. Passengers can't go in."
+   },
+   {
+    "q": "What do you do in an emergency?",
+    "ar": "ماذا تفعل في حالة الطوارئ؟",
+    "a": "I follow the EXIT signs. I don't take the lift."
+   },
+   {
+    "q": "Can you take photos in a hangar?",
+    "ar": "هل تستطيع التصوير في حظيرة الطائرات؟",
+    "a": "No, you can't. There's a NO PHOTOS sign."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An airport car park",
+    "title": "Car Park B",
+    "prompts": [
+     "where?",
+     "price – an hour?",
+     "open – 24 hours?",
+     "bus – to the terminal?",
+     "pay – how?"
+    ],
+    "answers": [
+     "Place: **opposite Terminal 3**",
+     "Price: **10 riyals an hour**",
+     "Open: **yes, 24 hours**",
+     "Bus: **every 10 minutes**",
+     "Pay: **by card at the machine**"
+    ],
+    "models": [
+     "Where is the car park?",
+     "How much is it an hour?",
+     "Is it open 24 hours?",
+     "Is there a bus to the terminal?",
+     "How can I pay?"
+    ]
+   },
+   {
+    "topic": "Signs in the building",
+    "title": "Building Rules",
+    "prompts": [
+     "lift – working?",
+     "Room 10 – go in?",
+     "park – where?",
+     "fire alarm – what to do?",
+     "wait – where?"
+    ],
+    "answers": [
+     "Lift: **no, it's out of order this week**",
+     "Room 10: **no, staff only**",
+     "Park: **on the left**",
+     "Fire alarm: **follow the green EXIT signs**",
+     "Wait: **outside, next to the mosque**"
+    ],
+    "models": [
+     "Is the lift working?",
+     "Can students go into Room 10?",
+     "Where can we park?",
+     "What do we do when we hear the fire alarm?",
+     "Where do we wait?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 12,
+  "lesson": 5,
+  "title": "A healthy life",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "Do you eat too much sugar?",
+    "ar": "هل تأكل الكثير من السكر؟",
+    "a": "Yes, I do. I eat too many sweets."
+   },
+   {
+    "q": "How often do you exercise?",
+    "ar": "كم مرة تمارس الرياضة؟",
+    "a": "Three times a week. I go to the gym."
+   },
+   {
+    "q": "What time is sunset now?",
+    "ar": "متى غروب الشمس الآن؟",
+    "a": "At about five o'clock. It's early in winter."
+   },
+   {
+    "q": "What healthy food do you like?",
+    "ar": "ما الطعام الصحي الذي تحبه؟",
+    "a": "I like salad and fruit. I eat a banana every day."
+   },
+   {
+    "q": "What do you want to change in your life?",
+    "ar": "ماذا تريد أن تغيّر في حياتك؟",
+    "a": "I want to sleep more. I stay up too late."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A gym for students",
+    "title": "Active Life Gym",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "classes – what?",
+     "price – students?",
+     "coach – name?"
+    ],
+    "answers": [
+     "Place: **next to the park on King Abdullah Road**",
+     "Open: **from dawn until midnight**",
+     "Classes: **running and bike classes**",
+     "Students: **100 riyals a month**",
+     "Coach: **Mr. Ali**"
+    ],
+    "models": [
+     "Where is the gym?",
+     "When is it open?",
+     "What classes are there?",
+     "How much is it for students?",
+     "What is the coach's name?"
+    ]
+   },
+   {
+    "topic": "Uncle Faisal",
+    "title": "Uncle Faisal",
+    "prompts": [
+     "age?",
+     "marathon – how long?",
+     "run – when?",
+     "evening – do?",
+     "eat – what?"
+    ],
+    "answers": [
+     "Age: **50**",
+     "Marathon: **42 kilometres**",
+     "Runs: **at dawn, before work**",
+     "Evening: **he rides his bike in the park**",
+     "Eats: **a lot of fruit and vegetables**"
+    ],
+    "models": [
+     "How old is he?",
+     "How long is a marathon?",
+     "When does he run?",
+     "What does he do in the evening?",
+     "What does he eat?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 13,
+  "lesson": 1,
+  "title": "Colours and clothes: What's he wearing?",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "What are you wearing today?",
+    "ar": "ماذا ترتدي اليوم؟",
+    "a": "I'm wearing a white thobe and black shoes."
+   },
+   {
+    "q": "What colour is your shemagh?",
+    "ar": "ما لون شماغك؟",
+    "a": "It's red and white. I wear it in winter."
+   },
+   {
+    "q": "What do you wear at the weekend?",
+    "ar": "ماذا ترتدي في نهاية الأسبوع؟",
+    "a": "I wear jeans and a T-shirt. They're comfortable."
+   },
+   {
+    "q": "What's your favourite colour?",
+    "ar": "ما لونك المفضل؟",
+    "a": "Blue. My car is blue too."
+   },
+   {
+    "q": "What do you wear in winter?",
+    "ar": "ماذا ترتدي في الشتاء؟",
+    "a": "I wear a jacket and a scarf. It's cold in the morning."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A clothes shop",
+    "title": "Al-Anaqa Clothes",
+    "prompts": [
+     "where?",
+     "open – when?",
+     "shemaghs – colours?",
+     "shemagh – price?",
+     "sale?"
+    ],
+    "answers": [
+     "Place: **City Mall, first floor**",
+     "Open: **10 am to 11 pm**",
+     "Shemaghs: **red and white, or all white**",
+     "Shemagh: **120 riyals**",
+     "Sale: **yes, half price on jackets this week**"
+    ],
+    "models": [
+     "Where is the shop?",
+     "When is it open?",
+     "What colours are the shemaghs?",
+     "How much is a shemagh?",
+     "Is there a sale?"
+    ]
+   },
+   {
+    "topic": "The new teacher at the airport",
+    "title": "Mr. Ken",
+    "prompts": [
+     "name?",
+     "suit – colour?",
+     "tie – colour?",
+     "bag?",
+     "where – now?"
+    ],
+    "answers": [
+     "Name: **Mr. Ken**",
+     "Suit: **grey**",
+     "Tie: **blue**",
+     "Bag: **a black bag**",
+     "Now: **next to Gate 5**"
+    ],
+    "models": [
+     "What is his name?",
+     "What colour is his suit?",
+     "What colour is his tie?",
+     "Does he have a bag?",
+     "Where is he now?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 13,
+  "lesson": 2,
+  "title": "What are you doing at the moment?",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "What are you doing at the moment?",
+    "ar": "ماذا تفعل الآن؟",
+    "a": "I'm speaking English. I'm sitting in class."
+   },
+   {
+    "q": "What is the teacher doing?",
+    "ar": "ماذا يفعل المعلم؟",
+    "a": "He's writing on the board. He's explaining the grammar."
+   },
+   {
+    "q": "What is your family doing now?",
+    "ar": "ماذا تفعل عائلتك الآن؟",
+    "a": "My father is working. My brothers are at school."
+   },
+   {
+    "q": "Are you wearing a jacket today?",
+    "ar": "هل ترتدي سترة اليوم؟",
+    "a": "No, I'm not. It isn't cold."
+   },
+   {
+    "q": "What are you studying this semester?",
+    "ar": "ماذا تدرس هذا الفصل؟",
+    "a": "I'm studying English. I'm preparing for the final exam."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Our class at 2 o'clock",
+    "title": "Our Class Now",
+    "prompts": [
+     "teacher – doing?",
+     "students – doing?",
+     "Faisal – doing?",
+     "door – who?",
+     "game – what?"
+    ],
+    "answers": [
+     "Teacher: **explaining a new grammar point**",
+     "Students: **listening and writing**",
+     "Faisal: **looking out of the window**",
+     "Door: **a student from another class is knocking**",
+     "Game: **one student is miming, the others are guessing**"
+    ],
+    "models": [
+     "What is the teacher doing?",
+     "What are the students doing?",
+     "What is Faisal doing?",
+     "Who is at the door?",
+     "What game are they playing?"
+    ]
+   },
+   {
+    "topic": "The football final",
+    "title": "College Football Final",
+    "prompts": [
+     "time?",
+     "teams – colours?",
+     "Fahad – doing?",
+     "goal – who?",
+     "weather?"
+    ],
+    "answers": [
+     "Time: **7 o'clock**",
+     "Colours: **blue and red**",
+     "Fahad: **running with the ball**",
+     "Goal: **Saad**",
+     "Weather: **it's raining a little**"
+    ],
+    "models": [
+     "What time is it?",
+     "What colours are the teams wearing?",
+     "What is Fahad doing?",
+     "Who is scoring?",
+     "What's the weather like?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 13,
+  "lesson": 3,
+  "title": "Where are they going? Travel and hotels",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Fraser",
+   "partner": "Dominic"
+  },
+  "p1": [
+   {
+    "q": "Where are you going after class?",
+    "ar": "إلى أين ستذهب بعد الحصة؟",
+    "a": "I'm going home. I'm taking the bus."
+   },
+   {
+    "q": "Are you using public transport today?",
+    "ar": "هل تستخدم المواصلات العامة اليوم؟",
+    "a": "No, I'm not. My brother is driving me."
+   },
+   {
+    "q": "What is your friend doing right now?",
+    "ar": "ماذا يفعل صديقك الآن؟",
+    "a": "He's sitting next to me. He's writing in his notebook."
+   },
+   {
+    "q": "Do you like hotels or hostels?",
+    "ar": "هل تفضّل الفنادق أم بيوت الشباب؟",
+    "a": "Hotels. They're more comfortable."
+   },
+   {
+    "q": "How do you travel to other cities?",
+    "ar": "كيف تسافر إلى المدن الأخرى؟",
+    "a": "By car with my family. Sometimes by plane."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The train to Qassim",
+    "title": "Riyadh → Qassim Train",
+    "prompts": [
+     "leave – what time?",
+     "journey – how long?",
+     "café?",
+     "ticket – price?",
+     "next stop?"
+    ],
+    "answers": [
+     "Leaves: **8:30 am**",
+     "Journey: **about 3 hours**",
+     "Café: **yes, in coach 4**",
+     "Ticket: **from 90 riyals**",
+     "Next stop: **Majmaah**"
+    ],
+    "models": [
+     "What time does it leave?",
+     "How long is the journey?",
+     "Is there a café?",
+     "How much is a ticket?",
+     "What is the next stop?"
+    ]
+   },
+   {
+    "topic": "A small hostel",
+    "title": "Palm Tree Hostel",
+    "prompts": [
+     "where?",
+     "room – price?",
+     "breakfast?",
+     "Wi-Fi?",
+     "reception – open?"
+    ],
+    "answers": [
+     "Place: **near the city centre**",
+     "Room: **150 riyals for three people**",
+     "Breakfast: **yes, 7 to 10 am**",
+     "Wi-Fi: **yes, free**",
+     "Reception: **24 hours**"
+    ],
+    "models": [
+     "Where is the hostel?",
+     "How much is a room?",
+     "Is there breakfast?",
+     "Is there Wi-Fi?",
+     "When is the reception open?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 13,
+  "lesson": 4,
+  "title": "Opposite verbs",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Finnegan",
+   "partner": "Dawson"
+  },
+  "p1": [
+   {
+    "q": "What time do you usually arrive at college?",
+    "ar": "متى تصل عادة إلى الكلية؟",
+    "a": "At about one o'clock. My classes start at half past one."
+   },
+   {
+    "q": "What are they building in your city now?",
+    "ar": "ماذا يبنون في مدينتك الآن؟",
+    "a": "They're building a new hospital. It's very big."
+   },
+   {
+    "q": "Do you remember your first day at IATC?",
+    "ar": "هل تتذكر يومك الأول في الكلية؟",
+    "a": "Yes, I do. I was nervous, but it was OK."
+   },
+   {
+    "q": "What are you doing this week?",
+    "ar": "ماذا تفعل هذا الأسبوع؟",
+    "a": "I'm studying for the final exam. I'm practising writing."
+   },
+   {
+    "q": "Do you switch off your phone in class?",
+    "ar": "هل تغلق هاتفك في الحصة؟",
+    "a": "Yes, I do. I put it in my bag."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The new airport",
+    "title": "News: A New Airport",
+    "prompts": [
+     "city?",
+     "workers – how many?",
+     "big?",
+     "jobs – technicians?",
+     "open – when?"
+    ],
+    "answers": [
+     "City: **Riyadh**",
+     "Workers: **thousands**",
+     "Size: **one of the biggest in the world**",
+     "Jobs: **yes, many jobs for technicians**",
+     "Opening: **in a few years**"
+    ],
+    "models": [
+     "Which city is it in?",
+     "How many workers are there?",
+     "Is it big?",
+     "Are there jobs for technicians?",
+     "When is it opening?"
+    ]
+   },
+   {
+    "topic": "The flight to Dammam",
+    "title": "Flight SV 1720",
+    "prompts": [
+     "flight number?",
+     "depart – what time?",
+     "gate?",
+     "gate – closing?",
+     "phones?"
+    ],
+    "answers": [
+     "Number: **SV 1720**",
+     "Departs: **4:15**",
+     "Gate: **9**",
+     "Gate closing: **in 10 minutes**",
+     "Phones: **switch them off on the plane**"
+    ],
+    "models": [
+     "What is the flight number?",
+     "What time does it depart?",
+     "Which gate is it?",
+     "When is the gate closing?",
+     "What do we do with our phones?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 13,
+  "lesson": 5,
+  "title": "What's the matter? Feelings and helping",
+  "accent": "British",
+  "voices": {
+   "examiner": "Gareth",
+   "student": "Laurence",
+   "partner": "Alistair"
+  },
+  "p1": [
+   {
+    "q": "What's the matter with you when you have a cold?",
+    "ar": "ماذا يحدث لك عندما تصاب بالزكام؟",
+    "a": "I have a sore throat. I sneeze a lot."
+   },
+   {
+    "q": "How do you help people in your family?",
+    "ar": "كيف تساعد أفراد عائلتك؟",
+    "a": "I drive my mother to the shops. I help my little brother with his homework."
+   },
+   {
+    "q": "How do you feel before an exam?",
+    "ar": "بماذا تشعر قبل الاختبار؟",
+    "a": "I feel worried. But I study hard."
+   },
+   {
+    "q": "What do you do when you're ill?",
+    "ar": "ماذا تفعل عندما تمرض؟",
+    "a": "I stay at home and rest. I drink a lot of water."
+   },
+   {
+    "q": "Do you give to charity?",
+    "ar": "هل تتبرع للأعمال الخيرية؟",
+    "a": "Yes, I do. I give money in Ramadan."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "College charity day",
+    "title": "College Charity Day",
+    "prompts": [
+     "date?",
+     "volunteers – how many?",
+     "bring – what?",
+     "meet – where?",
+     "time?"
+    ],
+    "answers": [
+     "Date: **Thursday, 10 December**",
+     "Volunteers: **20**",
+     "Bring: **food, blankets, warm clothes**",
+     "Meet: **at the main gate**",
+     "Time: **2 o'clock**"
+    ],
+    "models": [
+     "What is the date?",
+     "How many volunteers do they need?",
+     "What can we bring?",
+     "Where do we meet?",
+     "What time do we meet?"
+    ]
+   },
+   {
+    "topic": "Saad today",
+    "title": "Saad",
+    "prompts": [
+     "problem?",
+     "football – playing?",
+     "drink – what?",
+     "brother – where?",
+     "next month – plan?"
+    ],
+    "answers": [
+     "Problem: **a cold and a sore throat**",
+     "Football: **no, he isn't playing**",
+     "Drinking: **hot lemon and honey**",
+     "Brother: **helping at a charity**",
+     "Next month: **donate his old clothes**"
+    ],
+    "models": [
+     "What's the matter with him?",
+     "Is he playing football?",
+     "What is he drinking?",
+     "Where is his brother?",
+     "What does he want to do next month?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 14,
+  "lesson": 1,
+  "title": "Transport and travel",
+  "accent": "American",
+  "voices": {
+   "examiner": "Hudson",
+   "student": "Landon",
+   "partner": "Ashton"
+  },
+  "p1": [
+   {
+    "q": "How do you come to college?",
+    "ar": "كيف تأتي إلى الكلية؟",
+    "a": "I come by car. My brother drives me."
+   },
+   {
+    "q": "Did you take a flight last year? Where?",
+    "ar": "هل سافرت بالطائرة السنة الماضية؟ إلى أين؟",
+    "a": "Yes, I did. I flew to Jeddah."
+   },
+   {
+    "q": "What's your favourite transport?",
+    "ar": "ما وسيلة النقل المفضلة لديك؟",
+    "a": "The plane. It's fast and comfortable."
+   },
+   {
+    "q": "How long is your journey to college?",
+    "ar": "كم تستغرق رحلتك إلى الكلية؟",
+    "a": "About forty minutes. The traffic is bad."
+   },
+   {
+    "q": "Can you ride a motorbike?",
+    "ar": "هل تستطيع قيادة دراجة نارية؟",
+    "a": "No, I can't. But I can drive a car."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A flight to Paris",
+    "title": "Nawaf's Flight",
+    "prompts": [
+     "flight – what time?",
+     "connection – where?",
+     "luggage – how many?",
+     "land – what time?",
+     "terminal?"
+    ],
+    "answers": [
+     "Leaves: **11:15 pm**",
+     "Connection: **Dubai**",
+     "Luggage: **one suitcase each**",
+     "Lands: **7 am in Paris**",
+     "Terminal: **2**"
+    ],
+    "models": [
+     "What time does the flight leave?",
+     "Where is the connection?",
+     "How many suitcases can they take?",
+     "What time does it land?",
+     "Which terminal is it?"
+    ]
+   },
+   {
+    "topic": "A desert jeep trip",
+    "title": "Desert Jeep Trip",
+    "prompts": [
+     "where – go?",
+     "price?",
+     "start – what time?",
+     "how long?",
+     "bring – what?"
+    ],
+    "answers": [
+     "Place: **the red sand dunes near Riyadh**",
+     "Price: **200 riyals**",
+     "Start: **3 pm**",
+     "Length: **4 hours**",
+     "Bring: **water and sunglasses**"
+    ],
+    "models": [
+     "Where does the trip go?",
+     "How much is it?",
+     "What time does it start?",
+     "How long is it?",
+     "What do we need to bring?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 14,
+  "lesson": 2,
+  "title": "Future plans: going to",
+  "accent": "British",
+  "voices": {
+   "examiner": "Felicity",
+   "student": "Dominic",
+   "partner": "Fraser"
+  },
+  "p1": [
+   {
+    "q": "What are you going to do this weekend?",
+    "ar": "ماذا ستفعل في نهاية هذا الأسبوع؟",
+    "a": "I'm going to visit my grandparents. We're going to have lunch together."
+   },
+   {
+    "q": "What are you going to study next year?",
+    "ar": "ماذا ستدرس السنة القادمة؟",
+    "a": "I'm going to study aircraft maintenance. It's my dream."
+   },
+   {
+    "q": "What did you want to be when you were a child?",
+    "ar": "ماذا كنت تريد أن تكون عندما كنت طفلًا؟",
+    "a": "I wanted to be a pilot. I loved planes."
+   },
+   {
+    "q": "What job are you going to do in the future?",
+    "ar": "ما الوظيفة التي ستعمل بها في المستقبل؟",
+    "a": "I'm going to be a technician. I like engines."
+   },
+   {
+    "q": "Are you going to work abroad?",
+    "ar": "هل ستعمل في الخارج؟",
+    "a": "No, I'm not. I'm going to work in Riyadh."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "An aviation course",
+    "title": "Aviation Maintenance Course (example)",
+    "prompts": [
+     "start – when?",
+     "how long?",
+     "study – what?",
+     "certificate?",
+     "English – need?"
+    ],
+    "answers": [
+     "Starts: **September next year**",
+     "Length: **3 years**",
+     "Study: **engines, aircraft and safety**",
+     "Certificate: **yes, a diploma**",
+     "English: **yes, the lessons are in English**"
+    ],
+    "models": [
+     "When does it start?",
+     "How long is it?",
+     "What do students study?",
+     "Is there a certificate?",
+     "Do students need English?"
+    ]
+   },
+   {
+    "topic": "Abdulrahman's plans",
+    "title": "Abdulrahman",
+    "prompts": [
+     "this year – plan?",
+     "next year – study?",
+     "graduate – when?",
+     "job?",
+     "abroad?"
+    ],
+    "answers": [
+     "This year: **pass the final English exam**",
+     "Next year: **an aviation course**",
+     "Graduate: **in 2029**",
+     "Job: **aircraft technician**",
+     "Abroad: **maybe one day**"
+    ],
+    "models": [
+     "What is he going to do this year?",
+     "What is he going to study next year?",
+     "When is he going to graduate?",
+     "What job is he going to do?",
+     "Is he going to work abroad?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 14,
+  "lesson": 3,
+  "title": "Studying abroad",
+  "accent": "American",
+  "voices": {
+   "examiner": "Fallon",
+   "student": "Dawson",
+   "partner": "Finnegan"
+  },
+  "p1": [
+   {
+    "q": "Are you going to study abroad?",
+    "ar": "هل ستدرس في الخارج؟",
+    "a": "Maybe. I want to study in the UK."
+   },
+   {
+    "q": "What's your favourite subject?",
+    "ar": "ما مادتك المفضلة؟",
+    "a": "Physics. It's difficult, but it's interesting."
+   },
+   {
+    "q": "What are you going to do before the final exam?",
+    "ar": "ماذا ستفعل قبل الاختبار النهائي؟",
+    "a": "I'm going to do a lot of revision. I'm going to practise writing every day."
+   },
+   {
+    "q": "Do you take notes in class?",
+    "ar": "هل تدوّن الملاحظات في الحصة؟",
+    "a": "Yes, I do. I write new words in my notebook."
+   },
+   {
+    "q": "What is difficult in the exam for you?",
+    "ar": "ما الصعب في الاختبار بالنسبة لك؟",
+    "a": "Writing. I make spelling mistakes."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "Saleh's scholarship",
+    "title": "Saleh's Scholarship",
+    "prompts": [
+     "country?",
+     "subject?",
+     "start – when?",
+     "live – where?",
+     "lectures – language?"
+    ],
+    "answers": [
+     "Country: **Canada**",
+     "Subject: **engineering**",
+     "Starts: **next month**",
+     "Live: **on the campus**",
+     "Lectures: **in English**"
+    ],
+    "models": [
+     "Which country is it in?",
+     "What is he going to study?",
+     "When does it start?",
+     "Where is he going to live?",
+     "What language are the lectures in?"
+    ]
+   },
+   {
+    "topic": "A university open day",
+    "title": "Northern University",
+    "prompts": [
+     "map – where?",
+     "lectures – start?",
+     "library – open?",
+     "labs – where?",
+     "scholarship – apply when?"
+    ],
+    "answers": [
+     "Map: **at the information desk**",
+     "Lectures: **8 am**",
+     "Library: **7 am to 10 pm**",
+     "Labs: **Building C**",
+     "Scholarship: **apply in March**"
+    ],
+    "models": [
+     "Where can I get a map?",
+     "What time do lectures start?",
+     "When is the library open?",
+     "Where are the labs?",
+     "When can I apply for a scholarship?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 14,
+  "lesson": 4,
+  "title": "A holiday abroad",
+  "accent": "British",
+  "voices": {
+   "examiner": "Edmund",
+   "student": "Alistair",
+   "partner": "Laurence"
+  },
+  "p1": [
+   {
+    "q": "Where do you usually go on holiday?",
+    "ar": "أين تذهب عادة في العطلة؟",
+    "a": "We usually go to Abha. It's cool in the summer."
+   },
+   {
+    "q": "Where did you go last summer?",
+    "ar": "أين ذهبت الصيف الماضي؟",
+    "a": "I went to Jeddah. I swam in the sea."
+   },
+   {
+    "q": "Where are you going to go next holiday?",
+    "ar": "أين ستذهب في العطلة القادمة؟",
+    "a": "I'm going to visit my uncle in Tabuk. We're going to go camping."
+   },
+   {
+    "q": "Do you have a passport?",
+    "ar": "هل لديك جواز سفر؟",
+    "a": "Yes, I do. I got it last year."
+   },
+   {
+    "q": "What do you pack for a holiday?",
+    "ar": "ماذا تحزم للعطلة؟",
+    "a": "Clothes, my phone charger and sunglasses."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "A holiday in Malaysia",
+    "title": "Sky Travel Holiday",
+    "prompts": [
+     "fly – when?",
+     "stay – where?",
+     "nights – how many?",
+     "price?",
+     "visa?"
+    ],
+    "answers": [
+     "Flight: **20 January, 9:10 pm**",
+     "Stay: **a resort near the beach**",
+     "Nights: **7**",
+     "Price: **6,400 riyals for two people**",
+     "Visa: **no visa**"
+    ],
+    "models": [
+     "When does the flight leave?",
+     "Where are we going to stay?",
+     "How many nights is it?",
+     "How much is it?",
+     "Do we need a visa?"
+    ]
+   },
+   {
+    "topic": "Uncle Hamad's safari",
+    "title": "Uncle Hamad",
+    "prompts": [
+     "where?",
+     "animals – what?",
+     "travel – how?",
+     "souvenir?",
+     "next year – where?"
+    ],
+    "answers": [
+     "Place: **South Africa**",
+     "Animals: **lions, zebras, elephants**",
+     "Travel: **by jeep with a local guide**",
+     "Souvenir: **a wooden elephant**",
+     "Next year: **Zambia**"
+    ],
+    "models": [
+     "Where did he go?",
+     "What animals did he see?",
+     "How did he travel?",
+     "What souvenir did he buy?",
+     "Where is he going to go next year?"
+    ]
+   }
+  ]
+ },
+ {
+  "unit": 14,
+  "lesson": 5,
+  "title": "Social expressions: Have a good trip!",
+  "accent": "American",
+  "voices": {
+   "examiner": "Everett",
+   "student": "Ashton",
+   "partner": "Landon"
+  },
+  "p1": [
+   {
+    "q": "Someone says 'Have a good weekend!' What do you say?",
+    "ar": "شخص يقول 'Have a good weekend!' ماذا تقول؟",
+    "a": "Thanks. Same to you!"
+   },
+   {
+    "q": "Your friend has a cold. What do you say?",
+    "ar": "صديقك مصاب بالزكام. ماذا تقول؟",
+    "a": "Get well soon! Drink hot lemon and honey."
+   },
+   {
+    "q": "What are you going to do in the holiday?",
+    "ar": "ماذا ستفعل في العطلة؟",
+    "a": "I'm going to visit my family in Qassim. I'm going to rest."
+   },
+   {
+    "q": "What do you say on the first day of Eid?",
+    "ar": "ماذا تقول في أول يوم من العيد؟",
+    "a": "Eid Mubarak! I say it to my family and friends."
+   },
+   {
+    "q": "How do you say thank you to your teacher?",
+    "ar": "كيف تشكر معلمك؟",
+    "a": "Thank you for your help this semester. You were very kind."
+   }
+  ],
+  "p2": [
+   {
+    "topic": "The class dinner",
+    "title": "End-of-Semester Class Dinner",
+    "prompts": [
+     "where?",
+     "date?",
+     "time?",
+     "price?",
+     "bring – what?"
+    ],
+    "answers": [
+     "Place: **Najd Village Restaurant**",
+     "Date: **Thursday, 17 December**",
+     "Time: **8 pm**",
+     "Price: **60 riyals**",
+     "Bring: **nothing, just come!**"
+    ],
+    "models": [
+     "Where is the dinner?",
+     "What is the date?",
+     "What time is it?",
+     "How much is it?",
+     "What do we need to bring?"
+    ]
+   },
+   {
+    "topic": "Turki's holiday plan",
+    "title": "Turki",
+    "prompts": [
+     "go – where?",
+     "travel – how?",
+     "leave – when?",
+     "weather?",
+     "come back – when?"
+    ],
+    "answers": [
+     "Going: **to Jeddah**",
+     "Travel: **by plane**",
+     "Leaving: **tomorrow (Friday)**",
+     "Weather: **warm all year round**",
+     "Back: **after two weeks**"
+    ],
+    "models": [
+     "Where is he going?",
+     "How is he travelling?",
+     "When is he leaving?",
+     "What is the weather like there?",
+     "When is he coming back?"
+    ]
+   }
+  ]
+ }
+]

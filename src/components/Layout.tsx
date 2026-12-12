@@ -37,7 +37,7 @@ type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?
 function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
   if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
   return items.flatMap((n) => {
-    const entry: NavEntry = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening exams' : n.label, end: n.to === '/lessons' ? false : n.end };
+    const entry: NavEntry = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end };
     // A2 has its own Writing page (Parts 6 and 7 of every lesson), after Reading
     return n.to === '/reading' ? [entry, { to: '/a2/writing', key: '/a2/writing', label: 'Writing', ar: 'الكتابة', icon: PenLine }] : [entry];
   });
@@ -100,7 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-navy px-4 py-5 lg:flex">
-        <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 Key Practice' : undefined} /></div>
+        <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 KET Practice' : undefined} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
           {items.map((n) => <NavItem key={n.to} item={n} />)}
         </nav>
@@ -126,7 +126,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-navy-100/60 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
-          <div className="min-w-0 lg:hidden"><Logo size={30} subtitleText={course === 'A2' ? 'A2 Key Practice' : undefined} /></div>
+          <div className="min-w-0 lg:hidden"><Logo size={30} subtitleText={course === 'A2' ? 'A2 KET Practice' : undefined} /></div>
           <div className="flex-1" />
           <div className="flex items-center rounded-2xl bg-navy-50 p-1" role="group" aria-label="Level">
             {(['A1', 'A2'] as const).map((c) => (
@@ -176,7 +176,7 @@ export function Layout({ children }: { children: ReactNode }) {
           return (
             <NavLink key={n.to} to={n.to} end={n.to === '/a2' ? true : n.end} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold sm:text-xs ${isActive ? 'text-coral-700' : 'text-navy-400'}`}>
               <Icon size={22} aria-hidden="true" />
-              {n.label.replace('My ', '').replace('Listening exams', 'Listening')}
+              {n.label.replace('My ', '')}
             </NavLink>
           );
         })}

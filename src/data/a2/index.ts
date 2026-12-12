@@ -171,7 +171,7 @@ export function a2Status(done: Record<string, unknown>): A2Status {
   const all = A2_PARTS.filter((p) => done[p.part.id]).length;
   const skill = x ? A2_SKILLS.find((s) => s.skill === x.part.skill)?.label ?? '' : '';
   return {
-    next: x ? { title: `A2 Unit ${x.unit.n} · Lesson ${x.lesson.n}: ${x.lesson.title} · ${skill} ${x.part.label}`, to: `/a2/${x.unit.id}/${x.lesson.id}/${x.part.id}` } : null,
+    next: x ? { title: `Unit ${x.unit.n} · Lesson ${x.lesson.n}: ${x.lesson.title} · ${skill} ${x.part.label}`, to: `/a2/${x.unit.id}/${x.lesson.id}/${x.part.id}` } : null,
     unit: { n: u.n, id: u.id, title: u.title, done: uParts.filter((p) => done[p.id]).length, total: uParts.length },
     pct: Math.round((all / A2_PARTS.length) * 100),
   };
@@ -223,8 +223,8 @@ function gapOf(w: A2Word): string | null {
   return re.test(w.example) ? w.example.replace(re, '___') : null;
 }
 
-/** A2 Grammar (A2 Key style): the rules, then Reading Part 4 (choose the word) and Part 5 (write one word).
- *  Built from generated/a2-grammar-ket.json (the "A2 Grammar for A2 Key" pack: G15-G29 + A2 Key extras + a mock test). */
+/** A2 Grammar (A2 KET style): the rules, then Reading Part 4 (choose the word) and Part 5 (write one word).
+ *  Built from generated/a2-grammar-ket.json (the "A2 Grammar for A2 KET" pack: G15-G29 + A2 KET extras + a mock test). */
 interface KetGrammarUnit {
   n: number; g: string; title: string; ar: string; sub: string;
   head: string[]; rows: string[][]; note: string; uses: [string, string, string][]; watch: [string, string][];
@@ -234,32 +234,42 @@ interface KetGrammarUnit {
 const KET_GRAMMAR = (ketRaw as unknown as { units: KetGrammarUnit[] }).units;
 const GRAMMAR_COLOURS = ['navy', 'coral', 'sky', 'mint', 'sun'] as const;
 
-function ketGrammarOf(u: KetGrammarUnit): A2Extra {
-  const id = `a2-ket-g${u.n}`;
+/** The units of the A2 Grammar page (one panel each). */
+export const A2_GRAMMAR_UNITS = KET_GRAMMAR.map((u) => ({ n: u.n, g: u.g, title: u.title, ar: u.ar, sub: u.sub, mock: u.g === 'Mock' }));
+
+/** Each unit is three small lessons: Rules, Part 4, Part 5 (the mock test has Parts 4 and 5 only). */
+function ketGrammarOf(u: KetGrammarUnit): A2Extra[] {
+  const base = `a2-ket-g${u.n}`;
   const tags = xtag(u.n, 'grammar', u.title);
   const isMock = u.g === 'Mock';
-  const activities: Activity[] = [];
+  const sub = isMock ? u.title : `Unit ${u.n}: ${u.title} · ${u.g}`;
+  const out: A2Extra[] = [];
   if (!isMock) {
-    activities.push({
-      kind: 'grammar', id: `${id}-a`, title: `Grammar · ${u.title}`, prompt: 'Read the rules and listen to the examples.', promptAr: 'اقرأ القواعد واستمع إلى الأمثلة.',
-      points: [{
-        title: u.title, titleAr: u.ar,
-        explain: [...u.uses.map(([label, pattern]) => `${label}: ${pattern}`), u.note].filter(Boolean),
-        table: { head: u.head, rows: u.rows },
-        examples: u.uses.map(([, , ex]) => ex),
-        watch: u.watch.map(([bad, good]) => `✗ ${bad} → ✓ ${good}`).join('   •   '),
-        colour: GRAMMAR_COLOURS[(u.n - 1) % GRAMMAR_COLOURS.length],
+    out.push({
+      id: `${base}-rules`, kind: 'grammar', unit: u.n, title: 'Rules and examples', sub,
+      activities: [{
+        kind: 'grammar', id: `${base}-rules-a`, title: `Grammar · ${u.title}`, prompt: 'Read the rules and listen to the examples.', promptAr: 'اقرأ القواعد واستمع إلى الأمثلة.',
+        points: [{
+          title: u.title, titleAr: u.ar,
+          explain: [...u.uses.map(([label, pattern]) => `${label}: ${pattern}`), u.note].filter(Boolean),
+          table: { head: u.head, rows: u.rows },
+          examples: u.uses.map(([, , ex]) => ex),
+          watch: u.watch.map(([bad, good]) => `✗ ${bad} → ✓ ${good}`).join('   •   '),
+          colour: GRAMMAR_COLOURS[(u.n - 1) % GRAMMAR_COLOURS.length],
+        }],
+        tags,
       }],
-      tags,
     });
   }
-  activities.push(
-    { kind: 'ketChoice', id: `${id}-b`, title: 'Reading Part 4 · Choose the word', prompt: 'Read the text. Choose the right word for each gap.', promptAr: 'اقرأ النص واختر الكلمة المناسبة لكل فراغ.',
-      passage: { title: u.p4.title, text: u.p4.text }, items: u.p4.qs.map((x) => ({ num: x.n, options: x.opts, answer: x.ans, why: x.why })), tags },
-    { kind: 'ketOpen', id: `${id}-c`, title: 'Reading Part 5 · Write one word', prompt: 'Read the text. Write ONE word for each gap.', promptAr: 'اقرأ النص واكتب كلمة واحدة في كل فراغ.',
-      passage: { title: u.p5.title, text: u.p5.text }, items: u.p5.qs.map((x) => ({ num: x.n, answers: x.answers, why: x.why })), tags },
+  out.push(
+    { id: `${base}-p4`, kind: 'grammar', unit: u.n, title: 'Part 4 · Choose the word', sub, activities: [
+      { kind: 'ketChoice', id: `${base}-p4-a`, title: 'Reading Part 4 · Choose the word', prompt: 'Read the text. Choose the right word for each gap.', promptAr: 'اقرأ النص واختر الكلمة المناسبة لكل فراغ.',
+        passage: { title: u.p4.title, text: u.p4.text }, items: u.p4.qs.map((x) => ({ num: x.n, options: x.opts, answer: x.ans, why: x.why })), tags }] },
+    { id: `${base}-p5`, kind: 'grammar', unit: u.n, title: 'Part 5 · Write one word', sub, activities: [
+      { kind: 'ketOpen', id: `${base}-p5-a`, title: 'Reading Part 5 · Write one word', prompt: 'Read the text. Write ONE word for each gap.', promptAr: 'اقرأ النص واكتب كلمة واحدة في كل فراغ.',
+        passage: { title: u.p5.title, text: u.p5.text }, items: u.p5.qs.map((x) => ({ num: x.n, answers: x.answers, why: x.why })), tags }] },
   );
-  return { id, kind: 'grammar', unit: u.n, title: isMock ? u.title : `Unit ${u.n}: ${u.title}`, sub: isMock ? u.sub : `${u.g} · ${u.sub}`, activities };
+  return out;
 }
 
 function conversationsOf(u: RawUnit, l: RawLesson): A2Extra[] {
@@ -314,7 +324,7 @@ function reviewsOf(units: RawUnit[]): A2Extra[] {
 }
 
 export const A2_EXTRAS: A2Extra[] = [
-  ...KET_GRAMMAR.map(ketGrammarOf),
+  ...KET_GRAMMAR.flatMap(ketGrammarOf),
   ...DATA.units.flatMap((u) => u.lessons.flatMap((l) => conversationsOf(u, l))),
   ...DATA.units.flatMap((u) => practiceOf(u)),
   ...reviewsOf(DATA.units),

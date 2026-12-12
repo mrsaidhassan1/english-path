@@ -2,8 +2,10 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import manifest from '../data/generated/audio-manifest.json';
+import speakingClips from '../data/generated/speaking-audio.json';
 import { MODULES } from '../data/modules';
-import { ROLE_PLAYS, SPEAKING_PART1 } from '../data/speaking';
+import { SPEAKING_LESSONS, SPEAKING_PART1, speakingSpeaker } from '../data/speaking';
+import { audioKey } from '../lib/audioKey';
 import { IATC } from '../data/content';
 import { EXAMS } from '../data/exams';
 import { clipFor } from '../lib/speech';
@@ -11,14 +13,13 @@ import { clipFor } from '../lib/speech';
 const clips = manifest as Record<string, string>;
 
 describe('recorded voices', () => {
-  it.runIf(Object.keys(clips).length > 0)('cover all dialogues, role plays, listen-and-repeat and speaking questions', () => {
+  it.runIf(Object.keys(clips).length > 0)('cover all dialogues, listen-and-repeat and speaking questions', () => {
     const missing: string[] = [];
     const need = (text: string, speaker = '') => clipFor(text, speaker) || missing.push(`${speaker}: ${text}`);
     for (const m of MODULES) {
       m.dialogue.lines.forEach(([who, t]) => need(t, who));
       for (const l of m.lessons) for (const a of l.activities) if (a.kind === 'listen') a.items.forEach((x) => need(x.text));
     }
-    ROLE_PLAYS.forEach((r) => r.dialogue.lines.forEach(([who, t]) => need(t, who)));
     SPEAKING_PART1.forEach((q) => need(q.q));
     // every unit's day readings (Week 1–8 handouts), conversations and listening scripts
     for (const m of MODULES) for (const l of m.lessons) for (const a of l.activities) {
@@ -59,7 +60,20 @@ describe('recorded voices', () => {
   });
 
   it('uses each speaker’s own voice where recorded', () => {
-    const first = ROLE_PLAYS[1].dialogue.lines[0]; // Mr. Adel in “First Day in Class”
+    const first = MODULES[0].dialogue.lines[0];
     if (Object.keys(clips).length) expect(clipFor(first[1], first[0])).toBeTruthy();
+  });
+
+  // Speaking page (Chatterbox): every question and model answer in its own voice, every file on disk.
+  const sp = speakingClips as Record<string, string>;
+  it.runIf(Object.keys(sp).length > 0)('Speaking page: every line has its Chatterbox recording', () => {
+    const missing: string[] = [];
+    for (const l of SPEAKING_LESSONS) {
+      const need = (t: string, voice: string) => sp[audioKey(t, speakingSpeaker(voice)).id] || missing.push(`${l.id} ${voice}: ${t}`);
+      l.p1.forEach((x) => { need(x.q, l.voices.examiner); need(x.a, l.voices.student); });
+      l.p2.forEach((c) => c.models.forEach((q) => need(q, l.voices.partner)));
+    }
+    expect(missing).toEqual([]);
+    expect(Object.values(sp).filter((f) => !existsSync(`public/audio/${f}`))).toEqual([]);
   });
 });

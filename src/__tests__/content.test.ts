@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { MODULES, REVIEWS } from '../data/modules';
 import { EXAMS } from '../data/exams';
-import { ROLE_PLAYS } from '../data/speaking';
+import { SPEAKING_LESSONS } from '../data/speaking';
 import { IATC, getWord } from '../data/content';
 import { buildContentIndex } from '../data/contentIndex';
 import type { Activity } from '../types';
@@ -125,7 +125,7 @@ describe('exams', () => {
 describe('safety and privacy', () => {
   // all imported content, keys included (the import report only lists, for the teacher, what was left out)
   const { report: _skippedList, ...imported } = IATC;
-  const everything = JSON.stringify({ MODULES, EXAMS, ROLE_PLAYS, imported });
+  const everything = JSON.stringify({ MODULES, EXAMS, SPEAKING_LESSONS, imported });
   it('never shows the teacher’s personal name', () => {
     expect(everything).not.toMatch(/Said Hassan|Mr\.? Said\b|سعيد حسن/);
   });

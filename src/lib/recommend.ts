@@ -24,7 +24,7 @@ const SKILL_ROUTE: Record<Skill, { to: string; label: string; ar: string }> = {
   grammar: { to: '/practice', label: 'Grammar gym', ar: 'تمارين القواعد' },
   reading: { to: '/exams', label: 'Reading practice', ar: 'تدريب القراءة' },
   listening: { to: '/speaking', label: 'Listen and repeat', ar: 'استمع وكرّر' },
-  speaking: { to: '/speaking', label: 'Speaking role play', ar: 'تمثيل أدوار' },
+  speaking: { to: '/speaking', label: 'Speaking practice', ar: 'تدريب على التحدث' },
   writing: { to: '/practice', label: 'Writing practice', ar: 'تدريب الكتابة' },
 };
 
@@ -85,7 +85,7 @@ export function recommend(s: Student, assignments: Assignment[] = []): Recommend
 
   const sp = skillPct(s, 'speaking');
   if (s.speaking.tasks < 2 || (sp !== null && sp < 50)) {
-    recs.push({ id: 'speak', kind: 'speaking', title: 'Brave speaker: one role play', reason: 'Speaking every day builds confidence.', reasonAr: 'التحدث كل يوم يبني الثقة.', to: '/speaking', priority: 40 });
+    recs.push({ id: 'speak', kind: 'speaking', title: 'Brave speaker: one speaking lesson', reason: 'Speaking every day builds confidence.', reasonAr: 'التحدث كل يوم يبني الثقة.', to: '/speaking', priority: 40 });
   }
 
   for (let r = 0; r < REVIEWS.length; r++) {

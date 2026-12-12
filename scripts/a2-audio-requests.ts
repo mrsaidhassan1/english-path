@@ -16,7 +16,7 @@ const reqs = new Map<string, Req>();
 const a1 = JSON.parse(readFileSync('src/data/generated/audio-manifest.json', 'utf-8')) as Record<string, string>;
 const a1Text = new Set(Object.keys(a1).map((k) => k.slice(k.indexOf('|') + 1)));
 
-// Kokoro voices on this PC, British first (A2 Key is a Cambridge exam).
+// Kokoro voices on this PC, British first (A2 KET is a Cambridge exam).
 const MALE = ['bm_george', 'am_michael', 'bm_daniel', 'am_puck', 'bm_lewis', 'am_eric', 'am_liam', 'am_fenrir'];
 const FEMALE = ['bf_emma', 'af_bella', 'bf_isabella', 'af_heart', 'bf_alice', 'af_sarah', 'bf_lily', 'af_nicole'];
 const EXAMINER_VOICE = 'bm_george';
