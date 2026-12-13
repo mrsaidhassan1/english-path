@@ -35,11 +35,10 @@ export const NAV = [
 type SubEntry = { to: string; label: string; ar: string };
 type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string; sub?: SubEntry[] };
 
-// In A2, Reading also lists its two halves under it (the Reading page itself shows both).
+// In A2, Reading (the 15 A2 Graded Readers) has KET Reading under it.
 const A2_SUB: Record<string, SubEntry[]> = {
   '/reading': [
     { to: '/a2/reading/ket', label: 'KET Reading', ar: 'قراءة KET' },
-    { to: '/a2/reading/stories', label: 'A2 Graded Readers', ar: 'قصص القراءة' },
   ],
 };
 

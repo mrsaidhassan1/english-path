@@ -5,8 +5,8 @@
 // /a2/a2-u1/a2-u1-d1/<part>    one part
 // /a2/words, /a2/reading, /a2/writing, /a2/speaking, /a2/listening   the A2 words and each skill of every unit
 // /a2/grammar, /a2/conversations, /a2/practice, /a2/review (+ /<id>)  pages beside the lessons (see A2_EXTRAS)
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, BookText, Check, ClipboardCheck, Dumbbell, Headphones, Layers, LibraryBig, MessagesSquare, Mic, PenLine, Play, RefreshCcw, RotateCcw, Square } from 'lucide-react';
 import type { Skill, Student } from '../types';
 import { A2_GRAMMAR_UNITS, A2_UNITS, type A2Extra, type A2ExtraKind, type A2Lesson, type A2Part, a2Extras, getA2Extra, getA2Lesson, getA2Part, getA2Unit, nextA2Part, partsBySkill } from '../data/a2';
@@ -49,7 +49,6 @@ export default function A2Routes() {
       <Route path="words" element={<A2Words />} />
       <Route path="reading" element={<A2Reading />} />
       <Route path="reading/ket" element={<A2Reading show="ket" />} />
-      <Route path="reading/stories" element={<A2Reading show="stories" />} />
       <Route path="writing" element={<A2SkillList skill="writing" />} />
       <Route path="speaking" element={<A2SkillList skill="speaking" />} />
       <Route path="listening" element={<A2SkillList skill="listening" />} />
@@ -330,52 +329,37 @@ function WordGrid({ words, title }: { words: (A2Lesson['words'][number] & { wher
 
 // ------------------------------------------------------------------ every unit's speaking or listening parts
 const SKILL_PAGE = {
-  reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: '15 A2 stories, one for each Open World unit, then Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.', Icon: LibraryBig },
+  reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: '15 A2 stories, one for each Open World unit. Read, listen, then practise the words.', Icon: LibraryBig },
   writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Writing Part 6 (an email) and Part 7 (a picture story) of every lesson. Your teacher reads what you write.', Icon: PenLine },
   speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Part 1 interview questions and Part 2 discussion cards for every lesson.', Icon: Mic },
   listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
 
-// A2 Reading: the 15 A2 Graded Readers (one story per Open World unit) above the KET Reading Parts.
-// The sidebar also opens each half on its own: /a2/reading/ket and /a2/reading/stories.
-// ?week=N opens one story (on /a2/reading or /a2/reading/stories).
+// A2 Reading: the 15 A2 Graded Readers (one story per Open World unit), Said's choice for the Reading button.
+// The sidebar lists KET Reading under it: /a2/reading/ket, the KET Reading Parts of every lesson.
+// ?week=N opens one story.
 const READING_PAGES = {
   ket: { title: 'KET Reading', ar: 'قراءة KET', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.' },
-  stories: { title: 'A2 Graded Readers', ar: 'قصص القراءة A2', sub: '15 A2 stories, one for each Open World unit. Read, listen, then practise the words.' },
 };
 
 function A2Reading({ show }: { show?: keyof typeof READING_PAGES }) {
-  const [params] = useSearchParams();
-  const stories = <GradedReaders readers={A2_READERS} set={A2_READER_SET} label="A2 Graded Readers · Stories 1–15" />;
   if (show === 'ket') return <A2SkillList skill="reading" page={READING_PAGES.ket} />;
-  if (show === 'stories' || params.get('week')) {
-    const { Icon, ...page } = SKILL_PAGE.reading;
-    const head = show === 'stories' ? READING_PAGES.stories : { ...page, sub: 'A2 Graded Readers: read, listen, then practise the words.' };
-    return (
-      <div>
-        <PageHeader title={head.title} ar={head.ar} sub={head.sub} icon={<Icon />} />
-        {stories}
-      </div>
-    );
-  }
+  const { Icon, ...page } = SKILL_PAGE.reading;
   return (
-    <A2SkillList skill="reading" top={(
-      <section className="mb-8">
-        {stories}
-        <h2 className="mb-3 mt-8 flex items-center gap-2 text-lg font-bold text-navy"><ClipboardCheck size={22} /> A2 KET Reading Parts 1–5</h2>
-      </section>
-    )} />
+    <div>
+      <PageHeader title={page.title} ar={page.ar} sub={page.sub} icon={<Icon />} />
+      <GradedReaders readers={A2_READERS} set={A2_READER_SET} label="A2 Graded Readers · Stories 1–15" />
+    </div>
   );
 }
 
-function A2SkillList({ skill, top, page: own }: { skill: keyof typeof SKILL_PAGE; top?: ReactNode; page?: { title: string; ar: string; sub: string } }) {
+function A2SkillList({ skill, page: own }: { skill: keyof typeof SKILL_PAGE; page?: { title: string; ar: string; sub: string } }) {
   const { learner: s } = useLearner();
   const { Icon, ...base } = SKILL_PAGE[skill];
   const page = own ?? base;
   return (
     <div>
       <PageHeader title={page.title} ar={page.ar} sub={page.sub} icon={<Icon />} />
-      {top}
       <div className="space-y-4">
         {A2_UNITS.map((u) => (
           <Card key={u.id} className="p-4">
