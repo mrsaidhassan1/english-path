@@ -32,12 +32,21 @@ export const NAV = [
   { to: '/classroom', label: 'Classroom Mode', ar: 'وضع الفصل', icon: Presentation, teacher: true },
 ];
 
-type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string };
+type SubEntry = { to: string; label: string; ar: string };
+type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string; sub?: SubEntry[] };
+
+// In A2, Reading also lists its two halves under it (the Reading page itself shows both).
+const A2_SUB: Record<string, SubEntry[]> = {
+  '/reading': [
+    { to: '/a2/reading/ket', label: 'KET Reading', ar: 'قراءة KET' },
+    { to: '/a2/reading/stories', label: 'A2 Graded Readers', ar: 'قصص القراءة' },
+  ],
+};
 
 /** The menu for the chosen level: in A2 every learning page opens its A2 version. */
 function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
   if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
-  return items.map((n) => ({ ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end }));
+  return items.map((n) => ({ ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : A2_SUB[n.to] ? true : n.end, sub: A2_SUB[n.to] }));
 }
 
 function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
@@ -56,6 +65,27 @@ function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
       <span className="flex-1">{item.label}</span>
       {data.settings.arabic && <span className="font-arabic text-xs opacity-70" lang="ar">{item.ar}</span>}
     </NavLink>
+  );
+}
+
+/** A menu item with its sub-items (if any) indented under it. */
+function NavGroup({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
+  const { data } = useApp();
+  return (
+    <div>
+      <NavItem item={item} onClick={onClick} />
+      {item.sub && (
+        <div className="ml-7 mt-1 space-y-1 border-l-2 border-white/15 pl-3">
+          {item.sub.map((x) => (
+            <NavLink key={x.to} to={x.to} onClick={onClick}
+              className={({ isActive }) => `flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-semibold transition ${isActive ? 'bg-white text-navy shadow-card' : 'text-navy-100 hover:bg-white/10 hover:text-white'}`}>
+              <span className="flex-1">{x.label}</span>
+              {data.settings.arabic && <span className="font-arabic text-xs opacity-70" lang="ar">{x.ar}</span>}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -99,7 +129,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-navy px-4 py-5 lg:flex">
         <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 KET Practice' : undefined} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
-          {items.map((n) => <NavItem key={n.to} item={n} />)}
+          {items.map((n) => <NavGroup key={n.to} item={n} />)}
         </nav>
         <div className="mt-4 rounded-2xl bg-white/10 p-3 text-sm text-navy-100">
           {isTeacher && data.classes.length > 1 ? (
@@ -189,7 +219,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <Logo size={32} white />
               <button onClick={() => setMore(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white" aria-label="Close"><X /></button>
             </div>
-            <div className="space-y-1">{items.filter((n) => !mobileMain.includes(n)).map((n) => <NavItem key={n.to} item={n} onClick={() => setMore(false)} />)}</div>
+            <div className="space-y-1">{items.filter((n) => !mobileMain.includes(n)).map((n) => <NavGroup key={n.to} item={n} onClick={() => setMore(false)} />)}</div>
           </div>
         </div>
       )}

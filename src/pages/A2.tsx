@@ -48,6 +48,8 @@ export default function A2Routes() {
       <Route index element={<A2Units />} />
       <Route path="words" element={<A2Words />} />
       <Route path="reading" element={<A2Reading />} />
+      <Route path="reading/ket" element={<A2Reading show="ket" />} />
+      <Route path="reading/stories" element={<A2Reading show="stories" />} />
       <Route path="writing" element={<A2SkillList skill="writing" />} />
       <Route path="speaking" element={<A2SkillList skill="speaking" />} />
       <Route path="listening" element={<A2SkillList skill="listening" />} />
@@ -335,15 +337,23 @@ const SKILL_PAGE = {
 };
 
 // A2 Reading: the 15 A2 Graded Readers (one story per Open World unit) above the KET Reading Parts.
-// /a2/reading?week=N opens one story.
-function A2Reading() {
+// The sidebar also opens each half on its own: /a2/reading/ket and /a2/reading/stories.
+// ?week=N opens one story (on /a2/reading or /a2/reading/stories).
+const READING_PAGES = {
+  ket: { title: 'KET Reading', ar: 'قراءة KET', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.' },
+  stories: { title: 'A2 Graded Readers', ar: 'قصص القراءة A2', sub: '15 A2 stories, one for each Open World unit. Read, listen, then practise the words.' },
+};
+
+function A2Reading({ show }: { show?: keyof typeof READING_PAGES }) {
   const [params] = useSearchParams();
   const stories = <GradedReaders readers={A2_READERS} set={A2_READER_SET} label="A2 Graded Readers · Stories 1–15" />;
-  if (params.get('week')) {
+  if (show === 'ket') return <A2SkillList skill="reading" page={READING_PAGES.ket} />;
+  if (show === 'stories' || params.get('week')) {
     const { Icon, ...page } = SKILL_PAGE.reading;
+    const head = show === 'stories' ? READING_PAGES.stories : { ...page, sub: 'A2 Graded Readers: read, listen, then practise the words.' };
     return (
       <div>
-        <PageHeader title={page.title} ar={page.ar} sub="A2 Graded Readers: read, listen, then practise the words." icon={<Icon />} />
+        <PageHeader title={head.title} ar={head.ar} sub={head.sub} icon={<Icon />} />
         {stories}
       </div>
     );
@@ -358,9 +368,10 @@ function A2Reading() {
   );
 }
 
-function A2SkillList({ skill, top }: { skill: keyof typeof SKILL_PAGE; top?: ReactNode }) {
+function A2SkillList({ skill, top, page: own }: { skill: keyof typeof SKILL_PAGE; top?: ReactNode; page?: { title: string; ar: string; sub: string } }) {
   const { learner: s } = useLearner();
-  const { Icon, ...page } = SKILL_PAGE[skill];
+  const { Icon, ...base } = SKILL_PAGE[skill];
+  const page = own ?? base;
   return (
     <div>
       <PageHeader title={page.title} ar={page.ar} sub={page.sub} icon={<Icon />} />
