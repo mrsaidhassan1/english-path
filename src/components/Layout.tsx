@@ -3,7 +3,7 @@ import { onlineEnabled, teacherSignOut } from '../lib/online';
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Home, Route, BookOpen, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare, PenLine,
+  Home, Route, BookOpen, BookOpenText, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare, PenLine,
 } from 'lucide-react';
 import { useSyncState } from '../hooks/useOnlineSync';
 import { Cloud, CloudOff, RefreshCw, UserRound } from 'lucide-react';
@@ -32,20 +32,18 @@ export const NAV = [
   { to: '/classroom', label: 'Classroom Mode', ar: 'وضع الفصل', icon: Presentation, teacher: true },
 ];
 
-type SubEntry = { to: string; label: string; ar: string };
-type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string; sub?: SubEntry[] };
+type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string };
 
-// In A2, Reading (the 15 A2 Graded Readers) has KET Reading under it.
-const A2_SUB: Record<string, SubEntry[]> = {
-  '/reading': [
-    { to: '/a2/reading/ket', label: 'KET Reading', ar: 'قراءة KET' },
-  ],
-};
+// A2 has one extra page: A2 Stories (the 15 A2 Graded Readers), between Reading and Writing.
+const A2_STORIES: NavEntry = { to: '/a2/stories', key: '/a2/stories', label: 'A2 Stories', ar: 'قصص A2', icon: BookOpenText };
 
 /** The menu for the chosen level: in A2 every learning page opens its A2 version. */
 function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
   if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
-  return items.map((n) => ({ ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : A2_SUB[n.to] ? true : n.end, sub: A2_SUB[n.to] }));
+  return items.flatMap((n) => {
+    const a2 = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end };
+    return n.to === '/reading' ? [a2, A2_STORIES] : [a2];
+  });
 }
 
 function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
@@ -67,27 +65,6 @@ function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
   );
 }
 
-/** A menu item with its sub-items (if any) indented under it. */
-function NavGroup({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
-  const { data } = useApp();
-  return (
-    <div>
-      <NavItem item={item} onClick={onClick} />
-      {item.sub && (
-        <div className="ml-7 mt-1 space-y-1 border-l-2 border-white/15 pl-3">
-          {item.sub.map((x) => (
-            <NavLink key={x.to} to={x.to} onClick={onClick}
-              className={({ isActive }) => `flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-semibold transition ${isActive ? 'bg-white text-navy shadow-card' : 'text-navy-100 hover:bg-white/10 hover:text-white'}`}>
-              <span className="flex-1">{x.label}</span>
-              {data.settings.arabic && <span className="font-arabic text-xs opacity-70" lang="ar">{x.ar}</span>}
-            </NavLink>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function Layout({ children }: { children: ReactNode }) {
   const { data, update, me, isTeacher, cls, students } = useApp();
   const [more, setMore] = useState(false);
@@ -106,6 +83,8 @@ export function Layout({ children }: { children: ReactNode }) {
     if (c === 'A2') {
       const from = Object.keys(A2_PATHS).find((k) => loc.pathname.startsWith(k));
       if (from) nav(A2_PATHS[from]);
+    } else if (loc.pathname.startsWith('/a2/stories')) {
+      nav('/reading'); // the A1 Reading page is the A1 stories
     } else if (loc.pathname.startsWith('/a2')) {
       const back = Object.entries(A2_PATHS).find(([, a2]) => a2 !== '/a2' && loc.pathname.startsWith(a2));
       nav(back ? back[0] : '/lessons');
@@ -128,7 +107,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-navy px-4 py-5 lg:flex">
         <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 KET Practice' : undefined} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
-          {items.map((n) => <NavGroup key={n.to} item={n} />)}
+          {items.map((n) => <NavItem key={n.to} item={n} />)}
         </nav>
         <div className="mt-4 rounded-2xl bg-white/10 p-3 text-sm text-navy-100">
           {isTeacher && data.classes.length > 1 ? (
@@ -218,7 +197,7 @@ export function Layout({ children }: { children: ReactNode }) {
               <Logo size={32} white />
               <button onClick={() => setMore(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white" aria-label="Close"><X /></button>
             </div>
-            <div className="space-y-1">{items.filter((n) => !mobileMain.includes(n)).map((n) => <NavGroup key={n.to} item={n} onClick={() => setMore(false)} />)}</div>
+            <div className="space-y-1">{items.filter((n) => !mobileMain.includes(n)).map((n) => <NavItem key={n.to} item={n} onClick={() => setMore(false)} />)}</div>
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 // Graded Readers (Weeks 1-15): one short story per week, shown on the Reading page (/reading?week=N).
-// A1: src/data/generated/graded-readers.json; A2 (on /a2/reading?week=N): src/data/a2/readers.ts.
+// A1: src/data/generated/graded-readers.json; A2 (on /a2/stories?week=N): src/data/a2/readers.ts.
 // Both are made by scripts/import_graded_readers.py (student version: no teacher notes).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
