@@ -1,6 +1,6 @@
-// The interactive practice after each A1 Graded Reader:
+// The interactive practice after each Graded Reader (A1, and A2 through src/data/a2/readers.ts):
 // 1) Check your understanding (multiple choice), 2) Match the words, 3) Fill the gap, 4) Talk about it (record yourself).
-import type { Activity, GapItem, Tags } from '../types';
+import type { Activity, Cefr, GapItem, McqItem, Tags } from '../types';
 import type { Reader } from './narrators';
 import { READER_QUIZ } from './readerQuiz';
 
@@ -32,21 +32,31 @@ const ALSO_FITS: Record<number, Record<string, string[]>> = {
 /** Example sentences where almost any noun fits the gap ("Look at the ___."): not used as gaps. */
 const NO_GAP: Record<number, string[]> = { 7: ['timetable'] };
 
-export function gapItems(r: Reader, max = 5): GapItem[] {
-  const usable = r.vocab.filter((v) => findIn(v.example, v.word) && !wholeSentence(v.example, v.word) && !NO_GAP[r.week]?.includes(v.word.toLowerCase()));
+/** One set of readers: its activity ids, level, questions and the hand-checked gap exceptions. */
+export interface ReaderSet {
+  prefix: string; // activity ids are `${prefix}-${week}-${kind}`
+  cefr: Cefr;
+  quiz: Record<number, McqItem[]>;
+  alsoFits?: Record<number, Record<string, string[]>>;
+  noGap?: Record<number, string[]>;
+}
+export const A1_READER_SET: ReaderSet = { prefix: 'reader', cefr: 'A1', quiz: READER_QUIZ, alsoFits: ALSO_FITS, noGap: NO_GAP };
+
+export function gapItems(r: Reader, max = 5, set: ReaderSet = A1_READER_SET): GapItem[] {
+  const usable = r.vocab.filter((v) => findIn(v.example, v.word) && !wholeSentence(v.example, v.word) && !set.noGap?.[r.week]?.includes(v.word.toLowerCase()));
   return usable.slice(0, max).map((v, i) => {
     const hit = findIn(v.example, v.word)!;
     // wrong choices: other words from the story, not whole phrases ("Don't worry.") that could never fit a gap
-    const pool = usable.filter((_, k) => k !== i).map((o) => o.word.toLowerCase());
+    const pool = usable.filter((_, k) => k !== i).map((o) => (/^[A-Z]{2,}$/.test(o.word) ? o.word : o.word.toLowerCase())); // CV stays CV
     const short = pool.filter((w) => !/[.?!]$/.test(w) && w.split(' ').length <= 2);
     const others = short.length >= 2 ? short : pool;
     const answer = hit.text;
-    const avoid = new Set([answer.toLowerCase(), ...(ALSO_FITS[r.week]?.[v.word.toLowerCase()] ?? [])]);
+    const avoid = new Set([answer.toLowerCase(), ...(set.alsoFits?.[r.week]?.[v.word.toLowerCase()] ?? [])]);
     // two wrong choices from the same story, picked the same way every time
     const wrong: string[] = [];
     for (let k = 1; k <= others.length && wrong.length < 2; k += 2) {
       for (const w of [others[(i + k) % others.length], others[(i + k + 1) % others.length]]) {
-        if (wrong.length < 2 && !avoid.has(w) && !wrong.includes(w)) wrong.push(w);
+        if (wrong.length < 2 && !avoid.has(w.toLowerCase()) && !wrong.includes(w)) wrong.push(w);
       }
     }
     const match = (w: string) => (answer[0] === answer[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w);
@@ -59,14 +69,14 @@ export function gapItems(r: Reader, max = 5): GapItem[] {
   });
 }
 
-export function readerActivities(r: Reader): Activity[] {
-  const tags = (skill: Tags['skill']): Tags => ({ cefr: 'A1', topic: r.title, skill, module: 0, status: 'lesson' });
-  const id = (k: string) => `reader-${r.week}-${k}`;
-  const gaps = gapItems(r);
+export function readerActivities(r: Reader, set: ReaderSet = A1_READER_SET): Activity[] {
+  const tags = (skill: Tags['skill']): Tags => ({ cefr: set.cefr, topic: r.title, skill, module: 0, status: 'lesson' });
+  const id = (k: string) => `${set.prefix}-${r.week}-${k}`;
+  const gaps = gapItems(r, 5, set);
   const inGap = new Set(gaps.map((g) => g.answer.toLowerCase()));
   const matchWords = [...r.vocab.filter((v) => !inGap.has(v.word.toLowerCase())), ...r.vocab.filter((v) => inGap.has(v.word.toLowerCase()))].slice(0, 6);
   const acts: Activity[] = [
-    { id: id('check'), kind: 'mcq', title: 'Check your understanding', prompt: 'Choose the right answer.', promptAr: 'اختر الإجابة الصحيحة.', tags: tags('reading'), items: READER_QUIZ[r.week] ?? [] },
+    { id: id('check'), kind: 'mcq', title: 'Check your understanding', prompt: 'Choose the right answer.', promptAr: 'اختر الإجابة الصحيحة.', tags: tags('reading'), items: set.quiz[r.week] ?? [] },
     { id: id('match'), kind: 'match', title: 'Match the words', prompt: 'Tap a word, then tap its meaning.', promptAr: 'اضغط على الكلمة ثم على معناها.', tags: tags('vocabulary'), pairs: matchWords.map((v) => [v.word, v.meaning]), leftLabel: 'Word', rightLabel: 'Meaning' },
     { id: id('gap'), kind: 'gap', title: 'Fill the gap', prompt: 'Choose the word for each sentence.', promptAr: 'اختر الكلمة المناسبة لكل جملة.', tags: tags('vocabulary'), items: gaps },
     { id: id('talk'), kind: 'speak', title: 'Talk about it', prompt: 'Answer the questions. Record yourself, then listen.', promptAr: 'أجب عن الأسئلة. سجّل صوتك ثم استمع.', tags: tags('speaking'),

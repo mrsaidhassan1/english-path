@@ -1,0 +1,4247 @@
+[
+ {
+  "week": 1,
+  "title": "The Job Interview",
+  "setting": "A job interview at a Riyadh hotel",
+  "focus": [
+   "grandparents",
+   "nationality",
+   "lifestyle",
+   "receptionist",
+   "manager",
+   "usually",
+   "hardly ever",
+   "How often?",
+   "apply",
+   "CV",
+   "experience",
+   "job interview",
+   "available",
+   "salary",
+   "benefit"
+  ],
+  "story": [
+   {
+    "text": "Saad is twenty-two. He lives in a big house in Riyadh with his parents, his two younger sisters and his **grandparents**. His older brother lives next door with his wife and their two **kids**, so Saad has got a **nephew** and a **niece**, too. The house is never quiet!"
+   },
+   {
+    "text": "Saad is a student at a college in the evening. He studies tourism. But in the day, he has a lot of free time. He **usually** gets up at eleven. He **plays video games**, he **goes shopping** with his mother, or he **does nothing**."
+   },
+   {
+    "text": "\"This isn't a good **lifestyle**,\" says his grandfather. \"You are young and **able** to work. Your **cousin** is an **engineer**, and your **uncle** is a **pilot**. You need a job!\""
+   },
+   {
+    "text": "One evening, Saad's best friend, Majed, visits. He looks at his phone. \"Look, Saad! The new hotel near the Boulevard wants a **receptionist**. You speak English, and you are good with people. **Apply** for the job!\""
+   },
+   {
+    "text": "\"Me? A receptionist? But I haven't got any **experience**.\""
+   },
+   {
+    "text": "\"Everyone starts with no experience,\" says Majed. \"Write a **CV**. I can help you.\""
+   },
+   {
+    "text": "That night, they write Saad's CV together: his name, his date of **birth**, his **nationality**, his college and his **abilities**. \"I can speak Arabic and English. I can use a computer. I am friendly and **professional**.\""
+   },
+   {
+    "text": "Two days later, the hotel phones. \"Are you **available** for a **job interview** on Sunday at ten o'clock?\""
+   },
+   {
+    "text": "\"Yes, **definitely**!\" says Saad."
+   },
+   {
+    "text": "On Sunday, Saad wears his best thobe. He is nervous. The hotel is very modern, and the **manager**, Mr Brown, is **Canadian**. He has got grey hair and a friendly face."
+   },
+   {
+    "text": "\"Welcome, Saad. Please sit down. Tell me about yourself.\""
+   },
+   {
+    "text": "\"I'm Saad. I'm Saudi, and I live in Riyadh with my family. I study at college in the evening, so I'm free in the day.\""
+   },
+   {
+    "text": "\"Good. Our guests come from a lot of countries. Some are **Chinese**, some are **Spanish** and some are **Mexican**. Can you speak any other languages?\""
+   },
+   {
+    "text": "\"I speak Arabic and English. **Actually**, I want to learn Spanish, too.\""
+   },
+   {
+    "text": "Mr Brown smiles. \"Tell me about your **daily** **schedule**. What time do you usually get up?\""
+   },
+   {
+    "text": "Saad thinks about his video games. \"I **normally** get up early,\" he says. **Perhaps** it isn't true now, but it can be true tomorrow!"
+   },
+   {
+    "text": "\"A receptionist stands for eight hours a day. Do you **get tired** easily?\""
+   },
+   {
+    "text": "\"No, I **hardly ever** get tired. I'm very **active**.\""
+   },
+   {
+    "text": "\"And our receptionists work **at the weekend** **twice a** month. Is that OK?\""
+   },
+   {
+    "text": "\"Yes, **certainly**.\""
+   },
+   {
+    "text": "Then Mr Brown tells him about the job. \"The **salary** is six thousand riyals a month. There are some **benefits**, too: free lunch every day and one free night in the hotel for your family **per** year.\""
+   },
+   {
+    "text": "\"That's a great **opportunity**!\" says Saad."
+   },
+   {
+    "text": "\"Do you have any questions for me?\""
+   },
+   {
+    "text": "\"Yes. **How often** do **employees** have training?\""
+   },
+   {
+    "text": "\"Every employee has training **once a** month. It's an **advantage** of working here.\""
+   },
+   {
+    "text": "The next day, the hotel phones again. \"Saad, you've got the job! Can you start next Sunday?\""
+   },
+   {
+    "text": "Saad runs to the living room. \"I've got the job!\" His grandmother claps her hands, and his grandfather laughs."
+   },
+   {
+    "text": "\"Now you must get up early every day,\" says his grandfather. \"No more video games!\""
+   },
+   {
+    "text": "Saad smiles. \"Only at the weekend, Grandfather. A receptionist needs to **relax**, too!\""
+   }
+  ],
+  "check": [
+   "What does Saad usually do in the day before the interview?",
+   "Where is the manager, Mr Brown, from?",
+   "How often do the employees have training?"
+  ],
+  "talk": [
+   "What do you usually do at the weekend? How often do you get up early?",
+   "With your partner: Ask about your partner's dream job. \"What job do you want? What experience do you need?\""
+  ],
+  "vocab": [
+   {
+    "word": "grandparents",
+    "ar": "الأجداد",
+    "meaning": "your grandmother and grandfather",
+    "example": "He lives in a big house in Riyadh with his parents, his two younger sisters and his grandparents"
+   },
+   {
+    "word": "lifestyle",
+    "ar": "أسلوب الحياة",
+    "meaning": "the way you live",
+    "example": "This isn't a good lifestyle"
+   },
+   {
+    "word": "receptionist",
+    "ar": "موظف استقبال",
+    "meaning": "a person who welcomes people at a desk",
+    "example": "The new hotel near the Boulevard wants a receptionist"
+   },
+   {
+    "word": "apply",
+    "ar": "يتقدّم بطلب",
+    "meaning": "ask for a job or place",
+    "example": "Apply for the job!"
+   },
+   {
+    "word": "experience",
+    "ar": "خبرة",
+    "meaning": "knowledge from doing something before",
+    "example": "But I haven't got any experience"
+   },
+   {
+    "word": "CV",
+    "ar": "سيرة ذاتية",
+    "meaning": "a paper about your education and jobs",
+    "example": "Write a CV"
+   },
+   {
+    "word": "nationality",
+    "ar": "الجنسية",
+    "meaning": "the country you are from",
+    "example": "his date of birth, his nationality, his college and his abilities"
+   },
+   {
+    "word": "available",
+    "ar": "متاح",
+    "meaning": "free to use or to meet",
+    "example": "Are you available for a job interview on Sunday at ten o'clock?"
+   },
+   {
+    "word": "job interview",
+    "ar": "مقابلة عمل",
+    "meaning": "a meeting to ask you questions for a job",
+    "example": "Are you available for a job interview on Sunday at ten o'clock?"
+   },
+   {
+    "word": "manager",
+    "ar": "مدير",
+    "meaning": "a person who is in charge of a business",
+    "example": "The hotel is very modern, and the manager, Mr Brown, is Canadian"
+   },
+   {
+    "word": "usually",
+    "ar": "عادةً",
+    "meaning": "most of the time",
+    "example": "He usually gets up at eleven"
+   },
+   {
+    "word": "hardly ever",
+    "ar": "نادراً جداً",
+    "meaning": "almost never",
+    "example": "No, I hardly ever get tired"
+   },
+   {
+    "word": "salary",
+    "ar": "راتب",
+    "meaning": "money you get every month for work",
+    "example": "The salary is six thousand riyals a month"
+   },
+   {
+    "word": "benefit",
+    "ar": "ميزة / فائدة",
+    "meaning": "a good thing you get",
+    "example": "There are some benefits, too"
+   },
+   {
+    "word": "How often?",
+    "ar": "كم مرة؟",
+    "meaning": "asks about frequency",
+    "example": "How often do employees have training?"
+   }
+  ],
+  "more": [
+   {
+    "word": "aunt",
+    "meaning": "your mum's or dad's sister"
+   },
+   {
+    "word": "architect",
+    "meaning": "a person who designs buildings"
+   },
+   {
+    "word": "twin",
+    "meaning": "one of two children born together"
+   },
+   {
+    "word": "habit",
+    "meaning": "something you do often without thinking"
+   },
+   {
+    "word": "typical",
+    "meaning": "normal for a person or place"
+   },
+   {
+    "word": "mechanic",
+    "meaning": "a person who repairs machines"
+   },
+   {
+    "word": "lawyer",
+    "meaning": "a person who knows the law"
+   },
+   {
+    "word": "designer",
+    "meaning": "a person who plans how things look"
+   },
+   {
+    "word": "journalist",
+    "meaning": "a person who writes news"
+   },
+   {
+    "word": "sometimes",
+    "meaning": "not every time"
+   },
+   {
+    "word": "especially",
+    "meaning": "more than others"
+   },
+   {
+    "word": "qualification",
+    "meaning": "something you get after an exam"
+   },
+   {
+    "word": "employer",
+    "meaning": "a person or company that gives jobs"
+   },
+   {
+    "word": "pay",
+    "meaning": "money you get for work"
+   },
+   {
+    "word": "achieve",
+    "meaning": "do something good"
+   }
+  ],
+  "level": "a2",
+  "unit": "Starter + Unit 1 – A busy life",
+  "grammar": "be, have got, can, present simple, adverbs of frequency"
+ },
+ {
+  "week": 2,
+  "title": "Turki's First Winter",
+  "setting": "A video call from snowy Toronto",
+  "focus": [
+   "abroad",
+   "winter",
+   "snowy",
+   "at the moment",
+   "temperature",
+   "freezing",
+   "icy",
+   "sunshine",
+   "season",
+   "project",
+   "student exchange",
+   "climate",
+   "environment",
+   "recycle",
+   "pollution"
+  ],
+  "story": [
+   {
+    "text": "It is January. Turki is nineteen, and he is a student **abroad**. He is studying engineering at a university in Toronto, in Canada. This is his first **winter** there."
+   },
+   {
+    "text": "Every Friday, Turki has a video call with his family in Riyadh. Today, his mother, his father and his little brother are all in front of the laptop."
+   },
+   {
+    "text": "\"Turki! How are you? Are you warm?\" asks his mother."
+   },
+   {
+    "text": "\"I'm fine, Mum. Look out of my window!\" Turki turns his laptop. Outside, everything is white. \"It's snowing **at the moment**. It's **snowy** every day **this week**.\""
+   },
+   {
+    "text": "\"Snow! It's beautiful!\" says his little brother. \"What's the **temperature**?\""
+   },
+   {
+    "text": "\"It's fifteen degrees below zero. It's **freezing**! The roads are **icy**, and the **wind** is very **strong**.\""
+   },
+   {
+    "text": "\"In Riyadh, it's twenty-two degrees, and there's **bright sunshine**,\" says his father. \"Winter is the perfect **season** here.\""
+   },
+   {
+    "text": "Turki laughs. \"Here, people love **summer**. In summer, they go to the **lakes** and the **forests**. Canada has thousands of lakes and **rivers**. There are big **mountains** in the west, and there is an **ocean** on three sides of the country.\""
+   },
+   {
+    "text": "\"What are you doing this week?\" asks his father."
+   },
+   {
+    "text": "\"I'm working on a **project** with a **student exchange** group. There are students from twelve countries. We're writing about the **climate** and the **environment**.\""
+   },
+   {
+    "text": "\"The environment? What are you learning?\""
+   },
+   {
+    "text": "\"A lot of things. Here, people **recycle** everything: paper, glass and **plastic**. There are three **different** bins for **rubbish** in every kitchen. People want to **protect** **nature**, and they try to **reduce** **pollution**. They try to use less **energy** and **electricity** at home, too.\""
+   },
+   {
+    "text": "\"That's a good habit,\" says his mother."
+   },
+   {
+    "text": "\"Our project is about weather **disasters**, too. The climate is changing. Some places are getting hotter and **drier**, and other places are getting more **heavy storms**.\""
+   },
+   {
+    "text": "Just then, his little brother shouts. \"Turki! Look at our window!\""
+   },
+   {
+    "text": "Turki looks. In Riyadh, the **sky** is orange. The wind is very strong, and it is bringing sand from the **desert**."
+   },
+   {
+    "text": "\"We can't see the street!\" says his father. \"Now the sunshine isn't bright!\""
+   },
+   {
+    "text": "Turki laughs. \"So it isn't always perfect in Riyadh!\""
+   },
+   {
+    "text": "His mother asks, \"Do you miss home?\""
+   },
+   {
+    "text": "\"Yes, sometimes. I miss the **heat**, and I miss your kabsa. But I'm happy here. The people are friendly, and the university is very **international**. There is a big Saudi **community** in Toronto, too. On Fridays, we pray together at the mosque, and then we eat together. We keep our **traditions**. It feels like a little piece of home.\""
+   },
+   {
+    "text": "\"What's your favourite season in Canada?\" asks his brother."
+   },
+   {
+    "text": "\"I don't know! This is my first winter. People say **autumn** is beautiful. The leaves on the trees turn red and yellow. And in **spring**, there are flowers everywhere. Next summer, I want to see Niagara Falls. It's a very famous **waterfall** between Canada and the USA.\""
+   },
+   {
+    "text": "\"Send us a **photo**!\" says his brother."
+   },
+   {
+    "text": "The call ends. Turki looks out of the window again. The snow is **heavy** now, and there are thick grey **clouds**. The weather app says tomorrow is **foggy** and icy."
+   },
+   {
+    "text": "He makes a cup of hot tea, sits at his desk and smiles. \"A **foreign** country, different weather,\" he thinks. \"But the same tea!\""
+   }
+  ],
+  "check": [
+   "What is the weather like in Toronto at the moment?",
+   "What is Turki's project about?",
+   "What is happening in Riyadh during the call? (a storm of sand / heavy rain)"
+  ],
+  "talk": [
+   "What is your favourite season? Why?",
+   "With your partner: What do you recycle at home? What can people in your city do for the environment?"
+  ],
+  "vocab": [
+   {
+    "word": "abroad",
+    "ar": "في الخارج",
+    "meaning": "in or to another country",
+    "example": "Turki is nineteen, and he is a student abroad"
+   },
+   {
+    "word": "winter",
+    "ar": "الشتاء",
+    "meaning": "the coldest season",
+    "example": "This is his first winter there"
+   },
+   {
+    "word": "at the moment",
+    "ar": "في الوقت الحالي",
+    "meaning": "now",
+    "example": "It's snowing at the moment"
+   },
+   {
+    "word": "snowy",
+    "ar": "مثلج",
+    "meaning": "with a lot of snow",
+    "example": "It's snowy every day this week"
+   },
+   {
+    "word": "temperature",
+    "ar": "درجة الحرارة",
+    "meaning": "how hot or cold something is",
+    "example": "What's the temperature?"
+   },
+   {
+    "word": "freezing",
+    "ar": "شديد البرودة",
+    "meaning": "very, very cold",
+    "example": "It's freezing!"
+   },
+   {
+    "word": "icy",
+    "ar": "مغطّى بالجليد",
+    "meaning": "covered with ice",
+    "example": "The roads are icy, and the wind is very strong"
+   },
+   {
+    "word": "sunshine",
+    "ar": "ضوء الشمس",
+    "meaning": "light from the sun",
+    "example": "In Riyadh, it's twenty-two degrees, and there's bright sunshine"
+   },
+   {
+    "word": "season",
+    "ar": "فصل (من السنة)",
+    "meaning": "one of the four parts of the year",
+    "example": "Winter is the perfect season here"
+   },
+   {
+    "word": "project",
+    "ar": "مشروع",
+    "meaning": "a piece of work about a topic",
+    "example": "I'm working on a project with a student exchange group"
+   },
+   {
+    "word": "student exchange",
+    "ar": "تبادل طلابي",
+    "meaning": "when students go to study in another country",
+    "example": "I'm working on a project with a student exchange group"
+   },
+   {
+    "word": "climate",
+    "ar": "المناخ",
+    "meaning": "the usual weather in a place",
+    "example": "We're writing about the climate and the environment"
+   },
+   {
+    "word": "environment",
+    "ar": "البيئة",
+    "meaning": "the air, water and land around us",
+    "example": "We're writing about the climate and the environment"
+   },
+   {
+    "word": "recycle",
+    "ar": "يعيد التدوير",
+    "meaning": "use something again",
+    "example": "Here, people recycle everything"
+   },
+   {
+    "word": "pollution",
+    "ar": "التلوّث",
+    "meaning": "dirty air, water or land",
+    "example": "People want to protect nature, and they try to reduce pollution"
+   }
+  ],
+  "more": [
+   {
+    "word": "thunder",
+    "meaning": "the loud noise in a storm"
+   },
+   {
+    "word": "lightning",
+    "meaning": "a bright light in the sky in a storm"
+   },
+   {
+    "word": "stormy",
+    "meaning": "with strong wind and rain"
+   },
+   {
+    "word": "wet",
+    "meaning": "covered with water"
+   },
+   {
+    "word": "planet",
+    "meaning": "a large round object in space"
+   },
+   {
+    "word": "moon",
+    "meaning": "the bright object in the night sky"
+   },
+   {
+    "word": "wild",
+    "meaning": "living in nature"
+   },
+   {
+    "word": "island",
+    "meaning": "land with water all around it"
+   },
+   {
+    "word": "valley",
+    "meaning": "low land between hills"
+   },
+   {
+    "word": "coast",
+    "meaning": "the land next to the sea"
+   },
+   {
+    "word": "sandboarding",
+    "meaning": "going down sand hills on a board"
+   },
+   {
+    "word": "destroy",
+    "meaning": "break something so it is gone"
+   },
+   {
+    "word": "tourism",
+    "meaning": "the business of holidays and tourists"
+   },
+   {
+    "word": "population",
+    "meaning": "the number of people in a place"
+   },
+   {
+    "word": "tradition",
+    "meaning": "something people do for many years"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 2 – Changing world",
+  "grammar": "present simple and present continuous, there is / there are"
+ },
+ {
+  "week": 3,
+  "title": "Last Night at the Cinema",
+  "setting": "A Sunday morning at the office",
+  "focus": [
+   "last night",
+   "science fiction",
+   "a week ago",
+   "scene",
+   "incredible",
+   "character",
+   "dull",
+   "ending",
+   "awful",
+   "disappointing",
+   "director",
+   "series",
+   "episode",
+   "social media",
+   "comment"
+  ],
+  "story": [
+   {
+    "text": "It's Sunday morning. Fahad is at the office. He is very tired. His colleague, Sami, brings him a cup of coffee."
+   },
+   {
+    "text": "\"Good morning, Fahad. You look tired! Were you up late **last night**?\""
+   },
+   {
+    "text": "\"Yes, I was. I was at the cinema at the Boulevard with my brother. We saw the new **science fiction** film, *Planet Nine*.\""
+   },
+   {
+    "text": "\"Oh, I saw the advertisement for it **a week ago**! Was it good?\""
+   },
+   {
+    "text": "\"Well, at first it was **brilliant**. The first **scene** was **incredible**. There was a huge ship in space, and it was flying to a red planet. The music was **scary**, and everybody in the cinema was quiet. The main **character** is a young pilot. She's very brave.\""
+   },
+   {
+    "text": "\"It sounds great!\""
+   },
+   {
+    "text": "\"Yes, but after an hour, it was **dull**. The pilot talked and talked to a computer for forty minutes! My brother was asleep. And the **ending** was **awful**. It was really **silly**. The pilot woke up, and it was all a dream!\""
+   },
+   {
+    "text": "Sami **laughed out loud**. \"That's **disappointing**! Who was the **director**?\""
+   },
+   {
+    "text": "\"I don't know. A famous **celebrity**, I think. His last film was a **comedy**, and it was very **amusing**. But this one wasn't.\""
+   },
+   {
+    "text": "Sami sat down at his desk. \"I don't go to the cinema very often. I prefer **series** at home. I watch them on my **laptop** or on my **smartphone**. **Recently**, I watched a **crime drama** about a police officer in London. It had eight **episodes**, and I watched all of them in two days!\""
+   },
+   {
+    "text": "\"Two days? When did you sleep?\" asked Fahad."
+   },
+   {
+    "text": "\"I didn't sleep much,\" said Sami. \"**Yesterday**, I looked at my screen time on my phone. It was seven hours!\""
+   },
+   {
+    "text": "\"Seven hours! What do you do on your phone?\""
+   },
+   {
+    "text": "\"I **chat online** with my friends. I read the **news**. I watch funny videos on **social media**. And I **download** a lot of **apps**. Then I **text** my brother, and he sends me a **joke**. It's easy, and the hours just go.\""
+   },
+   {
+    "text": "\"That's a lot of screen time,\" said Fahad. \"What kind of films do you like?\""
+   },
+   {
+    "text": "\"I like **action films** and **documentaries** about nature. I don't like **horror** films. They're too scary for me! And you?\""
+   },
+   {
+    "text": "\"I like **cartoons**,\" said Fahad. \"My nephews and I watch them together. They're fun.\""
+   },
+   {
+    "text": "**While** they were talking, Sami looked at his phone again. Suddenly, he laughed."
+   },
+   {
+    "text": "\"Fahad! Your brother **posted** a photo of you on social media. Look! You were asleep in the cinema!\""
+   },
+   {
+    "text": "Fahad looked at the photo. There he was, asleep in his seat, with a big bag of popcorn on his knees. There were already forty **comments** under it. \"Great film?\" \"Ha ha ha!\" \"Wake up, Fahad!\""
+   },
+   {
+    "text": "Then Fahad saw one more comment. It was from their manager. \"Fahad, please don't sleep in our meeting at ten o'clock!\""
+   },
+   {
+    "text": "Fahad looked at the clock. It was five past ten. \"Oh no! The meeting!\" He picked up his laptop and ran out of the room."
+   },
+   {
+    "text": "**Later** that day, Fahad sent Sami a message. \"This week: no films and no series. I want to go to bed early.\""
+   },
+   {
+    "text": "Sami **replied** with a smile. \"Good idea. But there's a new episode of my series tonight!\""
+   }
+  ],
+  "check": [
+   "Where was Fahad last night?",
+   "Why was the ending of the film awful?",
+   "Who wrote the last comment under the photo? (the manager / Fahad's brother)"
+  ],
+  "talk": [
+   "What was the last film or series you watched? Was it brilliant, dull or disappointing?",
+   "With your partner: How many hours a day do you spend on your phone? What do you do on it?"
+  ],
+  "vocab": [
+   {
+    "word": "last night",
+    "ar": "الليلة الماضية",
+    "meaning": "the night before today",
+    "example": "Were you up late last night?"
+   },
+   {
+    "word": "science fiction",
+    "ar": "خيال علمي",
+    "meaning": "stories about the future and space",
+    "example": "We saw the new science fiction film, *Planet Nine*"
+   },
+   {
+    "word": "a week ago",
+    "ar": "قبل أسبوع",
+    "meaning": "seven days before now",
+    "example": "Oh, I saw the advertisement for it a week ago!"
+   },
+   {
+    "word": "scene",
+    "ar": "مشهد",
+    "meaning": "one part of a film",
+    "example": "The first scene was incredible"
+   },
+   {
+    "word": "incredible",
+    "ar": "مذهل",
+    "meaning": "very, very good; hard to believe",
+    "example": "The first scene was incredible"
+   },
+   {
+    "word": "character",
+    "ar": "شخصية",
+    "meaning": "a person in a film or book",
+    "example": "The main character is a young pilot"
+   },
+   {
+    "word": "dull",
+    "ar": "ممل",
+    "meaning": "not interesting",
+    "example": "Yes, but after an hour, it was dull"
+   },
+   {
+    "word": "ending",
+    "ar": "النهاية",
+    "meaning": "the last part of a story",
+    "example": "And the ending was awful"
+   },
+   {
+    "word": "awful",
+    "ar": "فظيع",
+    "meaning": "very bad",
+    "example": "And the ending was awful"
+   },
+   {
+    "word": "disappointing",
+    "ar": "مخيّب للآمال",
+    "meaning": "not as good as you hoped",
+    "example": "That's disappointing!"
+   },
+   {
+    "word": "director",
+    "ar": "مخرج",
+    "meaning": "the person who makes a film",
+    "example": "Who was the director?"
+   },
+   {
+    "word": "series",
+    "ar": "مسلسل",
+    "meaning": "a TV story in many parts",
+    "example": "I prefer series at home"
+   },
+   {
+    "word": "episode",
+    "ar": "حلقة",
+    "meaning": "one part of a series",
+    "example": "It had eight episodes, and I watched all of them in two days!"
+   },
+   {
+    "word": "social media",
+    "ar": "وسائل التواصل الاجتماعي",
+    "meaning": "websites and apps to share things with people",
+    "example": "I watch funny videos on social media"
+   },
+   {
+    "word": "comment",
+    "ar": "تعليق",
+    "meaning": "something you write about a post",
+    "example": "There were already forty comments under it"
+   }
+  ],
+  "more": [
+   {
+    "word": "vlog",
+    "meaning": "a video blog"
+   },
+   {
+    "word": "upload",
+    "meaning": "put a file on the Internet"
+   },
+   {
+    "word": "stream",
+    "meaning": "watch or listen on the Internet without downloading"
+   },
+   {
+    "word": "blog",
+    "meaning": "a web page where a person writes about their life"
+   },
+   {
+    "word": "quiz show",
+    "meaning": "a TV show with questions and prizes"
+   },
+   {
+    "word": "novel",
+    "meaning": "a long story in a book"
+   },
+   {
+    "word": "author",
+    "meaning": "a person who writes books"
+   },
+   {
+    "word": "enjoyable",
+    "meaning": "fun, nice"
+   },
+   {
+    "word": "strange",
+    "meaning": "not usual"
+   },
+   {
+    "word": "creative",
+    "meaning": "good at making new things"
+   },
+   {
+    "word": "in person",
+    "meaning": "face to face, not online"
+   },
+   {
+    "word": "finally",
+    "meaning": "at the end"
+   },
+   {
+    "word": "take photos",
+    "meaning": "use a camera"
+   },
+   {
+    "word": "memory",
+    "meaning": "something you remember"
+   },
+   {
+    "word": "record",
+    "meaning": "keep sound or pictures to use later"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 3 – Free time, screen time?",
+  "grammar": "was / were, past simple, time expressions (yesterday, last night, a week ago)"
+ },
+ {
+  "week": 4,
+  "title": "Bandar's Big Fall",
+  "setting": "A padel court and a hospital in Riyadh",
+  "focus": [
+   "fit",
+   "coach",
+   "athlete",
+   "at first",
+   "suddenly",
+   "fall over",
+   "shoulder",
+   "ankle",
+   "immediately",
+   "injury",
+   "What's the matter?",
+   "medicine",
+   "pain",
+   "should",
+   "careful"
+  ],
+  "story": [
+   {
+    "text": "Yousef and Bandar are best friends. When they were young, they played football every day. They **could** run for hours, and they never got tired. Now they are thirty-five. Yousef is a bank manager, and Bandar is an engineer. They sit at desks all day."
+   },
+   {
+    "text": "\"We aren't **fit** any more,\" said Yousef one day. \"Let's play padel. It's easy, and it's fun.\""
+   },
+   {
+    "text": "So every Tuesday evening, they play padel at a sports centre near Bandar's house. Their **coach**, Ali, is a young **athlete**. He can **jump** very high, and he can **hit** the ball very hard. \"You need to **train** hard,\" he always says. \"And always warm up first!\""
+   },
+   {
+    "text": "Last Tuesday, Bandar was late. He ran in from his car. \"Sorry, sorry! Let's start!\" He didn't warm up."
+   },
+   {
+    "text": "**At first**, everything was fine. Bandar played well and won the first game. **Then** Yousef hit a very high ball. Bandar ran back to catch it. **Suddenly**, he **fell over**. He hit the wall with his **shoulder**, and his foot turned badly under him."
+   },
+   {
+    "text": "\"Aaah! My **ankle**!\" he **shouted**."
+   },
+   {
+    "text": "Ali ran to him **immediately**. \"Don't move. Can you move your **toes**?\""
+   },
+   {
+    "text": "Bandar could move his toes, but he couldn't stand up. His ankle was big and red, and it **hurt** a lot."
+   },
+   {
+    "text": "\"Should we call an **ambulance**?\" asked Yousef."
+   },
+   {
+    "text": "\"No, I don't think so,\" said Ali. \"I think it's an **injury**, but it isn't very bad. But he should go to the hospital now.\""
+   },
+   {
+    "text": "Yousef helped Bandar to his car and drove him to the hospital. At the hospital, they met Khalid. Khalid is a **nurse**. He worked in Abha before, but now he works in Riyadh."
+   },
+   {
+    "text": "\"Hello, Bandar. **What's the matter?**\" asked Khalid."
+   },
+   {
+    "text": "\"I fell over at padel,\" said Bandar. \"My ankle hurts, and my shoulder hurts, too.\""
+   },
+   {
+    "text": "The doctor looked at Bandar's ankle and took a photo of the **bones**. **After that**, Khalid came back with good news."
+   },
+   {
+    "text": "\"Nothing is broken. But you **shouldn't** walk on it for a week. You **should** put ice on it three times a day, and you should keep your leg up. Take this **medicine** for the **pain**.\""
+   },
+   {
+    "text": "\"Can I go to work?\" asked Bandar."
+   },
+   {
+    "text": "\"Yes, but you shouldn't drive. And one more thing,\" said Khalid. \"You should always warm up before you play. Your **muscles** aren't young any more! Be **careful**.\""
+   },
+   {
+    "text": "Bandar laughed. \"Yes, Nurse!\""
+   },
+   {
+    "text": "For one week, Bandar stayed at home on the sofa. His mother brought him food all day. She made rice, chicken and sweets. On the fourth day, Bandar had a **stomach ache**."
+   },
+   {
+    "text": "\"You eat too much and you don't move,\" said his mother. \"That isn't **healthy**!\""
+   },
+   {
+    "text": "Bandar's manager phoned him. \"**I'm sorry to hear** about your ankle. **Get better** soon!\""
+   },
+   {
+    "text": "Slowly, Bandar's ankle got better. After two weeks, he could walk again. After three weeks, he was back at the sports centre."
+   },
+   {
+    "text": "This time, Bandar was early. He warmed up for ten minutes. He moved his arms, his legs and his **neck** slowly. Ali watched him and smiled. \"Good! Now you're like a real athlete.\""
+   },
+   {
+    "text": "They played for an hour. This time, Bandar didn't run after the high balls. He **avoided** them!"
+   },
+   {
+    "text": "After the game, Yousef had a new idea. \"Next year, let's run the Riyadh Marathon!\""
+   },
+   {
+    "text": "Bandar laughed. \"Maybe. But first, I want to stay **safe** on a padel court!\""
+   }
+  ],
+  "check": [
+   "Why did Bandar fall over?",
+   "What should Bandar do for his ankle? Say two things.",
+   "What did Bandar do differently three weeks later?"
+  ],
+  "talk": [
+   "How do you keep fit? How often do you do sport?",
+   "With your partner: Give advice. \"I've got a headache.\" \"You should ... / You shouldn't ...\""
+  ],
+  "vocab": [
+   {
+    "word": "fit",
+    "ar": "لائق بدنياً",
+    "meaning": "healthy and strong",
+    "example": "We aren't fit any more"
+   },
+   {
+    "word": "coach",
+    "ar": "مدرّب",
+    "meaning": "a person who trains a sports player or team",
+    "example": "Their coach, Ali, is a young athlete"
+   },
+   {
+    "word": "athlete",
+    "ar": "رياضي",
+    "meaning": "a person who is good at sport",
+    "example": "Their coach, Ali, is a young athlete"
+   },
+   {
+    "word": "at first",
+    "ar": "في البداية",
+    "meaning": "at the start",
+    "example": "At first, everything was fine"
+   },
+   {
+    "word": "suddenly",
+    "ar": "فجأةً",
+    "meaning": "very quickly, when you don't expect it",
+    "example": "Suddenly, he fell over"
+   },
+   {
+    "word": "fall over",
+    "ar": "يسقط",
+    "meaning": "fall to the ground",
+    "example": "Suddenly, he fell over"
+   },
+   {
+    "word": "shoulder",
+    "ar": "كتف",
+    "meaning": "the part between your neck and your arm",
+    "example": "He hit the wall with his shoulder, and his foot turned badly under him"
+   },
+   {
+    "word": "ankle",
+    "ar": "كاحل",
+    "meaning": "the part between your leg and your foot",
+    "example": "My ankle!"
+   },
+   {
+    "word": "immediately",
+    "ar": "فوراً",
+    "meaning": "now, without waiting",
+    "example": "Ali ran to him immediately"
+   },
+   {
+    "word": "injury",
+    "ar": "إصابة",
+    "meaning": "hurt to your body",
+    "example": "I think it's an injury, but it isn't very bad"
+   },
+   {
+    "word": "What's the matter?",
+    "ar": "ما المشكلة؟",
+    "meaning": "what is wrong?",
+    "example": "What's the matter?"
+   },
+   {
+    "word": "should",
+    "ar": "ينبغي",
+    "meaning": "it is a good idea to",
+    "example": "You should put ice on it three times a day, and you should keep your leg up"
+   },
+   {
+    "word": "medicine",
+    "ar": "دواء",
+    "meaning": "something you take when you are ill",
+    "example": "Take this medicine for the pain"
+   },
+   {
+    "word": "pain",
+    "ar": "ألم",
+    "meaning": "the feeling when part of your body hurts",
+    "example": "Take this medicine for the pain"
+   },
+   {
+    "word": "careful",
+    "ar": "حذر",
+    "meaning": "thinking about danger",
+    "example": "Be careful"
+   }
+  ],
+  "more": [
+   {
+    "word": "knee",
+    "meaning": "the middle part of your leg"
+   },
+   {
+    "word": "brain",
+    "meaning": "the part inside your head that thinks"
+   },
+   {
+    "word": "heart",
+    "meaning": "the part in your chest that moves blood"
+   },
+   {
+    "word": "practise",
+    "meaning": "do something again and again to get better"
+   },
+   {
+    "word": "beat",
+    "meaning": "win against someone"
+   },
+   {
+    "word": "dentist",
+    "meaning": "a doctor for your teeth"
+   },
+   {
+    "word": "headache",
+    "meaning": "a pain in your head"
+   },
+   {
+    "word": "flu",
+    "meaning": "an illness like a bad cold"
+   },
+   {
+    "word": "patient",
+    "meaning": "a person who is ill and sees a doctor"
+   },
+   {
+    "word": "weak",
+    "meaning": "not strong"
+   },
+   {
+    "word": "danger",
+    "meaning": "something that can hurt you"
+   },
+   {
+    "word": "prevent",
+    "meaning": "stop something before it happens"
+   },
+   {
+    "word": "bump into",
+    "meaning": "hit someone or something by accident"
+   },
+   {
+    "word": "get stuck",
+    "meaning": "not be able to move"
+   },
+   {
+    "word": "scared",
+    "meaning": "afraid"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 4 – Keep fit, feel good",
+  "grammar": "can / could, should / shouldn't, past simple with linking words (at first, suddenly, then, after that)"
+ },
+ {
+  "week": 5,
+  "title": "Sand, Stars and a Storm",
+  "setting": "Camping in the Empty Quarter",
+  "focus": [
+   "adventure",
+   "Shall we …?",
+   "How about …?",
+   "I'd rather …",
+   "What about …?",
+   "Why don't we …?",
+   "decision",
+   "journey",
+   "luggage",
+   "campsite",
+   "camel",
+   "get lost",
+   "discover",
+   "reception",
+   "check in"
+  ],
+  "story": [
+   {
+    "text": "Last spring, Omar got a message from two old friends, Ken and Marco. A year ago, they were tourists in Riyadh, and they met Omar at a famous tower. Now they wanted to come back to Saudi Arabia."
+   },
+   {
+    "text": "\"We want an **adventure**!\" wrote Ken. \"Where **shall we** go?\""
+   },
+   {
+    "text": "That evening, the three friends had a video call. Omar had a lot of **suggestions**."
+   },
+   {
+    "text": "\"**How about** a **cruise** on the Red Sea? You can swim with beautiful fish and visit small islands.\""
+   },
+   {
+    "text": "\"Hmm. **I'd rather** do something more **adventurous**,\" said Marco."
+   },
+   {
+    "text": "\"Then **what about** a **tour** of AlUla? There are amazing old buildings in the rocks.\""
+   },
+   {
+    "text": "\"That's nice, but there are a lot of **tourists** there,\" said Ken."
+   },
+   {
+    "text": "\"OK, **why don't we** go **camping** in the Empty Quarter? It's one of the biggest sand deserts in the world. There are no hotels and no shops. Only sand and stars.\""
+   },
+   {
+    "text": "\"**That sounds** perfect!\" said Ken. \"**Let's** do it!\""
+   },
+   {
+    "text": "That was their **decision**."
+   },
+   {
+    "text": "Two months later, Ken and Marco **caught a flight** to Riyadh. Omar met them at the airport. Marco had two very big suitcases."
+   },
+   {
+    "text": "\"You can't bring all this **luggage**!\" laughed Omar. \"We're going to the desert, not to a hotel. Take a **backpack** **instead**.\""
+   },
+   {
+    "text": "The next morning, they started their **journey**. Omar drove a big, strong car. It took them nine hours to get to the desert. On the first night, they put up their **tents** at a small **campsite**. They cooked chicken on a fire and ate dinner under the stars. A **camel** came near the fire and watched them."
+   },
+   {
+    "text": "\"This is the best **destination** in the world,\" said Ken."
+   },
+   {
+    "text": "On the second day, they drove deep into the desert. They were driving across a big hill of sand when the wind started. At first, it was only a little wind. But soon the sky was yellow, and they couldn't see anything."
+   },
+   {
+    "text": "Omar stopped the car. \"We must stay inside,\" he said."
+   },
+   {
+    "text": "For an hour, sand was hitting the windows. Marco was very scared. Ken was holding his phone, but it didn't work. Nobody said a word."
+   },
+   {
+    "text": "Then the wind stopped. They got out of the car and looked around. The road was not there. Their car tracks were not there. Everything **disappeared** under the sand!"
+   },
+   {
+    "text": "\"Are we **lost**?\" asked Ken."
+   },
+   {
+    "text": "\"A little,\" said Omar."
+   },
+   {
+    "text": "They **searched** for the road for two hours. It was getting dark. Then Marco saw a small light far away."
+   },
+   {
+    "text": "\"Look! What's that?\""
+   },
+   {
+    "text": "They drove to the light, and they **discovered** a small hotel in the middle of the desert. It had walls of old stone and a garden with palm trees."
+   },
+   {
+    "text": "At **reception**, a friendly man smiled at them. \"Welcome! Do you want to **check in**?\""
+   },
+   {
+    "text": "\"Yes, please!\" said Omar. \"Have you got a room for three?\""
+   },
+   {
+    "text": "\"We have a **double room** and a **single room** **upstairs**.\""
+   },
+   {
+    "text": "The **guests** got clean **towels**, hot tea and a big plate of dates."
+   },
+   {
+    "text": "\"Is there **Wi-Fi**?\" asked Marco."
+   },
+   {
+    "text": "The man laughed. \"No, but there are a lot of stars.\""
+   },
+   {
+    "text": "That night, the three friends sat on the roof and looked at the sky. There were thousands and thousands of stars."
+   },
+   {
+    "text": "The next morning, they **checked out**, and the hotel manager showed them the road back. On the plane home, Ken wrote in his diary: \"We **got lost**, we were in a sandstorm and we had no Wi-Fi. Our **trip** didn't go to plan, but it was the best adventure of my life!\""
+   }
+  ],
+  "check": [
+   "Why didn't Ken want to go to AlUla?",
+   "What happened while they were driving on the second day?",
+   "What did they discover in the desert? (a small hotel / a campsite)"
+  ],
+  "talk": [
+   "What kind of traveller are you? Do you like adventure or relaxing holidays?",
+   "With your partner: Plan a weekend trip. Use \"Shall we …?\", \"How about …?\", \"Let's …\" and \"I'd rather …\"."
+  ],
+  "vocab": [
+   {
+    "word": "adventure",
+    "ar": "مغامرة",
+    "meaning": "an exciting and unusual trip",
+    "example": "We want an adventure!"
+   },
+   {
+    "word": "Shall we …?",
+    "ar": "هل نـ…؟",
+    "meaning": "a way to make a suggestion",
+    "example": "Where shall we go?"
+   },
+   {
+    "word": "How about …?",
+    "ar": "ما رأيك في …؟",
+    "meaning": "a way to make a suggestion",
+    "example": "How about a cruise on the Red Sea?"
+   },
+   {
+    "word": "I'd rather …",
+    "ar": "أفضّل أن …",
+    "meaning": "I want to do another thing more",
+    "example": "I'd rather do something more adventurous"
+   },
+   {
+    "word": "What about …?",
+    "ar": "ماذا عن …؟",
+    "meaning": "a way to make a suggestion",
+    "example": "Then what about a tour of AlUla?"
+   },
+   {
+    "word": "Why don't we …?",
+    "ar": "لماذا لا …؟",
+    "meaning": "a way to make a suggestion",
+    "example": "OK, why don't we go camping in the Empty Quarter?"
+   },
+   {
+    "word": "decision",
+    "ar": "قرار",
+    "meaning": "what you choose after thinking",
+    "example": "That was their decision"
+   },
+   {
+    "word": "luggage",
+    "ar": "أمتعة",
+    "meaning": "bags and suitcases for travelling",
+    "example": "You can't bring all this luggage!"
+   },
+   {
+    "word": "journey",
+    "ar": "رحلة",
+    "meaning": "travelling from one place to another",
+    "example": "The next morning, they started their journey"
+   },
+   {
+    "word": "campsite",
+    "ar": "موقع تخييم",
+    "meaning": "a place for tents",
+    "example": "On the first night, they put up their tents at a small campsite"
+   },
+   {
+    "word": "camel",
+    "ar": "جمل",
+    "meaning": "a big desert animal",
+    "example": "A camel came near the fire and watched them"
+   },
+   {
+    "word": "discover",
+    "ar": "يكتشف",
+    "meaning": "find something for the first time",
+    "example": "They drove to the light, and they discovered a small hotel in the middle of the desert"
+   },
+   {
+    "word": "reception",
+    "ar": "الاستقبال",
+    "meaning": "the desk in a hotel where you arrive",
+    "example": "At reception, a friendly man smiled at them"
+   },
+   {
+    "word": "check in",
+    "ar": "يسجّل الدخول",
+    "meaning": "tell a hotel you have arrived",
+    "example": "Do you want to check in?"
+   },
+   {
+    "word": "get lost",
+    "ar": "يضيع",
+    "meaning": "not know where you are",
+    "example": "We got lost, we were in a sandstorm and we had no Wi-Fi"
+   }
+  ],
+  "more": [
+   {
+    "word": "accommodation",
+    "meaning": "a place to stay"
+   },
+   {
+    "word": "suitcase",
+    "meaning": "a big bag for clothes when you travel"
+   },
+   {
+    "word": "tour guide",
+    "meaning": "a person who shows tourists a place"
+   },
+   {
+    "word": "passenger",
+    "meaning": "a person who travels in a car, bus or plane"
+   },
+   {
+    "word": "flight",
+    "meaning": "a journey by plane"
+   },
+   {
+    "word": "transport",
+    "meaning": "ways to travel, like buses and trains"
+   },
+   {
+    "word": "sail",
+    "meaning": "travel on water in a boat"
+   },
+   {
+    "word": "crash",
+    "meaning": "hit something hard by accident"
+   },
+   {
+    "word": "extreme",
+    "meaning": "very great or very strong"
+   },
+   {
+    "word": "missing",
+    "meaning": "not where it should be"
+   },
+   {
+    "word": "arrange",
+    "meaning": "make a plan for something"
+   },
+   {
+    "word": "invite",
+    "meaning": "ask someone to come to an event"
+   },
+   {
+    "word": "option",
+    "meaning": "something you can choose"
+   },
+   {
+    "word": "guest",
+    "meaning": "a person who stays at a hotel"
+   },
+   {
+    "word": "towel",
+    "meaning": "a cloth to make you dry"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 5 – More than a holiday",
+  "grammar": "past simple and past continuous, suggestions (Shall we …? Let's … How about …? Why don't we …?)"
+ },
+ {
+  "week": 6,
+  "title": "Nasser Can't Cook!",
+  "setting": "A cooking course in Jeddah",
+  "focus": [
+   "serve",
+   "fresh",
+   "cereal",
+   "cooking course",
+   "sign",
+   "recipe",
+   "How many?",
+   "How much?",
+   "a little",
+   "a few",
+   "peel",
+   "chop",
+   "frying pan",
+   "fry",
+   "burn"
+  ],
+  "story": [
+   {
+    "text": "Nasser is a waiter at a busy restaurant in Jeddah. Every day, he **serves** delicious food to hundreds of people: **grilled** fish, chicken with rice, **fresh** salads and **sweet** **desserts**. He knows every dish on the **menu**."
+   },
+   {
+    "text": "But Nasser has a secret. He can't cook!"
+   },
+   {
+    "text": "At home, he eats **cereal** with milk for breakfast, lunch and dinner. Sometimes he makes a sandwich with bread and **jam**. Once, he tried to cook an egg, and the cooker stopped working."
+   },
+   {
+    "text": "One evening, after work, Imran, the chef, sat down with him."
+   },
+   {
+    "text": "\"Nasser, what did you have for dinner last night?\""
+   },
+   {
+    "text": "\"Cereal,\" said Nasser."
+   },
+   {
+    "text": "\"And the night before?\""
+   },
+   {
+    "text": "\"Cereal.\""
+   },
+   {
+    "text": "Imran laughed. \"You work in a restaurant, and you eat cereal every night! Listen. Next month, I'm starting a **cooking course** here on Saturday mornings. Why don't you come?\""
+   },
+   {
+    "text": "Nasser thought about it. \"OK. But I'm terrible in the kitchen. Please don't laugh at me.\""
+   },
+   {
+    "text": "On the first Saturday, there were six students on the course. Imran stood next to a big table with **a lot of** food on it: eggs, **mushrooms**, onions, tomatoes, **lemons**, **chillies** and a big bottle of **oil**."
+   },
+   {
+    "text": "\"Before we start, read the **signs** on the wall,\" said Imran. \"They are important.\""
+   },
+   {
+    "text": "There were three **notices**: WASH YOUR HANDS, **WET FLOOR** and **NO SMOKING**."
+   },
+   {
+    "text": "\"In my kitchen, you **must** wash your hands before you start. You **mustn't** run, because the floor is often wet. And of course, you mustn't smoke here.\""
+   },
+   {
+    "text": "\"Today's **recipe** is easy: an **omelette** with mushrooms,\" said Imran. \"**How many** eggs do we need?\""
+   },
+   {
+    "text": "\"Three?\" said Nasser."
+   },
+   {
+    "text": "\"Good. And **how much** oil?\""
+   },
+   {
+    "text": "\"A lot?\""
+   },
+   {
+    "text": "\"No, only **a little**. And we need **a few** mushrooms, an onion and **some** salt. We don't need **any** sugar!\""
+   },
+   {
+    "text": "Imran showed them what to do. \"First, **peel** the onion. Then **chop** it into small pieces. Chop the mushrooms, too. Next, put a little oil in a **frying pan**, and **fry** the onion and the mushrooms for three minutes. **Stir** them with a wooden **spoon**. Then **add** the eggs. Don't cook it for too long, or you can **burn** it.\""
+   },
+   {
+    "text": "It looked very easy. But Nasser's onion went everywhere. Then he put a lot of oil in the pan, and it got very hot. Soon there was **smoke** everywhere."
+   },
+   {
+    "text": "\"Nasser! Your omelette!\" shouted Imran."
+   },
+   {
+    "text": "The omelette was black. Everybody laughed, and Nasser laughed, too. \"I told you,\" he said. \"I'm terrible.\""
+   },
+   {
+    "text": "\"Don't worry,\" said Imran. \"Try again.\""
+   },
+   {
+    "text": "The second omelette was better. The third one was perfect. Nasser put it on a **plate** and **tasted** it. It was delicious!"
+   },
+   {
+    "text": "Every Saturday after that, Nasser learned a new recipe. He learned how to **boil** rice, how to **grill** chicken and how to make a fresh **mango** and **yoghurt** dessert. He started to cook at home, too. He stopped eating cereal for dinner."
+   },
+   {
+    "text": "Then, on the last Saturday of the month, something happened. Imran was ill, and he couldn't come to work. At one o'clock, a big group of twenty people came into the restaurant."
+   },
+   {
+    "text": "\"**Could I have** the menu, please?\" asked one man."
+   },
+   {
+    "text": "\"Of course,\" said Nasser."
+   },
+   {
+    "text": "The manager ran to Nasser. \"Nasser! There's no chef today! Can you help in the kitchen?\""
+   },
+   {
+    "text": "\"Me? But I'm a **waiter**!\""
+   },
+   {
+    "text": "\"Please! You can do it!\""
+   },
+   {
+    "text": "So Nasser went into the kitchen. He washed his hands. He chopped, fried, boiled and grilled. He made twenty plates of chicken with rice and salad. Then he made twenty mango desserts. His hands were tired, but he didn't burn anything."
+   },
+   {
+    "text": "When the group finished, the man asked for the **bill**. \"Please tell the chef: the food was wonderful,\" he said. He left a big **tip** on the table."
+   },
+   {
+    "text": "The next day, Imran came back. The manager told him the story."
+   },
+   {
+    "text": "Imran smiled at Nasser. \"So, Nasser. You can't cook?\""
+   },
+   {
+    "text": "Nasser smiled, too. \"Maybe I can cook a little.\""
+   }
+  ],
+  "check": [
+   "What did Nasser eat at home before the cooking course?",
+   "Why mustn't you run in Imran's kitchen?",
+   "What happened on the last Saturday of the month? (Imran was ill / the restaurant was closed)"
+  ],
+  "talk": [
+   "Can you cook? What can you make?",
+   "With your partner: Tell your partner a recipe. \"First … Then … Next …\". How much and how many do you need?"
+  ],
+  "vocab": [
+   {
+    "word": "serve",
+    "ar": "يقدّم",
+    "meaning": "give food or drink to people",
+    "example": "Every day, he serves delicious food to hundreds of people"
+   },
+   {
+    "word": "fresh",
+    "ar": "طازج",
+    "meaning": "new, not old",
+    "example": "grilled fish, chicken with rice, fresh salads and sweet desserts"
+   },
+   {
+    "word": "cereal",
+    "ar": "حبوب الإفطار",
+    "meaning": "food from grain that you eat with milk",
+    "example": "At home, he eats cereal with milk for breakfast, lunch and dinner"
+   },
+   {
+    "word": "cooking course",
+    "ar": "دورة طبخ",
+    "meaning": "lessons to learn to cook",
+    "example": "Next month, I'm starting a cooking course here on Saturday mornings"
+   },
+   {
+    "word": "sign",
+    "ar": "لافتة",
+    "meaning": "a board with words or pictures that tell you something",
+    "example": "Before we start, read the signs on the wall"
+   },
+   {
+    "word": "recipe",
+    "ar": "وصفة طبخ",
+    "meaning": "how to make a dish",
+    "example": "Today's recipe is easy: an omelette with mushrooms"
+   },
+   {
+    "word": "How many?",
+    "ar": "كم (للمعدود)؟",
+    "meaning": "asks about a number of things",
+    "example": "How many eggs do we need?"
+   },
+   {
+    "word": "How much?",
+    "ar": "كم (لغير المعدود)؟",
+    "meaning": "asks about an amount",
+    "example": "And how much oil?"
+   },
+   {
+    "word": "a little",
+    "ar": "قليل (لغير المعدود)",
+    "meaning": "a small amount",
+    "example": "No, only a little"
+   },
+   {
+    "word": "a few",
+    "ar": "بعض (للمعدود)",
+    "meaning": "a small number",
+    "example": "And we need a few mushrooms, an onion and some salt"
+   },
+   {
+    "word": "peel",
+    "ar": "يقشّر",
+    "meaning": "take the skin off fruit or vegetables",
+    "example": "First, peel the onion"
+   },
+   {
+    "word": "chop",
+    "ar": "يقطّع",
+    "meaning": "cut into small pieces",
+    "example": "Then chop it into small pieces"
+   },
+   {
+    "word": "frying pan",
+    "ar": "مقلاة",
+    "meaning": "a flat pan for cooking in oil",
+    "example": "Next, put a little oil in a frying pan"
+   },
+   {
+    "word": "fry",
+    "ar": "يقلي",
+    "meaning": "cook in hot oil",
+    "example": "and fry the onion and the mushrooms for three minutes"
+   },
+   {
+    "word": "burn",
+    "ar": "يحرق",
+    "meaning": "make something black with too much heat",
+    "example": "His hands were tired, but he didn't burn anything"
+   }
+  ],
+  "more": [
+   {
+    "word": "broccoli",
+    "meaning": "a green vegetable like a small tree"
+   },
+   {
+    "word": "coconut",
+    "meaning": "a big brown nut with white fruit inside"
+   },
+   {
+    "word": "bean",
+    "meaning": "a small seed you cook and eat"
+   },
+   {
+    "word": "sauce",
+    "meaning": "a thick liquid you eat with food"
+   },
+   {
+    "word": "biscuit",
+    "meaning": "a small, dry, sweet cake"
+   },
+   {
+    "word": "several",
+    "meaning": "more than two but not many"
+   },
+   {
+    "word": "half",
+    "meaning": "one of two equal parts"
+   },
+   {
+    "word": "steam",
+    "meaning": "cook food over boiling water"
+   },
+   {
+    "word": "saucepan",
+    "meaning": "a deep pan for cooking"
+   },
+   {
+    "word": "bowl",
+    "meaning": "a deep round dish for soup or cereal"
+   },
+   {
+    "word": "starter",
+    "meaning": "the first small dish of a meal"
+   },
+   {
+    "word": "main course",
+    "meaning": "the biggest dish of a meal"
+   },
+   {
+    "word": "cash",
+    "meaning": "money in notes and coins"
+   },
+   {
+    "word": "Exit",
+    "meaning": "the way out"
+   },
+   {
+    "word": "permission",
+    "meaning": "when someone says you can do something"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 6 – Cooking? No thanks!",
+  "grammar": "countable and uncountable nouns (some, any, a few, a little, how much, how many), must / mustn't, Could I have …? / I'd like …"
+ },
+ {
+  "week": 7,
+  "title": "Hamad on Stage",
+  "setting": "A talent night at Riyadh Season",
+  "focus": [
+   "drama group",
+   "perform",
+   "role",
+   "Have you ever …?",
+   "never",
+   "voice",
+   "rehearsal",
+   "costume",
+   "audience",
+   "first time",
+   "stage",
+   "because of",
+   "so that",
+   "prize",
+   "just"
+  ],
+  "story": [
+   {
+    "text": "A year ago, Hamad was the shyest student in his college. He was good at English, but he hardly ever spoke in class. Then his teacher, Mr Adel, asked him to join the English club play. Hamad was very nervous, but he did it, and the play was a big **success**."
+   },
+   {
+    "text": "Now Hamad is a different person. He is in the college **drama group**, he **hangs out** with his classmates after class, and he loves it."
+   },
+   {
+    "text": "One day, Mr Adel came into the classroom with big news."
+   },
+   {
+    "text": "\"Our drama group has a **chance** to **perform** at the Riyadh Season talent night! We want to **put on a play** in English. It's a **historical drama** about a young boy who becomes a great leader.\""
+   },
+   {
+    "text": "Everyone was excited. \"Who has the main **role**?\" asked one student."
+   },
+   {
+    "text": "Mr Adel looked at Hamad. \"I'd like Hamad to play the boy.\""
+   },
+   {
+    "text": "Hamad's face went red. \"Me? But I've **never** been on a big stage. Only our small college theatre.\""
+   },
+   {
+    "text": "\"I know,\" said Mr Adel. \"But you have a strong **voice**, and you **act** well. You can do it.\""
+   },
+   {
+    "text": "For six weeks, the group had **rehearsals** every Monday and Wednesday after class. Hamad learned his lines. He practised his long **speech** at the end of the play again and again. He practised it at home, too, so his little nephew learned all the words before him!"
+   },
+   {
+    "text": "The group made their own **costumes**. Hamad's costume was a long white thobe and an old brown coat. \"You look like a real leader,\" said his brother Majed. \"Very historical!\""
+   },
+   {
+    "text": "Then the big night came. The talent night was in a huge hall in Riyadh. Hamad looked out from the side of the stage, and his heart stopped. There were five hundred people in the **audience**!"
+   },
+   {
+    "text": "\"I've never performed in front of so many people,\" he said to Mr Adel."
+   },
+   {
+    "text": "\"Me neither,\" said Mr Adel with a smile. \"So it's the **first time** for both of us!\""
+   },
+   {
+    "text": "Before the play, other people performed. A young **painter** made a beautiful **drawing** in five minutes. A young man played **chess** with ten people at the same time, and he won every game. A group of students read their own short stories. The audience clapped **loudly** after every one."
+   },
+   {
+    "text": "Then it was their turn. The lights came on, and Hamad walked onto the **stage**."
+   },
+   {
+    "text": "At first, everything went well. The audience laughed at the funny parts and were quiet at the sad parts. Then, ten minutes before the end, there was a loud **noise**. The **speakers** stopped working **because of** a problem with the electricity. Nobody could hear the actors!"
+   },
+   {
+    "text": "The other students looked at Hamad. What could they do? People at the back couldn't hear a word."
+   },
+   {
+    "text": "Hamad stood up straight. He walked to the front of the stage, and he said his long speech loudly and slowly, **so that** everyone in the hall could hear him. His voice filled the hall. Nobody moved."
+   },
+   {
+    "text": "When he finished, the hall was very quiet. Then the whole audience stood up and clapped."
+   },
+   {
+    "text": "After the show, a man came onto the stage with the **awards**. \"The **prize** for the best **performance** goes to … the college drama group, and their **lucky** star, Hamad!\""
+   },
+   {
+    "text": "Hamad couldn't believe it. His family ran to him. Grandma was crying. \"I've **just** seen my grandson on a big stage!\" she said. \"This is the best night of my life!\""
+   },
+   {
+    "text": "Later, Mr Adel shook Hamad's hand. \"**Have you ever** won a prize before?\""
+   },
+   {
+    "text": "\"No, never,\" said Hamad. \"**Although** I was very nervous, I loved every minute.\""
+   },
+   {
+    "text": "\"A year ago, you couldn't speak in class,\" said Mr Adel. \"And tonight, you didn't need any speakers!\""
+   }
+  ],
+  "check": [
+   "How was Hamad different a year ago?",
+   "Why did the speakers stop working?",
+   "What did Hamad do so that everyone could hear him?"
+  ],
+  "talk": [
+   "Have you ever been on a stage? Have you ever won a prize?",
+   "With your partner: Ask \"Have you ever …?\" questions. Use: been to another country, cooked a meal for your family, met a famous person."
+  ],
+  "vocab": [
+   {
+    "word": "drama group",
+    "ar": "فرقة مسرحية",
+    "meaning": "a group of people who act in plays",
+    "example": "He is in the college drama group"
+   },
+   {
+    "word": "perform",
+    "ar": "يؤدّي",
+    "meaning": "act, sing or dance for people",
+    "example": "Our drama group has a chance to perform at the Riyadh Season talent night!"
+   },
+   {
+    "word": "role",
+    "ar": "دور",
+    "meaning": "the person you play in a play or film",
+    "example": "Who has the main role?"
+   },
+   {
+    "word": "never",
+    "ar": "أبداً / لم يسبق",
+    "meaning": "not at any time",
+    "example": "I've never performed in front of so many people"
+   },
+   {
+    "word": "voice",
+    "ar": "صوت",
+    "meaning": "the sound you make when you speak",
+    "example": "But you have a strong voice, and you act well"
+   },
+   {
+    "word": "rehearsal",
+    "ar": "بروفة",
+    "meaning": "practice before a performance",
+    "example": "For six weeks, the group had rehearsals every Monday and Wednesday after class"
+   },
+   {
+    "word": "costume",
+    "ar": "زيّ مسرحي",
+    "meaning": "special clothes for a play",
+    "example": "The group made their own costumes"
+   },
+   {
+    "word": "audience",
+    "ar": "الجمهور",
+    "meaning": "the people who watch a show",
+    "example": "There were five hundred people in the audience!"
+   },
+   {
+    "word": "first time",
+    "ar": "أول مرة",
+    "meaning": "when you do something for the first time",
+    "example": "So it's the first time for both of us!"
+   },
+   {
+    "word": "stage",
+    "ar": "خشبة المسرح",
+    "meaning": "the place where actors perform",
+    "example": "The lights came on, and Hamad walked onto the stage"
+   },
+   {
+    "word": "because of",
+    "ar": "بسبب",
+    "meaning": "because of + a thing",
+    "example": "The speakers stopped working because of a problem with the electricity"
+   },
+   {
+    "word": "so that",
+    "ar": "لكي",
+    "meaning": "for this reason",
+    "example": "so that everyone in the hall could hear him"
+   },
+   {
+    "word": "prize",
+    "ar": "جائزة",
+    "meaning": "something you get when you win",
+    "example": "The prize for the best performance goes to"
+   },
+   {
+    "word": "just",
+    "ar": "للتوّ",
+    "meaning": "a very short time ago",
+    "example": "I've just seen my grandson on a big stage!"
+   },
+   {
+    "word": "Have you ever …?",
+    "ar": "هل سبق لك أن …؟",
+    "meaning": "asks about your life until now",
+    "example": "Have you ever won a prize before?"
+   }
+  ],
+  "more": [
+   {
+    "word": "photography",
+    "meaning": "taking photos"
+   },
+   {
+    "word": "chess",
+    "meaning": "a board game for two people"
+   },
+   {
+    "word": "board game",
+    "meaning": "a game you play on a table"
+   },
+   {
+    "word": "hang out",
+    "meaning": "spend time with friends"
+   },
+   {
+    "word": "baking",
+    "meaning": "making bread and cakes"
+   },
+   {
+    "word": "gallery",
+    "meaning": "a building where you can see paintings"
+   },
+   {
+    "word": "musician",
+    "meaning": "a person who plays music"
+   },
+   {
+    "word": "instrument",
+    "meaning": "a thing you play music on"
+   },
+   {
+    "word": "concert",
+    "meaning": "a show where people play music"
+   },
+   {
+    "word": "quietly",
+    "meaning": "with very little noise"
+   },
+   {
+    "word": "succeed",
+    "meaning": "do what you wanted to do"
+   },
+   {
+    "word": "fail",
+    "meaning": "not succeed"
+   },
+   {
+    "word": "luck",
+    "meaning": "good things that happen by chance"
+   },
+   {
+    "word": "impossible",
+    "meaning": "cannot happen"
+   },
+   {
+    "word": "save money",
+    "meaning": "keep money and not spend it"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 7 – Live life!",
+  "grammar": "present perfect with ever, never and just, because / because of / so / so that"
+ },
+ {
+  "week": 8,
+  "title": "Turki Comes Home",
+  "setting": "A new family house in Riyadh",
+  "focus": [
+   "move house",
+   "neighbourhood",
+   "ground floor",
+   "cupboard",
+   "yet",
+   "How long …?",
+   "for",
+   "since",
+   "already",
+   "balcony",
+   "furniture",
+   "opposite",
+   "cosy",
+   "homesick",
+   "feel at home"
+  ],
+  "story": [
+   {
+    "text": "Turki's plane landed in Riyadh at six o'clock in the morning. He has been a student in Canada for a year, and now he is home for the summer."
+   },
+   {
+    "text": "His father was waiting for him at the airport. He held his son for a long time."
+   },
+   {
+    "text": "\"Welcome home, son! How was the flight?\""
+   },
+   {
+    "text": "\"Long! I'm tired, but I'm so happy to be here.\""
+   },
+   {
+    "text": "In the car, Turki looked out of the window. The sun was already hot. \"I've missed this heat,\" he said with a smile."
+   },
+   {
+    "text": "\"We have a surprise for you,\" said his father. \"We've **moved house**.\""
+   },
+   {
+    "text": "\"You've moved? When?\""
+   },
+   {
+    "text": "\"Two months ago. Your mother didn't tell you because we wanted it to be a surprise.\""
+   },
+   {
+    "text": "Twenty minutes later, they stopped in front of a white house in a new **neighbourhood**. It was bigger than their old flat. There was a **garage** for two cars and a small garden with palm trees."
+   },
+   {
+    "text": "His mother and his little brother ran out of the door. \"Turki!\""
+   },
+   {
+    "text": "After everyone said hello, his brother took his hand. \"Come and see the house!\""
+   },
+   {
+    "text": "\"The kitchen and the living room are on the **ground floor**,\" said his brother. \"Our bedrooms are on the **first floor**. And there's a **roof garden**! We eat dinner there when it's cool. And the room next to mine is a **games room**!\""
+   },
+   {
+    "text": "\"A games room? This is like a **celebrity** home!\" laughed Turki. \"Is there a **gym**, too?\""
+   },
+   {
+    "text": "\"No,\" said his father. \"We saw this house **for sale** on the Internet in March. It was a good **deal**, so we bought it.\""
+   },
+   {
+    "text": "Turki walked into the kitchen. It was very **modern**. There was a big **fridge**, a new **cooker** and an **oven**. Then he opened a **cupboard**. It was **empty**."
+   },
+   {
+    "text": "\"Where are the cups?\""
+   },
+   {
+    "text": "\"Ah,\" said his mother. \"We haven't unpacked everything **yet**. Some boxes are still in the garage.\""
+   },
+   {
+    "text": "\"**How long** have you lived here?\" asked Turki."
+   },
+   {
+    "text": "\"We've lived here **for** two months,\" said his father. \"**Since** April.\""
+   },
+   {
+    "text": "\"And you haven't unpacked yet?\" Turki laughed."
+   },
+   {
+    "text": "His mother laughed, too. \"We've **already** unpacked the important things. The cups are in a box **behind** the door. The plates are **next to** the **sink**.\""
+   },
+   {
+    "text": "Then they showed him his room. It had a big window and a small **balcony**. There was new wooden **furniture**: a bed, a desk and a **comfortable** chair **between** the desk and the window. On the wall **opposite** the bed, there was a photo of Turki in the snow in Toronto."
+   },
+   {
+    "text": "\"Do you like it?\" asked his mother."
+   },
+   {
+    "text": "\"I love it,\" said Turki. \"It's really **cosy**.\""
+   },
+   {
+    "text": "\"Good. Now come and eat. I **expect** you're hungry.\""
+   },
+   {
+    "text": "At dinner, on the roof garden, his family asked a lot of questions."
+   },
+   {
+    "text": "\"How was life in Canada?\" asked his father. \"How long did you stay with the Canadian family?\""
+   },
+   {
+    "text": "\"I lived with them for nine months. They were very kind. Mrs Taylor made me pancakes every Saturday. But I moved into a student flat in May, so I lived alone for three months.\""
+   },
+   {
+    "text": "\"Were you **homesick**?\" asked his mother."
+   },
+   {
+    "text": "\"Yes, sometimes. In the first month, I was very homesick. I missed your food, and I missed our family meals. But then I made friends, and I started to **feel at home**.\""
+   },
+   {
+    "text": "\"What have you learned **so far**?\" asked his brother."
+   },
+   {
+    "text": "\"A lot! I've learned to cook, I've learned to clean, and my English has got much better. I've already finished my first year of engineering. And I've never been so cold in my life!\""
+   },
+   {
+    "text": "Everyone laughed."
+   },
+   {
+    "text": "Later that night, Turki stood on his balcony and looked at the city lights. He could hear the call to prayer from the mosque near the house. A **neighbour** waved to him from the next house."
+   },
+   {
+    "text": "His father came and stood next to him. \"So, Turki, what do you think? Does it feel like home?\""
+   },
+   {
+    "text": "Turki thought for a moment. \"I've lived in a lot of places this year. I've lived in a big house with a Canadian family and in a small flat with no furniture. But home isn't a building. Home is where my family is.\""
+   },
+   {
+    "text": "His father put an arm round him. \"Then welcome home.\""
+   }
+  ],
+  "check": [
+   "When did Turki's family move house?",
+   "Where are the cups in the new kitchen?",
+   "Who did Turki live with in Canada for nine months?"
+  ],
+  "talk": [
+   "How long have you lived in your house or flat? What is your favourite room?",
+   "With your partner: Have you ever been homesick? What makes you feel at home?"
+  ],
+  "vocab": [
+   {
+    "word": "move house",
+    "ar": "ينتقل إلى منزل جديد",
+    "meaning": "go to live in a new home",
+    "example": "We've moved house"
+   },
+   {
+    "word": "neighbourhood",
+    "ar": "الحيّ",
+    "meaning": "the area around your home",
+    "example": "Twenty minutes later, they stopped in front of a white house in a new neighbourhood"
+   },
+   {
+    "word": "ground floor",
+    "ar": "الطابق الأرضي",
+    "meaning": "the floor at the level of the street",
+    "example": "The kitchen and the living room are on the ground floor"
+   },
+   {
+    "word": "cupboard",
+    "ar": "خزانة",
+    "meaning": "a piece of furniture with doors for keeping things",
+    "example": "Then he opened a cupboard"
+   },
+   {
+    "word": "yet",
+    "ar": "بعد (في النفي والسؤال)",
+    "meaning": "until now",
+    "example": "We haven't unpacked everything yet"
+   },
+   {
+    "word": "How long …?",
+    "ar": "منذ متى …؟",
+    "meaning": "asks about a period of time",
+    "example": "How long have you lived here?"
+   },
+   {
+    "word": "for",
+    "ar": "لمدة",
+    "meaning": "used with a period of time",
+    "example": "We've lived here for two months"
+   },
+   {
+    "word": "since",
+    "ar": "منذ",
+    "meaning": "used with a point in time",
+    "example": "Since April"
+   },
+   {
+    "word": "already",
+    "ar": "بالفعل",
+    "meaning": "before now, sooner than you expected",
+    "example": "We've already unpacked the important things"
+   },
+   {
+    "word": "balcony",
+    "ar": "شرفة",
+    "meaning": "a small place outside an upstairs window",
+    "example": "It had a big window and a small balcony"
+   },
+   {
+    "word": "furniture",
+    "ar": "أثاث",
+    "meaning": "tables, chairs, beds and so on",
+    "example": "There was new wooden furniture"
+   },
+   {
+    "word": "opposite",
+    "ar": "مقابل",
+    "meaning": "on the other side, facing",
+    "example": "On the wall opposite the bed, there was a photo of Turki in the snow in Toronto"
+   },
+   {
+    "word": "cosy",
+    "ar": "دافئ ومريح",
+    "meaning": "warm and comfortable",
+    "example": "It's really cosy"
+   },
+   {
+    "word": "homesick",
+    "ar": "مشتاق إلى الوطن",
+    "meaning": "sad because you are far from home",
+    "example": "Were you homesick?"
+   },
+   {
+    "word": "feel at home",
+    "ar": "يشعر بالراحة كأنه في بيته",
+    "meaning": "feel happy and comfortable in a place",
+    "example": "But then I made friends, and I started to feel at home"
+   }
+  ],
+  "more": [
+   {
+    "word": "rent",
+    "meaning": "money you pay to live in a home"
+   },
+   {
+    "word": "basement",
+    "meaning": "a room under the ground floor"
+   },
+   {
+    "word": "roof",
+    "meaning": "the top of a building"
+   },
+   {
+    "word": "owner",
+    "meaning": "a person who has something"
+   },
+   {
+    "word": "tap",
+    "meaning": "where water comes out over a sink"
+   },
+   {
+    "word": "inside",
+    "meaning": "in a building or a room"
+   },
+   {
+    "word": "towards",
+    "meaning": "in the direction of"
+   },
+   {
+    "word": "for sale",
+    "meaning": "you can buy it"
+   },
+   {
+    "word": "gym",
+    "meaning": "a room with machines for exercise"
+   },
+   {
+    "word": "dining room",
+    "meaning": "a room where you eat"
+   },
+   {
+    "word": "language school",
+    "meaning": "a school where you learn a language"
+   },
+   {
+    "word": "knowledge",
+    "meaning": "what you know"
+   },
+   {
+    "word": "decorate",
+    "meaning": "make a room look nice with paint or pictures"
+   },
+   {
+    "word": "huge",
+    "meaning": "very, very big"
+   },
+   {
+    "word": "narrow",
+    "meaning": "not wide"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 8 – Feels like home",
+  "grammar": "present perfect with for, since, already and yet; present perfect or past simple"
+ },
+ {
+  "week": 9,
+  "title": "Old Friends",
+  "setting": "Two old friends and Grandma's advice",
+  "focus": [
+   "best friend",
+   "get on well with",
+   "angry",
+   "in a bad mood",
+   "worried",
+   "argue",
+   "ask for advice",
+   "If I were you",
+   "I'd …",
+   "decide to",
+   "polite",
+   "promise",
+   "solution",
+   "enjoy",
+   "pleased"
+  ],
+  "story": [
+   {
+    "text": "Saad and Majed have been **best friends** since they were six years old. They went to the same school, they played in the same football team and they always **got on well with** each other. When Majed moved to Hail for work, they talked on the phone every day. Now Majed lives in Riyadh again, and they meet every week."
+   },
+   {
+    "text": "But last month, something went wrong."
+   },
+   {
+    "text": "Majed's little son, Faris, had his first birthday, and the family had a big dinner at Grandma's house. All the family was there. Majed's friends were there, too, except one. Saad didn't come."
+   },
+   {
+    "text": "Majed waited and waited. He called Saad three times, but Saad didn't answer. Majed was very unhappy. \"My best friend didn't come to my son's party,\" he thought. \"Doesn't he care about us any more?\""
+   },
+   {
+    "text": "The next day, Saad sent a message. \"Sorry about last night. I was busy.\""
+   },
+   {
+    "text": "Busy? Majed was **angry** now. He didn't reply."
+   },
+   {
+    "text": "For two weeks, the two friends didn't speak. Majed was **in a bad mood** all the time. He shouted at his brother Hamad, he **complained** about everything at dinner, and he was **rude** to a man in a shop. His wife was **worried** about him."
+   },
+   {
+    "text": "Saad was **unhappy**, too. He wanted to call Majed. He **picked** up his phone ten times, but he was **nervous**. \"Majed is angry with me,\" he thought. \"Perhaps he doesn't want to be my friend any more.\""
+   },
+   {
+    "text": "One evening, Majed visited Grandma. She made him a cup of tea and looked at his face."
+   },
+   {
+    "text": "\"What's wrong, Majed? You look very **stressed**.\""
+   },
+   {
+    "text": "Majed told her the story. \"I don't understand him, Grandma. We've never **argued** before. Now he doesn't even call me.\""
+   },
+   {
+    "text": "\"Did you ask him why he didn't come?\" asked Grandma."
+   },
+   {
+    "text": "\"No. I didn't answer his message.\""
+   },
+   {
+    "text": "Grandma put down her cup. \"Majed, you've come to **ask for advice**, so here it is. **If I were you, I'd** call him tonight. Don't send a message. Call him, and listen to him. You **shouldn't** be angry before you know the whole story.\""
+   },
+   {
+    "text": "\"But he **should** call me first!\""
+   },
+   {
+    "text": "\"Majed,\" said Grandma **calmly**. \"Do you want to be right, or do you want to **fix** this? Old friends are hard to find. Don't **lose touch** with him.\""
+   },
+   {
+    "text": "Majed thought about it. Then he **decided to** call Saad."
+   },
+   {
+    "text": "Saad answered immediately. \"Majed! I'm so happy you called.\""
+   },
+   {
+    "text": "\"Saad, why didn't you come to Faris's party?\" asked Majed. His voice was **polite**, but serious."
+   },
+   {
+    "text": "Saad didn't say anything for a long time. Then Saad spoke **quietly**. \"I didn't want to tell you because it was your happy day. That evening, my grandfather was ill. We took him to the hospital, and I stayed with him all night. I turned my phone off in the hospital. When I sent you the message the next day, I was very tired. I didn't explain well. I'm sorry.\""
+   },
+   {
+    "text": "Majed felt terrible. \"Oh, Saad. I'm so sorry. How is your grandfather now?\""
+   },
+   {
+    "text": "\"He's much better, thank you. He's at home now.\""
+   },
+   {
+    "text": "\"Why didn't you tell me? I wanted to **support** you.\""
+   },
+   {
+    "text": "\"I know. I should tell you things. I **promise** to tell you next time. I **hope to** see you on Friday at the football.\""
+   },
+   {
+    "text": "\"I'd love to,\" said Majed. \"I **accept**!\""
+   },
+   {
+    "text": "\"And I promise to ask you first, before I get angry,\" said Majed."
+   },
+   {
+    "text": "They both laughed. The problem was **solved**. It was so easy, but it took two weeks!"
+   },
+   {
+    "text": "The next Friday, Saad and Majed played football together with their old friends, like in the old days. After the game, they sat on the grass and drank cold water."
+   },
+   {
+    "text": "\"You know,\" said Saad, \"I really **enjoy** playing football with you. Let's not stop talking again.\""
+   },
+   {
+    "text": "\"Agreed,\" said Majed. \"Grandma had the **solution**. She always does.\""
+   },
+   {
+    "text": "That evening, Saad went to visit Grandma with a big box of dates. \"Thank you, Grandma,\" he said. \"You helped us to be friends again.\""
+   },
+   {
+    "text": "Grandma was very **pleased**. \"Good friends are like gold,\" she said. \"Look after them.\""
+   }
+  ],
+  "check": [
+   "Why was Majed unhappy with Saad?",
+   "What advice did Grandma give Majed?",
+   "Where was Saad on the night of the party? (at the hospital / at work)"
+  ],
+  "talk": [
+   "Who is your best friend? How long have you known him?",
+   "With your partner: Your friend is in a bad mood. Give advice with \"You should …\", \"Why don't you …?\" and \"If I were you, I'd …\"."
+  ],
+  "vocab": [
+   {
+    "word": "best friend",
+    "ar": "أعزّ صديق",
+    "meaning": "your closest friend",
+    "example": "Saad and Majed have been best friends since they were six years old"
+   },
+   {
+    "word": "get on well with",
+    "ar": "يتفاهم جيداً مع",
+    "meaning": "be friendly with someone",
+    "example": "they always got on well with each other"
+   },
+   {
+    "word": "angry",
+    "ar": "غاضب",
+    "meaning": "very unhappy with someone",
+    "example": "Majed was angry now"
+   },
+   {
+    "word": "in a bad mood",
+    "ar": "في مزاج سيئ",
+    "meaning": "feeling angry or unhappy",
+    "example": "Majed was in a bad mood all the time"
+   },
+   {
+    "word": "worried",
+    "ar": "قلق",
+    "meaning": "thinking about problems",
+    "example": "His wife was worried about him"
+   },
+   {
+    "word": "argue",
+    "ar": "يتجادل",
+    "meaning": "speak angrily with someone",
+    "example": "We've never argued before"
+   },
+   {
+    "word": "ask for advice",
+    "ar": "يطلب النصيحة",
+    "meaning": "ask someone what to do",
+    "example": "Majed, you've come to ask for advice, so here it is"
+   },
+   {
+    "word": "If I were you, I'd …",
+    "ar": "لو كنت مكانك لـ…",
+    "meaning": "a way to give advice",
+    "example": "If I were you, I'd call him tonight"
+   },
+   {
+    "word": "decide to",
+    "ar": "يقرّر أن",
+    "meaning": "choose to do something",
+    "example": "Then he decided to call Saad"
+   },
+   {
+    "word": "polite",
+    "ar": "مهذّب",
+    "meaning": "speaking in a kind and correct way",
+    "example": "His voice was polite, but serious"
+   },
+   {
+    "word": "promise",
+    "ar": "يَعِد",
+    "meaning": "say you will really do something",
+    "example": "I promise to tell you next time"
+   },
+   {
+    "word": "enjoy",
+    "ar": "يستمتع",
+    "meaning": "like doing something",
+    "example": "I really enjoy playing football with you"
+   },
+   {
+    "word": "solution",
+    "ar": "حلّ",
+    "meaning": "the answer to a problem",
+    "example": "Grandma had the solution"
+   },
+   {
+    "word": "pleased",
+    "ar": "مسرور",
+    "meaning": "happy",
+    "example": "Grandma was very pleased"
+   },
+   {
+    "word": "stressed",
+    "ar": "متوتّر",
+    "meaning": "worried because of too many problems",
+    "example": "You look very stressed"
+   }
+  ],
+  "more": [
+   {
+    "word": "calm",
+    "meaning": "quiet, not angry or worried"
+   },
+   {
+    "word": "relationship",
+    "meaning": "how two people feel about each other"
+   },
+   {
+    "word": "surprised",
+    "meaning": "feeling that something is not what you expected"
+   },
+   {
+    "word": "generous",
+    "meaning": "happy to give things to people"
+   },
+   {
+    "word": "close friend",
+    "meaning": "a very good friend"
+   },
+   {
+    "word": "lose touch",
+    "meaning": "stop talking to someone"
+   },
+   {
+    "word": "make friends",
+    "meaning": "start a friendship"
+   },
+   {
+    "word": "helpful",
+    "meaning": "happy to help"
+   },
+   {
+    "word": "recommend",
+    "meaning": "say that something is good"
+   },
+   {
+    "word": "trouble",
+    "meaning": "problems"
+   },
+   {
+    "word": "refuse",
+    "meaning": "say no"
+   },
+   {
+    "word": "accept",
+    "meaning": "say yes to something"
+   },
+   {
+    "word": "receive",
+    "meaning": "get something"
+   },
+   {
+    "word": "complain",
+    "meaning": "say that something is wrong"
+   },
+   {
+    "word": "fix",
+    "meaning": "repair"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 9 – Getting along",
+  "grammar": "should / shouldn't, If I were you …, verb + to (decide to, want to, promise to), verb + -ing (enjoy, stop)"
+ },
+ {
+  "week": 10,
+  "title": "Which Way to Al-Balad?",
+  "setting": "The old streets of Al-Balad, Jeddah",
+  "focus": [
+   "traffic jam",
+   "crowded",
+   "go straight on",
+   "corner",
+   "turn left",
+   "take the first",
+   "square",
+   "fountain",
+   "I'll …",
+   "in the future",
+   "skyscraper",
+   "will",
+   "probably",
+   "might",
+   "Shall I …?"
+  ],
+  "story": [
+   {
+    "text": "Fahad was in Jeddah for a work **conference**. On his last evening, he had a plan: dinner with his old friend Nasser at Nasser's restaurant in Al-Balad, the old part of the city."
+   },
+   {
+    "text": "\"It's easy,\" Nasser said on the phone. \"Take a taxi to the Old Gate. Then walk. It's only ten minutes.\""
+   },
+   {
+    "text": "But the taxi was stuck in a terrible **traffic jam** for forty minutes. It stopped at every **roundabout** and at all the **traffic lights**. \"Riyadh needs better **public transport**, and so does Jeddah,\" thought Fahad. When Fahad finally got out at the Old Gate, it was dark, and his phone was almost dead."
+   },
+   {
+    "text": "Al-Balad was beautiful. There were old houses with wooden windows and narrow streets full of shops. But it was very **crowded**. There were people **everywhere**, and all the streets looked the same. After ten minutes, Fahad's phone died. He was lost."
+   },
+   {
+    "text": "He saw an old man in front of a small shop. \"Excuse me. Could you tell me the way to the Red Sea Restaurant, please?\""
+   },
+   {
+    "text": "The old man smiled. \"Of course. **Go straight on** down this street. At the **corner**, **turn left**. Then **take the first** right. There is a small **square** with a **fountain** in the middle. **Cross** the square, and the restaurant is opposite the old **museum**. It's not far.\""
+   },
+   {
+    "text": "\"Thank you very much!\""
+   },
+   {
+    "text": "Fahad walked down the street. He turned left at the corner and took the first right. But there was no square. There was only another narrow street. Was it the second right? He wasn't sure."
+   },
+   {
+    "text": "He walked and walked. He went past a mosque, a market, an old **tower** and a small **library**. Then he heard a voice behind him."
+   },
+   {
+    "text": "\"Fahad! Is that you?\""
+   },
+   {
+    "text": "Fahad turned round. At first, he didn't **recognize** the man in the white thobe. Then he smiled. It was Nasser! \"I waited for you at the **meeting point**,\" said Nasser. \"Then I came to look for you. **Don't worry**. **I'll** show you the way.\""
+   },
+   {
+    "text": "Five minutes later, they were in the restaurant. Imran, the chef, came out of the kitchen. \"Welcome! **Would you like** some tea?\""
+   },
+   {
+    "text": "\"Yes, please,\" said Fahad. \"**That's very kind** of you.\""
+   },
+   {
+    "text": "Over dinner, they talked about the city."
+   },
+   {
+    "text": "\"Jeddah is changing so fast,\" said Nasser. \"Look at all the new buildings by the sea. **In the future**, there **will** be more **skyscrapers** than in any other city!\""
+   },
+   {
+    "text": "\"Really?\" said Fahad. \"I'm not sure. But I think there will **probably** be a metro in Jeddah, like in Riyadh. And there **might** be more **electric** cars.\""
+   },
+   {
+    "text": "\"I hope so,\" said Imran. \"Then there **won't** be so many traffic jams, and the air won't be so **polluted**.\""
+   },
+   {
+    "text": "\"What about Al-Balad?\" asked Fahad. \"Will it change, too?\""
+   },
+   {
+    "text": "\"I don't think so,\" said Nasser. \"These buildings are hundreds of years old. People love them. I **predict** that Al-Balad will stay the same. But there **may** be more tourists. They come from all over the world now.\""
+   },
+   {
+    "text": "\"And our restaurant will be famous!\" laughed Imran."
+   },
+   {
+    "text": "After dinner, Fahad looked at his phone. It was still dead. \"Oh no. How will I get back to my hotel? I can't call a taxi.\""
+   },
+   {
+    "text": "\"**Shall I** call one for you?\" asked Nasser."
+   },
+   {
+    "text": "\"No, it's OK. I can walk to the main road.\""
+   },
+   {
+    "text": "\"You'll get lost again!\" said Nasser. \"I'll drive you. My car is near the **bridge**.\""
+   },
+   {
+    "text": "On the way, Nasser drove through the quiet streets of the old town, past the fountain and the museum."
+   },
+   {
+    "text": "\"There's the square!\" said Fahad. \"I was so near!\""
+   },
+   {
+    "text": "At the hotel, Fahad shook Nasser's hand. \"Thank you for everything, my friend. Next time, you must visit me in Riyadh.\""
+   },
+   {
+    "text": "\"I'd love to,\" said Nasser. \"But you must **promise** me one thing.\""
+   },
+   {
+    "text": "\"What?\""
+   },
+   {
+    "text": "\"Next time you come to Al-Balad, **repair** your phone first!\""
+   },
+   {
+    "text": "Fahad laughed. \"**I promise**. But I'll probably still get lost!\""
+   }
+  ],
+  "check": [
+   "Why was Fahad late?",
+   "Where is the restaurant, in the old man's directions?",
+   "What will probably change in Jeddah in the future, in Fahad's opinion?"
+  ],
+  "talk": [
+   "How will your city change in the future? Use will, won't, might and probably.",
+   "With your partner: Give directions from your school to a place near it. Use go straight on, turn left / right, take the first …"
+  ],
+  "vocab": [
+   {
+    "word": "traffic jam",
+    "ar": "ازدحام مروري",
+    "meaning": "a lot of cars that cannot move",
+    "example": "But the taxi was stuck in a terrible traffic jam for forty minutes"
+   },
+   {
+    "word": "crowded",
+    "ar": "مزدحم",
+    "meaning": "full of people",
+    "example": "But it was very crowded"
+   },
+   {
+    "word": "go straight on",
+    "ar": "امشِ إلى الأمام مباشرة",
+    "meaning": "continue in the same direction",
+    "example": "Go straight on down this street"
+   },
+   {
+    "word": "corner",
+    "ar": "زاوية / ناصية",
+    "meaning": "where two streets meet",
+    "example": "At the corner, turn left"
+   },
+   {
+    "word": "turn left",
+    "ar": "انعطف يساراً",
+    "meaning": "go to the left",
+    "example": "At the corner, turn left"
+   },
+   {
+    "word": "take the first",
+    "ar": "خذ أول (شارع)",
+    "meaning": "go into the first street",
+    "example": "Then take the first right"
+   },
+   {
+    "word": "square",
+    "ar": "ساحة",
+    "meaning": "an open place in a town",
+    "example": "There is a small square with a fountain in the middle"
+   },
+   {
+    "word": "fountain",
+    "ar": "نافورة",
+    "meaning": "water that goes up into the air",
+    "example": "There is a small square with a fountain in the middle"
+   },
+   {
+    "word": "I'll …",
+    "ar": "سـ… (عرض أو وعد)",
+    "meaning": "used to offer or promise something",
+    "example": "I'll show you the way"
+   },
+   {
+    "word": "in the future",
+    "ar": "في المستقبل",
+    "meaning": "in the time after now",
+    "example": "In the future, there will be more skyscrapers than in any other city!"
+   },
+   {
+    "word": "skyscraper",
+    "ar": "ناطحة سحاب",
+    "meaning": "a very tall building",
+    "example": "In the future, there will be more skyscrapers than in any other city!"
+   },
+   {
+    "word": "will",
+    "ar": "سوف",
+    "meaning": "used to talk about the future",
+    "example": "In the future, there will be more skyscrapers than in any other city!"
+   },
+   {
+    "word": "probably",
+    "ar": "على الأرجح",
+    "meaning": "almost certainly",
+    "example": "But I think there will probably be a metro in Jeddah, like in Riyadh"
+   },
+   {
+    "word": "might",
+    "ar": "قد / ربما",
+    "meaning": "used when something is possible",
+    "example": "And there might be more electric cars"
+   },
+   {
+    "word": "Shall I …?",
+    "ar": "هل أـ…؟",
+    "meaning": "used to offer to do something",
+    "example": "Shall I call one for you?"
+   }
+  ],
+  "more": [
+   {
+    "word": "library",
+    "meaning": "a place where you can borrow books"
+   },
+   {
+    "word": "statue",
+    "meaning": "a stone or metal model of a person"
+   },
+   {
+    "word": "department store",
+    "meaning": "a big shop with many parts"
+   },
+   {
+    "word": "traffic lights",
+    "meaning": "red, yellow and green lights on the road"
+   },
+   {
+    "word": "roundabout",
+    "meaning": "a round place where roads meet"
+   },
+   {
+    "word": "pedestrian",
+    "meaning": "a person who is walking"
+   },
+   {
+    "word": "pavement",
+    "meaning": "the path next to the road"
+   },
+   {
+    "word": "public transport",
+    "meaning": "buses, trains and the metro"
+   },
+   {
+    "word": "technology",
+    "meaning": "new machines and computers"
+   },
+   {
+    "word": "invention",
+    "meaning": "a new thing that someone makes"
+   },
+   {
+    "word": "human",
+    "meaning": "a person"
+   },
+   {
+    "word": "repair",
+    "meaning": "fix something that is broken"
+   },
+   {
+    "word": "recognize",
+    "meaning": "know someone because you saw them before"
+   },
+   {
+    "word": "Let me help.",
+    "meaning": "an offer to help"
+   },
+   {
+    "word": "steal",
+    "meaning": "take something that is not yours"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 10 – Out and about",
+  "grammar": "will / won't, may / might, probably; offers and promises (I'll …, Shall I …?, I promise …); asking for directions"
+ },
+ {
+  "week": 11,
+  "title": "Hamad's First Salary",
+  "setting": "A sale at the mall",
+  "focus": [
+   "earn",
+   "spend",
+   "save",
+   "discount",
+   "price",
+   "try on",
+   "size",
+   "by card",
+   "afford",
+   "waste",
+   "borrow",
+   "pay back",
+   "second-hand",
+   "bank account",
+   "going to"
+  ],
+  "story": [
+   {
+    "text": "Hamad has a weekend job at a big bookshop in Riyadh. He works there every Friday afternoon and every Saturday. He helps customers, he puts new books on the shelves and he sometimes works at the **till**."
+   },
+   {
+    "text": "At the end of his first month, Hamad looked at his phone. There was a message from the bank. \"Your salary is in your account: 2,000 riyals.\""
+   },
+   {
+    "text": "Two thousand riyals! It was the first money he ever **earned**. He felt like a king."
+   },
+   {
+    "text": "That evening, he went to the mall with his friend Turki. There were big signs in every shop window: SALE! 50% OFF! \"Look at these **discounts**!\" said Hamad. \"Everything is so **cheap**!\""
+   },
+   {
+    "text": "First, they went into a sports shop. Hamad saw some white **trainers**. The **price** was 600 riyals, but today there was a discount of 30 **per cent**."
+   },
+   {
+    "text": "\"Can I **try on** these trainers?\" he asked the **shop assistant**."
+   },
+   {
+    "text": "\"Of course. What **size** are you?\""
+   },
+   {
+    "text": "\"Forty-three.\""
+   },
+   {
+    "text": "The trainers were perfect. \"I'll take them,\" said Hamad. \"Can I pay **by card**?\""
+   },
+   {
+    "text": "The shop assistant gave him the **receipt**, and Hamad walked out with a big smile."
+   },
+   {
+    "text": "Then he went into a clothes shop and bought a new jacket. He paid for it **in cash**. Then he bought an expensive new watch. Then he bought a big box of chocolates for himself. Then he saw a big **advertisement** for a new phone in a shop window."
+   },
+   {
+    "text": "\"Hamad,\" said Turki. \"Can you really **afford** all this? How much money have you got now?\""
+   },
+   {
+    "text": "Hamad looked at his bank app. He went white. He had only 150 riyals left."
+   },
+   {
+    "text": "\"And I need to buy a phone. My old phone is broken.\""
+   },
+   {
+    "text": "\"Then why did you buy the watch?\" asked Turki."
+   },
+   {
+    "text": "Hamad didn't have an answer."
+   },
+   {
+    "text": "The next week, Hamad had a problem. His phone stopped working completely. He had no money for a new one, so he went to his brother Majed."
+   },
+   {
+    "text": "\"Majed, can I **borrow** 1,000 riyals? I need a new phone. I'll **pay back** the money next month.\""
+   },
+   {
+    "text": "Majed looked at him. \"Where's your salary?\""
+   },
+   {
+    "text": "Hamad told him the story. Majed laughed, but then he was serious. \"OK, I can **lend** you some money. Then you'll **owe** me 1,000 riyals. But first, let's talk. You've **wasted** your first salary. Everyone does it once. But you need a plan.\""
+   },
+   {
+    "text": "They sat down together, and Majed got a piece of paper. \"When you get your salary, make three parts. **Save** one part. **Spend** one part on things you need. And with the last part, buy things you want. And give a little to **charity**, too.\""
+   },
+   {
+    "text": "\"That sounds like a lot of work,\" said Hamad."
+   },
+   {
+    "text": "\"It's easier than borrowing from your brother every month!\" said Majed."
+   },
+   {
+    "text": "Then Majed had another idea. \"Why don't you buy a **second-hand** phone? My friend Saad is selling his old phone. It's in very good condition. It's **worth** more, but he's selling it for only 600 riyals. It's great **value for money**.\""
+   },
+   {
+    "text": "So Hamad bought Saad's phone. It worked perfectly. He was very happy."
+   },
+   {
+    "text": "The next month, Hamad got his salary again. This time, he was careful. He paid Majed back immediately. Then he saved 600 riyals, and he gave 100 riyals to a charity for poor children."
+   },
+   {
+    "text": "\"What are you doing this weekend?\" asked Turki."
+   },
+   {
+    "text": "\"I'm working on Friday and Saturday, as usual. And on Sunday, I'm **meeting** Yousef at the bank. He's a **manager** there. He's helping me to open a **bank account** so that I can save money.\""
+   },
+   {
+    "text": "Hamad showed Turki his **calendar**. On Sunday, it said: *10:00 – **appointment** at the bank.*"
+   },
+   {
+    "text": "\"A bank account! You're very serious now!\""
+   },
+   {
+    "text": "Hamad smiled. \"I have a **dream**. I'm **going to** save money every month. Next summer, I'm going to buy a **gift** for every person in my family for Eid. And **one day**, I'm going to buy my own car.\""
+   },
+   {
+    "text": "\"And the new phone in the shop window?\""
+   },
+   {
+    "text": "\"I don't need it,\" said Hamad. \"My second-hand phone is fine. And it was much cheaper!\""
+   },
+   {
+    "text": "At Eid, Hamad kept his promise. He gave his mother a beautiful scarf, his father a new pen, and Grandma a big box of dates. He bought a toy car for his little nephew, Faris."
+   },
+   {
+    "text": "\"Where did you get the money for all these presents?\" asked his father."
+   },
+   {
+    "text": "Hamad smiled. \"I **earned** it, and I **saved** it.\""
+   },
+   {
+    "text": "His father put his hand on Hamad's shoulder. \"Now you're a man,\" he said."
+   }
+  ],
+  "check": [
+   "What did Hamad buy with his first salary? Name three things.",
+   "What was Majed's plan for Hamad's salary?",
+   "Why did Hamad buy a second-hand phone?"
+  ],
+  "talk": [
+   "Do you save money? What are you saving for?",
+   "With your partner: Talk about your plans. \"What are you doing this weekend?\" \"What are you going to do next summer?\""
+  ],
+  "vocab": [
+   {
+    "word": "earn",
+    "ar": "يكسب",
+    "meaning": "get money for work",
+    "example": "It was the first money he ever earned"
+   },
+   {
+    "word": "discount",
+    "ar": "خصم",
+    "meaning": "a lower price",
+    "example": "Look at these discounts!"
+   },
+   {
+    "word": "price",
+    "ar": "سعر",
+    "meaning": "how much money something costs",
+    "example": "The price was 600 riyals"
+   },
+   {
+    "word": "try on",
+    "ar": "يجرّب (ملابس)",
+    "meaning": "put on clothes or shoes to see if they are good",
+    "example": "Can I try on these trainers?"
+   },
+   {
+    "word": "size",
+    "ar": "مقاس",
+    "meaning": "how big clothes or shoes are",
+    "example": "What size are you?"
+   },
+   {
+    "word": "by card",
+    "ar": "بالبطاقة",
+    "meaning": "pay with a bank card, not cash",
+    "example": "Can I pay by card?"
+   },
+   {
+    "word": "afford",
+    "ar": "يستطيع تحمّل ثمن",
+    "meaning": "have enough money for something",
+    "example": "Can you really afford all this?"
+   },
+   {
+    "word": "borrow",
+    "ar": "يستعير / يقترض",
+    "meaning": "take something and give it back later",
+    "example": "Majed, can I borrow 1,000 riyals?"
+   },
+   {
+    "word": "pay back",
+    "ar": "يردّ (المال)",
+    "meaning": "give back money you borrowed",
+    "example": "I'll pay back the money next month"
+   },
+   {
+    "word": "waste",
+    "ar": "يُهدر",
+    "meaning": "use something badly",
+    "example": "You've wasted your first salary"
+   },
+   {
+    "word": "save",
+    "ar": "يدّخر",
+    "meaning": "keep money and not spend it",
+    "example": "Save one part"
+   },
+   {
+    "word": "spend",
+    "ar": "ينفق",
+    "meaning": "use money to buy things",
+    "example": "Spend one part on things you need"
+   },
+   {
+    "word": "second-hand",
+    "ar": "مستعمل",
+    "meaning": "not new; owned before by another person",
+    "example": "Why don't you buy a second-hand phone?"
+   },
+   {
+    "word": "bank account",
+    "ar": "حساب بنكي",
+    "meaning": "where the bank keeps your money",
+    "example": "He's helping me to open a bank account so that I can save money"
+   },
+   {
+    "word": "going to",
+    "ar": "سوف (خطة)",
+    "meaning": "used for plans",
+    "example": "I'm going to save money every month"
+   }
+  ],
+  "more": [
+   {
+    "word": "bargain",
+    "meaning": "something you buy for a very good price"
+   },
+   {
+    "word": "lend",
+    "meaning": "give something to someone for a short time"
+   },
+   {
+    "word": "credit card",
+    "meaning": "a card you use to buy now and pay later"
+   },
+   {
+    "word": "owe",
+    "meaning": "need to pay money back to someone"
+   },
+   {
+    "word": "change",
+    "meaning": "the money you get back when you pay too much"
+   },
+   {
+    "word": "changing room",
+    "meaning": "a room in a shop where you try on clothes"
+   },
+   {
+    "word": "cheap",
+    "meaning": "not expensive"
+   },
+   {
+    "word": "quality",
+    "meaning": "how good something is"
+   },
+   {
+    "word": "value for money",
+    "meaning": "good for the price you pay"
+   },
+   {
+    "word": "timetable",
+    "meaning": "a list of times for buses, trains or classes"
+   },
+   {
+    "word": "document",
+    "meaning": "an important paper"
+   },
+   {
+    "word": "celebrate",
+    "meaning": "do something special on a happy day"
+   },
+   {
+    "word": "wedding",
+    "meaning": "the day when two people get married"
+   },
+   {
+    "word": "this weekend",
+    "meaning": "on the next Friday and Saturday"
+   },
+   {
+    "word": "intend to",
+    "meaning": "plan to"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 11 – Saving and spending",
+  "grammar": "present continuous for plans (I'm meeting …), going to for intentions, money verbs"
+ },
+ {
+  "week": 12,
+  "title": "The Missing Cup",
+  "setting": "A fiftieth birthday at an old school",
+  "focus": [
+   "history",
+   "was built",
+   "take part in",
+   "chemistry",
+   "experiment",
+   "find out",
+   "if",
+   "unless",
+   "as soon as",
+   "skill",
+   "mistake",
+   "detective",
+   "thief",
+   "evidence",
+   "crime"
+  ],
+  "story": [
+   {
+    "text": "Mr Adel was at his desk at the college when Turki knocked on the door."
+   },
+   {
+    "text": "\"Mr Adel, have you got a minute? I'm applying for a **part-time** job this summer at an engineering **company**. Can you look at my CV?\""
+   },
+   {
+    "text": "\"Of course.\" Mr Adel read it carefully. \"It's good, Turki. But there are two **mistakes** here, and your **contact details** are missing. And you should **include** your **skills**. You speak two languages, and you can use a lot of computer **programs**. **If** you add those things, the **company** will be interested. **Unless** you check it carefully, they won't read it.\""
+   },
+   {
+    "text": "\"Thank you! I'll send it **as soon as** I fix it.\""
+   },
+   {
+    "text": "Mr Adel smiled. \"And are you free on Thursday evening? My old school is fifty years old, and they are having a party. Would you like to come? You can meet some engineers there.\""
+   },
+   {
+    "text": "On Thursday evening, Turki and Mr Adel drove to an old part of Riyadh. The school was a big building with a tall clock tower."
+   },
+   {
+    "text": "\"This school **was built** in 1975,\" said Mr Adel. \"It **was opened** a year later, in 1976. I studied here for six years. I studied **maths**, **physics**, **biology** and **geography**, but my favourite subject was English.\""
+   },
+   {
+    "text": "The hall was full of old students and their families. There were old photos on every wall. A man gave a speech about the **history** of the school. \"Thousands of students have studied here. Our students have become doctors, engineers, teachers and **business** leaders.\""
+   },
+   {
+    "text": "Mr Adel met a lot of old friends. One of them was a tall man with grey hair. \"My old friend! Do you remember me? It's Nabil. We sat together in **chemistry**!\""
+   },
+   {
+    "text": "\"Nabil! Of course! What do you do now?\""
+   },
+   {
+    "text": "\"I'm a police **detective**,\" said Nabil. \"I work **long hours**, and I hardly ever have a **day off**. My **boss** says I need a holiday!\""
+   },
+   {
+    "text": "They laughed about the old days. \"Do you remember the **experiment** with the green gas?\" said Nabil. \"The whole lab smelled terrible for a week!\""
+   },
+   {
+    "text": "Then Mr Adel looked at a big empty glass box next to the stage."
+   },
+   {
+    "text": "\"Is that the cupboard for the football cup?\""
+   },
+   {
+    "text": "\"Yes,\" said Nabil. \"Do you remember? We **took part in** the national school football competition in 1990, and we won the cup. It **was made** of real silver. It was the best day of our lives. But five years later, the cup disappeared. Everyone said it **was stolen**. But they never found the **thief**.\""
+   },
+   {
+    "text": "\"I remember,\" said Mr Adel sadly. \"It was a big **crime** for our school.\""
+   },
+   {
+    "text": "Turki was listening. \"Has anyone ever looked for it?\" he asked."
+   },
+   {
+    "text": "\"Not for a long time,\" said Nabil."
+   },
+   {
+    "text": "Turki looked at the old photos on the wall. One photo was from 1995. In the photo, there were some boys in the chemistry lab with their teacher. And behind them, on a shelf, there was something silver."
+   },
+   {
+    "text": "\"Look!\" said Turki. \"Is that the cup? In the lab?\""
+   },
+   {
+    "text": "Nabil looked carefully. He took out his phone and made the photo bigger. \"You're right! That's the cup! This photo is the first **evidence** in thirty years! Why was it in the lab?\""
+   },
+   {
+    "text": "\"Let's **find out**,\" said Mr Adel."
+   },
+   {
+    "text": "The three of them went down to the old chemistry lab. It was full of boxes. Nabil asked the head teacher for permission, and they started to look. They looked in every cupboard. They looked under the tables. Then Turki opened a very old box at the back of a cupboard. There was some writing on it: PHYSICS EXPERIMENTS 1995."
+   },
+   {
+    "text": "Inside, under some old papers, there was something heavy and silver."
+   },
+   {
+    "text": "\"The cup!\" shouted Mr Adel."
+   },
+   {
+    "text": "Under the cup, there was a small piece of paper. Nabil read it out loud: \"Our cup is dirty. I'm taking it to the lab to clean it. I'll bring it back tomorrow. – Mr Sami, chemistry teacher.\""
+   },
+   {
+    "text": "\"Mr Sami!\" said Mr Adel. \"He left the school in the summer of 1995. He moved to another city. He probably forgot!\""
+   },
+   {
+    "text": "Nabil laughed. \"So it wasn't a crime. There was no thief. It was only a teacher with a bad memory!\""
+   },
+   {
+    "text": "They took the cup back to the hall. Nabil gave a short **explanation** to everyone. When Mr Adel put the cup in the glass box, everybody stood up and clapped. A **reporter** from a newspaper took photos, and the school **staff** were very happy."
+   },
+   {
+    "text": "The head teacher shook Turki's hand. \"Young man, you have a great eye for detail. If you ever need a job, call me.\""
+   },
+   {
+    "text": "Turki smiled. \"Actually, I need a reference for my CV. I'm applying for a job at an engineering company.\""
+   },
+   {
+    "text": "Nabil laughed. \"If you can find a cup after thirty years, you can do any job!\""
+   }
+  ],
+  "check": [
+   "When was Mr Adel's old school built?",
+   "What did Turki see in the old photo from 1995?",
+   "Who took the cup, and why? (a chemistry teacher, to clean it / a thief, to sell it)"
+  ],
+  "talk": [
+   "What was your favourite subject at school? Why?",
+   "With your partner: Finish these sentences. \"If I pass my exams, …\" \"If you heat ice, …\" \"Unless I study, …\""
+  ],
+  "vocab": [
+   {
+    "word": "mistake",
+    "ar": "خطأ",
+    "meaning": "something that is wrong",
+    "example": "But there are two mistakes here"
+   },
+   {
+    "word": "skill",
+    "ar": "مهارة",
+    "meaning": "something you can do well",
+    "example": "And you should include your skills"
+   },
+   {
+    "word": "if",
+    "ar": "إذا",
+    "meaning": "used to say what happens in a situation",
+    "example": "If you add those things, the company will be interested"
+   },
+   {
+    "word": "unless",
+    "ar": "ما لم",
+    "meaning": "if not",
+    "example": "Unless you check it carefully, they won't read it"
+   },
+   {
+    "word": "as soon as",
+    "ar": "بمجرد أن",
+    "meaning": "immediately when",
+    "example": "I'll send it as soon as I fix it"
+   },
+   {
+    "word": "was built",
+    "ar": "بُنِيَ",
+    "meaning": "passive of build",
+    "example": "This school was built in 1975"
+   },
+   {
+    "word": "history",
+    "ar": "تاريخ",
+    "meaning": "things that happened in the past",
+    "example": "A man gave a speech about the history of the school"
+   },
+   {
+    "word": "chemistry",
+    "ar": "الكيمياء",
+    "meaning": "the science of what things are made of",
+    "example": "We sat together in chemistry!"
+   },
+   {
+    "word": "detective",
+    "ar": "محقّق",
+    "meaning": "a police officer who finds out about crimes",
+    "example": "I'm a police detective"
+   },
+   {
+    "word": "experiment",
+    "ar": "تجربة علمية",
+    "meaning": "a test in science",
+    "example": "Do you remember the experiment with the green gas?"
+   },
+   {
+    "word": "take part in",
+    "ar": "يشارك في",
+    "meaning": "be one of the people who do something",
+    "example": "We took part in the national school football competition in 1990, and we won the cup"
+   },
+   {
+    "word": "thief",
+    "ar": "لصّ",
+    "meaning": "a person who steals",
+    "example": "But they never found the thief"
+   },
+   {
+    "word": "crime",
+    "ar": "جريمة",
+    "meaning": "something that is against the law",
+    "example": "It was a big crime for our school"
+   },
+   {
+    "word": "evidence",
+    "ar": "دليل",
+    "meaning": "something that shows that a thing is true",
+    "example": "This photo is the first evidence in thirty years!"
+   },
+   {
+    "word": "find out",
+    "ar": "يكتشف / يعرف",
+    "meaning": "learn something new",
+    "example": "Let's find out"
+   }
+  ],
+  "more": [
+   {
+    "word": "atom",
+    "meaning": "the smallest part of a thing"
+   },
+   {
+    "word": "education",
+    "meaning": "teaching and learning"
+   },
+   {
+    "word": "instructor",
+    "meaning": "a teacher of a practical skill"
+   },
+   {
+    "word": "essay",
+    "meaning": "a short piece of writing about a topic"
+   },
+   {
+    "word": "do research",
+    "meaning": "study something to learn new facts"
+   },
+   {
+    "word": "expert",
+    "meaning": "a person who knows a lot about something"
+   },
+   {
+    "word": "colleague",
+    "meaning": "a person you work with"
+   },
+   {
+    "word": "day off",
+    "meaning": "a day when you don't go to work"
+   },
+   {
+    "word": "degree",
+    "meaning": "what you get when you finish university"
+   },
+   {
+    "word": "application form",
+    "meaning": "a paper you fill in to ask for a job"
+   },
+   {
+    "word": "background",
+    "meaning": "your family, education and past"
+   },
+   {
+    "word": "formal",
+    "meaning": "serious and polite, for work or official letters"
+   },
+   {
+    "word": "otherwise",
+    "meaning": "if not"
+   },
+   {
+    "word": "was invented",
+    "meaning": "passive of invent"
+   },
+   {
+    "word": "soldier",
+    "meaning": "a person in the army"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 12 – Through life",
+  "grammar": "the passive (was built, was made, was stolen), zero and first conditional (if, unless, as soon as)"
+ },
+ {
+  "week": 13,
+  "title": "Lost at the Mall",
+  "setting": "A busy mall before Eid",
+  "focus": [
+   "look like",
+   "curly hair",
+   "short",
+   "dark",
+   "What's he like?",
+   "cheerful",
+   "sociable",
+   "shy",
+   "jacket",
+   "trainers",
+   "cotton",
+   "more … than",
+   "the most …",
+   "as … as",
+   "review"
+  ],
+  "story": [
+   {
+    "text": "It was two weeks before Eid, and the new mall in north Riyadh was very busy. Majed was there with his nephew Sultan. Sultan is seven, and he needed new clothes for Eid."
+   },
+   {
+    "text": "\"OK, Sultan,\" said Majed. \"First, a thobe. Then some new shoes. Then ice cream. Stay with me, all right?\""
+   },
+   {
+    "text": "\"All right, Uncle Majed!\""
+   },
+   {
+    "text": "Sultan is a **funny**, **clever** boy, but he is never still. He looks a lot like his father. He's got the same big eyes and the same big smile. Majed is **tall** and quiet, with **straight** black hair. \"You two don't look like uncle and nephew!\" people often say."
+   },
+   {
+    "text": "They went into the first shop. The thobes were nice, but they were **the most expensive** in the mall. They went into a second shop. The thobes were cheaper, but the **quality** was bad."
+   },
+   {
+    "text": "Then they found a **new shop** on the top floor. It was called *Desert Star*. It was **more modern than** the other shops, and it was bigger and brighter, too. The **shop assistants** were friendly, and the prices were good."
+   },
+   {
+    "text": "A young assistant smiled at Sultan. \"Hello! What size do you need?\""
+   },
+   {
+    "text": "Majed also wanted a **leather** **belt** and some **socks** for himself. \"This **brand** is very good,\" said the assistant. \"It's **better** than the others, and it isn't the most expensive.\""
+   },
+   {
+    "text": "While Majed was talking to the assistant about the **sizes**, Sultan looked around. Then Majed turned round."
+   },
+   {
+    "text": "Sultan wasn't there."
+   },
+   {
+    "text": "\"Sultan?\" Majed looked behind the clothes. He looked in the **changing room**. He looked outside the shop. Sultan wasn't anywhere."
+   },
+   {
+    "text": "Majed's heart was beating fast. He ran to a guard near the shop. \"Please help me! I've lost my nephew!\""
+   },
+   {
+    "text": "\"Don't worry, sir. We'll find him. What does he **look like**?\""
+   },
+   {
+    "text": "\"He's seven years old. He's quite **short**, and he's a bit thin. He's got **dark**, **curly hair** and big brown eyes.\""
+   },
+   {
+    "text": "\"What's he wearing?\""
+   },
+   {
+    "text": "\"A blue **cotton** T-shirt, grey shorts and white **trainers**. Oh, and a red cap.\""
+   },
+   {
+    "text": "The guard spoke into his radio. \"A seven-year-old boy. Short, dark curly hair, blue T-shirt, red cap.\" Then he looked at Majed. \"**What's he like?** Is he **shy**? Sometimes shy children hide.\""
+   },
+   {
+    "text": "\"No, he isn't shy at all!\" said Majed. \"He's very **cheerful** and **sociable**. He talks to everybody. He's **the most** **confident** child in our family!\""
+   },
+   {
+    "text": "For ten minutes, Majed waited. It was the longest ten minutes of his life. Then the radio made a noise."
+   },
+   {
+    "text": "\"We've found him,\" said the guard. \"He's in the window of a shop on the top floor.\""
+   },
+   {
+    "text": "\"In the window?\""
+   },
+   {
+    "text": "Majed ran back to *Desert Star*. A small group of people were standing outside the shop window, and they were laughing. In the window, there were three **models** in Eid clothes. Between them stood Sultan. He was wearing a new white thobe, a small **jacket** and a red cap. He was standing very still, like a model, and smiling."
+   },
+   {
+    "text": "\"Sultan!\" shouted Majed."
+   },
+   {
+    "text": "Sultan jumped down. \"Uncle Majed! Do I look good? The lady said I'm the **best-dressed** boy in Riyadh!\""
+   },
+   {
+    "text": "The young assistant came out. \"I'm so sorry, sir. He asked to try on a thobe, and then he climbed into the window. Everyone loved him. Ten **customers** took photos!\""
+   },
+   {
+    "text": "Majed held Sultan's hand very tightly. He wanted to be angry, but he couldn't. Sultan was too funny."
+   },
+   {
+    "text": "In the end, they bought the white thobe and the jacket. The thobe at *Desert Star* was **as good as** the thobe in the first shop, but it was **much cheaper**. The assistant gave them a ten per cent discount \"for the **star** of the window\"."
+   },
+   {
+    "text": "That night, after Sultan was asleep, Majed wrote a **review** of the shop on the Internet:"
+   },
+   {
+    "text": "*Desert Star, Top Floor – five stars*"
+   },
+   {
+    "text": "*This is the best clothes shop in the new mall. The thobes are better than in the other shops, and they are not as expensive. The cotton is soft and the quality is excellent. The staff are the friendliest in Riyadh. They also sell school **uniforms**, and **customers** can bring back any item in two weeks. They are very kind and helpful, even when your nephew climbs into their window! One small problem: the shop is very busy, so hold your child's hand. I learned that the hard way!*"
+   },
+   {
+    "text": "The next morning, the shop sent a message to Majed. \"Thank you for your review! Please bring Sultan back next Eid. We need a new model!\""
+   }
+  ],
+  "check": [
+   "What does Sultan look like?",
+   "Why was Sultan in the shop window?",
+   "In Majed's review, how is *Desert Star* different from the other shops?"
+  ],
+  "talk": [
+   "Describe a person in your family. What does he look like? What's he like?",
+   "With your partner: Compare two shops or two places in your city. Use more … than, the most …, as … as, not as … as."
+  ],
+  "vocab": [
+   {
+    "word": "look like",
+    "ar": "يبدو / شكله",
+    "meaning": "asks about appearance",
+    "example": "What does he look like?"
+   },
+   {
+    "word": "short",
+    "ar": "قصير",
+    "meaning": "not tall",
+    "example": "He's quite short, and he's a bit thin"
+   },
+   {
+    "word": "dark",
+    "ar": "داكن",
+    "meaning": "almost black",
+    "example": "He's got dark, curly hair and big brown eyes"
+   },
+   {
+    "word": "curly hair",
+    "ar": "شعر مجعّد",
+    "meaning": "hair with a lot of curves",
+    "example": "He's got dark, curly hair and big brown eyes"
+   },
+   {
+    "word": "cotton",
+    "ar": "قطن",
+    "meaning": "a soft material from a plant",
+    "example": "A blue cotton T-shirt, grey shorts and white trainers"
+   },
+   {
+    "word": "trainers",
+    "ar": "حذاء رياضي",
+    "meaning": "shoes for sport",
+    "example": "A blue cotton T-shirt, grey shorts and white trainers"
+   },
+   {
+    "word": "What's he like?",
+    "ar": "كيف شخصيته؟",
+    "meaning": "asks about personality",
+    "example": "What's he like?"
+   },
+   {
+    "word": "shy",
+    "ar": "خجول",
+    "meaning": "nervous with people you don't know",
+    "example": "Is he shy?"
+   },
+   {
+    "word": "cheerful",
+    "ar": "مبتهج",
+    "meaning": "happy and smiling",
+    "example": "He's very cheerful and sociable"
+   },
+   {
+    "word": "sociable",
+    "ar": "اجتماعي",
+    "meaning": "likes being with people",
+    "example": "He's very cheerful and sociable"
+   },
+   {
+    "word": "the most",
+    "ar": "الأكثر",
+    "meaning": "used for superlatives of long adjectives",
+    "example": "He's the most confident child in our family!"
+   },
+   {
+    "word": "jacket",
+    "ar": "سترة / جاكيت",
+    "meaning": "a short coat",
+    "example": "He was wearing a new white thobe, a small jacket and a red cap"
+   },
+   {
+    "word": "as … as",
+    "ar": "بنفس قدر",
+    "meaning": "the same",
+    "example": "The thobe at *Desert Star* was as good as the thobe in the first shop"
+   },
+   {
+    "word": "more … than",
+    "ar": "أكثر … من",
+    "meaning": "used to compare two things",
+    "example": "It was more modern than the other shops"
+   },
+   {
+    "word": "review",
+    "ar": "مراجعة / تقييم",
+    "meaning": "what you write about a product or a shop",
+    "example": "Majed wrote a review of the shop on the Internet"
+   }
+  ],
+  "more": [
+   {
+    "word": "appearance",
+    "meaning": "how someone looks"
+   },
+   {
+    "word": "straight hair",
+    "meaning": "hair with no curves"
+   },
+   {
+    "word": "good-looking",
+    "meaning": "nice to look at"
+   },
+   {
+    "word": "ordinary",
+    "meaning": "normal, not special"
+   },
+   {
+    "word": "annoying",
+    "meaning": "making you a little angry"
+   },
+   {
+    "word": "lazy",
+    "meaning": "not wanting to work"
+   },
+   {
+    "word": "intelligent",
+    "meaning": "clever"
+   },
+   {
+    "word": "personality",
+    "meaning": "what a person is like"
+   },
+   {
+    "word": "jewellery",
+    "meaning": "rings and necklaces"
+   },
+   {
+    "word": "tight",
+    "meaning": "fitting your body very closely"
+   },
+   {
+    "word": "loose",
+    "meaning": "not tight"
+   },
+   {
+    "word": "button",
+    "meaning": "a small round thing that closes a shirt"
+   },
+   {
+    "word": "fashion",
+    "meaning": "the clothes that are popular now"
+   },
+   {
+    "word": "dress",
+    "meaning": "clothing for a woman or girl"
+   },
+   {
+    "word": "suit",
+    "meaning": "a jacket and trousers of the same material"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 13 – About me",
+  "grammar": "What does he look like? / What's he like?, comparatives and superlatives (more … than, the -est, the most …, as … as, not as … as)"
+ },
+ {
+  "week": 14,
+  "title": "The Riyadh Race",
+  "setting": "The Riyadh Marathon",
+  "focus": [
+   "marathon",
+   "enter a race",
+   "start training",
+   "go cycling",
+   "runner",
+   "champion",
+   "be born",
+   "used to",
+   "medal",
+   "quickly",
+   "slowly",
+   "luckily",
+   "unfortunately",
+   "afterwards",
+   "winner"
+  ],
+  "story": [
+   {
+    "text": "A year ago, after his padel accident, Bandar said, \"Maybe one day I'll run the Riyadh **Marathon**.\" Yousef never forgot those words."
+   },
+   {
+    "text": "\"It's next February,\" Yousef said one evening in October. \"Let's **enter a race**. Not the full marathon. There's a ten-kilometre **race** for new runners.\""
+   },
+   {
+    "text": "Bandar looked at his ankle. It was strong again. \"OK,\" he said. \"Let's do it.\""
+   },
+   {
+    "text": "So they **started training**. At first, it was very hard. Yousef ran too **quickly** and got tired after two kilometres. Bandar ran **slowly**, but he couldn't run **uphill**. They were both **extremely** tired after every run."
+   },
+   {
+    "text": "Their old padel coach, Ali, gave them a plan. \"Don't only run. On Mondays, **go cycling**. On Wednesdays, **do yoga** to help your muscles. And on Saturdays, **play** **basketball** or **tennis** for fun. Then run three times a week. Slowly at first. Then faster.\""
+   },
+   {
+    "text": "They followed the plan **exactly**. By December, they could run five kilometres **easily**. By January, they could run eight."
+   },
+   {
+    "text": "Their families were surprised. \"You used to watch football on TV every night,\" said Bandar's wife. \"Now you're out of the house at six in the morning!\" Bandar's son loved it. He made a big sign for the race: GO, DAD, GO! He also asked for some new sports **equipment** for himself: a basketball and a tennis **racket**. \"If you can run ten kilometres, I can **score** ten goals,\" he said."
+   },
+   {
+    "text": "One Saturday, they were running in a park when they met a tall, thin man. He was running very **fast**, but he stopped and smiled at them."
+   },
+   {
+    "text": "\"You run well,\" he said. \"Are you training for the marathon?\""
+   },
+   {
+    "text": "\"Yes, the ten-kilometre race,\" said Yousef. \"And you?\""
+   },
+   {
+    "text": "\"The full marathon. My name is Daniel. I'm a **runner** from Kenya.\""
+   },
+   {
+    "text": "Daniel told them his story. \"I **was born** in a small village in Kenya. In my country, **athletics** is very popular. When I was a boy, I **used to** run ten kilometres to school every morning and ten kilometres home. I didn't have shoes! I **started training** seriously when I was fifteen. **Since then**, I've won a lot of races. I've won two gold **medals**, and last year I was the national **champion**.\""
+   },
+   {
+    "text": "\"Wow! And you're running in Riyadh?\" said Bandar."
+   },
+   {
+    "text": "\"Yes. **These days**, runners come to Riyadh from all over the world. It's a great race.\""
+   },
+   {
+    "text": "Before he left, Daniel gave them some advice. \"Don't start too quickly. Run at your own **speed**. And smile! A happy runner is a fast runner.\""
+   },
+   {
+    "text": "The race was on a cool, bright morning in February. There were thousands of people at the start: **professional** runners, families, old men and young students. There were **para-athletes**, too. Everyone was excited."
+   },
+   {
+    "text": "\"Remember,\" said Bandar. \"It isn't a **competition** between us. We **compete** with the clock, not with each other.\""
+   },
+   {
+    "text": "\"Of course,\" said Yousef. But he was jumping up and down, and he was looking at the runners in front of him."
+   },
+   {
+    "text": "The race started. **Unfortunately**, Yousef forgot Daniel's advice. He was excited, so he ran very quickly. After three kilometres, he was in front of Bandar. After five kilometres, he was very tired. After seven kilometres, he was walking."
+   },
+   {
+    "text": "Bandar ran slowly and **carefully** the whole time. He passed a lot of people. At eight kilometres, he saw Yousef walking."
+   },
+   {
+    "text": "\"Yousef! Come on! Run with me!\""
+   },
+   {
+    "text": "\"I can't. I'm too tired.\""
+   },
+   {
+    "text": "\"Yes, you can. Slowly! Remember Daniel. Smile!\""
+   },
+   {
+    "text": "Yousef laughed, and he started running again. **Luckily**, Bandar stayed with him. They ran the last two kilometres side by side, slowly, but they didn't stop."
+   },
+   {
+    "text": "When they crossed the finish line, the crowd **cheered**. They weren't the **winners**. They finished in one hour and five minutes. But it was the best time of their lives."
+   },
+   {
+    "text": "A young girl put a **medal** round each of their necks. It was made of metal, not gold, but they were very happy."
+   },
+   {
+    "text": "**Afterwards**, they saw Daniel. He was wearing a different medal: a gold one. He was the winner of the full marathon!"
+   },
+   {
+    "text": "\"Congratulations!\" said Bandar."
+   },
+   {
+    "text": "\"Congratulations to you, too!\" said Daniel. \"Did you smile?\""
+   },
+   {
+    "text": "\"Yousef didn't smile at seven kilometres,\" laughed Bandar."
+   },
+   {
+    "text": "That evening, Yousef and Bandar watched the race on TV. Their medals were on the table."
+   },
+   {
+    "text": "\"A year ago, you were sitting on the sofa with a bad ankle,\" said Yousef. \"Now you're a runner!\""
+   },
+   {
+    "text": "\"What are we doing next year?\" asked Bandar."
+   },
+   {
+    "text": "Yousef smiled. \"Twenty kilometres?\""
+   },
+   {
+    "text": "Bandar threw his water bottle at him."
+   }
+  ],
+  "check": [
+   "What did Ali tell them to do on Mondays and Wednesdays?",
+   "What did Daniel use to do when he was a boy?",
+   "Why was Yousef walking after seven kilometres?"
+  ],
+  "talk": [
+   "Which sports do you play, do or go? How often?",
+   "With your partner: Tell your partner about a time you did something difficult. How did you feel afterwards?"
+  ],
+  "vocab": [
+   {
+    "word": "marathon",
+    "ar": "ماراثون",
+    "meaning": "a very long running race (42 km)",
+    "example": "Maybe one day I'll run the Riyadh Marathon"
+   },
+   {
+    "word": "enter a race",
+    "ar": "يشارك في سباق",
+    "meaning": "put your name in a race",
+    "example": "Let's enter a race"
+   },
+   {
+    "word": "start training",
+    "ar": "يبدأ التدريب",
+    "meaning": "begin to practise for a sport",
+    "example": "So they started training"
+   },
+   {
+    "word": "quickly",
+    "ar": "بسرعة",
+    "meaning": "fast",
+    "example": "Yousef ran too quickly and got tired after two kilometres"
+   },
+   {
+    "word": "slowly",
+    "ar": "ببطء",
+    "meaning": "not fast",
+    "example": "Bandar ran slowly, but he couldn't run uphill"
+   },
+   {
+    "word": "go cycling",
+    "ar": "يركب الدراجة",
+    "meaning": "ride a bike for sport",
+    "example": "On Mondays, go cycling"
+   },
+   {
+    "word": "runner",
+    "ar": "عدّاء",
+    "meaning": "a person who runs in races",
+    "example": "I'm a runner from Kenya"
+   },
+   {
+    "word": "be born",
+    "ar": "يولد",
+    "meaning": "start your life",
+    "example": "I was born in a small village in Kenya"
+   },
+   {
+    "word": "used to",
+    "ar": "اعتاد أن",
+    "meaning": "did often in the past, but not now",
+    "example": "I used to run ten kilometres to school every morning and ten kilometres home"
+   },
+   {
+    "word": "medal",
+    "ar": "ميدالية",
+    "meaning": "a small metal prize for winning",
+    "example": "I've won two gold medals, and last year I was the national champion"
+   },
+   {
+    "word": "champion",
+    "ar": "بطل",
+    "meaning": "the best person in a competition",
+    "example": "I've won two gold medals, and last year I was the national champion"
+   },
+   {
+    "word": "unfortunately",
+    "ar": "لسوء الحظ",
+    "meaning": "sadly",
+    "example": "Unfortunately, Yousef forgot Daniel's advice"
+   },
+   {
+    "word": "luckily",
+    "ar": "لحسن الحظ",
+    "meaning": "it was good that",
+    "example": "Luckily, Bandar stayed with him"
+   },
+   {
+    "word": "winner",
+    "ar": "الفائز",
+    "meaning": "the person who wins",
+    "example": "They weren't the winners"
+   },
+   {
+    "word": "afterwards",
+    "ar": "بعد ذلك",
+    "meaning": "later, after something",
+    "example": "Afterwards, they saw Daniel"
+   }
+  ],
+  "more": [
+   {
+    "word": "athletics",
+    "meaning": "running, jumping and throwing sports"
+   },
+   {
+    "word": "cricket",
+    "meaning": "a ball game with a bat, popular in Pakistan and India"
+   },
+   {
+    "word": "golf",
+    "meaning": "a game where you hit a small ball into holes"
+   },
+   {
+    "word": "Olympic Games",
+    "meaning": "the biggest sports competition in the world"
+   },
+   {
+    "word": "long-distance",
+    "meaning": "over a long way"
+   },
+   {
+    "word": "final",
+    "meaning": "the last game in a competition"
+   },
+   {
+    "word": "speed",
+    "meaning": "how fast something moves"
+   },
+   {
+    "word": "do gymnastics",
+    "meaning": "do exercises like jumping and turning"
+   },
+   {
+    "word": "go horse riding",
+    "meaning": "ride a horse for sport"
+   },
+   {
+    "word": "go surfing",
+    "meaning": "ride on waves on a board"
+   },
+   {
+    "word": "clearly",
+    "meaning": "in a way that is easy to see or hear"
+   },
+   {
+    "word": "badly",
+    "meaning": "not well"
+   },
+   {
+    "word": "surprisingly",
+    "meaning": "in a way that you didn't expect"
+   },
+   {
+    "word": "since then",
+    "meaning": "from that time until now"
+   },
+   {
+    "word": "fortunately",
+    "meaning": "luckily"
+   }
+  ],
+  "level": "a2",
+  "unit": "Unit 14 – Play it, watch it, love it",
+  "grammar": "do / play / go + sport, adverbs of manner and time, tenses review (past simple, present perfect, present continuous)"
+ },
+ {
+  "week": 15,
+  "title": "Spring in the Desert",
+  "setting": "Spring camping in the desert",
+  "focus": [
+   "ourselves",
+   "themselves",
+   "whose",
+   "either",
+   "according to",
+   "ancient",
+   "alive",
+   "insect",
+   "spider",
+   "frog",
+   "plant",
+   "secret",
+   "surprise",
+   "present",
+   "smile"
+  ],
+  "story": [
+   {
+    "text": "After the winter rains, the desert near Riyadh turns green. There is grass everywhere, and there are thousands of small yellow and purple flowers. Every spring, families go out to enjoy it."
+   },
+   {
+    "text": "This year, Omar had an idea. He sent a message to all his friends. \"Let's go camping together this weekend! A big trip for all of us. I'll be the **leader**!\""
+   },
+   {
+    "text": "Everyone said yes."
+   },
+   {
+    "text": "On Thursday afternoon, the cars met at a petrol station outside the city. There was Omar, of course. Then Saad came with Majed, his family and Grandma. Hamad and Turki came together. Fahad and Sami came from the office. Yousef and Bandar came in Yousef's big car. Khalid the nurse came, too, with a box of medicines. Mr Adel came last, with a big bag of dates. And Nasser and Imran flew from Jeddah **themselves** to join them!"
+   },
+   {
+    "text": "\"OK, everyone,\" said Omar. \"Follow my car. Don't get lost!\""
+   },
+   {
+    "text": "They drove for an hour. Then, **according to** Omar's phone, they had to leave the road and drive on the sand. Unfortunately, Fahad's car got stuck in a **hole**. The back **wheels** turned and turned, but the car didn't move."
+   },
+   {
+    "text": "\"Don't worry,\" said Omar. He took some **tools** out of his car and gave **instructions**. \"Turki, you're the engineer. Hold this. Everyone else, push!\""
+   },
+   {
+    "text": "Ten minutes later, the car was free, and everyone was covered in sand. They all laughed. \"We did it **ourselves**!\" said Turki."
+   },
+   {
+    "text": "They found a perfect place near some **ancient** rocks. On one of the rocks, there were old pictures of camels and people."
+   },
+   {
+    "text": "\"These pictures are thousands of years old,\" said Mr Adel. \"According to **experts**, people lived here when this desert was green all year.\""
+   },
+   {
+    "text": "\"**Wow**,\" said Sultan, Majed's nephew. \"Were there **monkeys**?\""
+   },
+   {
+    "text": "\"I don't think so,\" laughed Mr Adel."
+   },
+   {
+    "text": "They put up the tents. Nasser and Imran cooked dinner for **everyone** on a big fire. Yes, Nasser cooked, too! The chicken and rice were delicious."
+   },
+   {
+    "text": "After dinner, Fahad went to his tent. A moment later, he ran out shouting. \"A **spider**! There's a huge spider in my shoe!\""
+   },
+   {
+    "text": "Sultan looked into the shoe. \"It's not a spider. It's only a small **insect**. And it's **alive**!\" He carried it to a **plant** and put it down carefully."
+   },
+   {
+    "text": "\"Fahad, **whose** shoe is that?\" asked Sami. \"It's mine,\" said Fahad. \"And it's not going back on my foot tonight!\""
+   },
+   {
+    "text": "Later, Sultan found a small green **frog** near a pool of rain water. \"Can I take it home? It can be my **pet**!\""
+   },
+   {
+    "text": "\"No,\" said Grandma with a **smile**. \"It lives here. It's happier here.\""
+   },
+   {
+    "text": "When it was dark, they sat round the fire and drank tea. The sky was full of stars."
+   },
+   {
+    "text": "\"Let's tell stories,\" said Omar. \"What was the best thing that happened to you this year? **Either** something funny **or** something important.\""
+   },
+   {
+    "text": "Saad started. \"A year ago, I spent my days on video games. Now I'm a receptionist at a hotel, and last month I became the manager's assistant!\" Everyone clapped."
+   },
+   {
+    "text": "Then Bandar spoke. \"I fell over at padel and hurt my ankle. Then Yousef and I ran ten kilometres in the Riyadh Marathon. Look, here are our medals!\""
+   },
+   {
+    "text": "Hamad told them about the talent night and his first salary. Turki told them about the snow in Toronto and the missing cup. Nasser told them about his cooking course. Fahad told them how he got lost in Al-Balad, and Majed told them about Sultan in the shop window. Everyone laughed until they cried."
+   },
+   {
+    "text": "Then Grandma said, \"Now I have a **secret**.\""
+   },
+   {
+    "text": "Everyone was quiet."
+   },
+   {
+    "text": "She took out her tablet. \"A year ago, I couldn't use this. Now I can make video calls, and I can take photos. And I've made something for you all.\""
+   },
+   {
+    "text": "She turned the tablet round. On the screen was a video of photos from the whole year: Saad at the hotel, Hamad on stage, Turki at the airport, Bandar with his medal, and Majed and Saad playing football together."
+   },
+   {
+    "text": "\"It's a **present**,\" said Grandma. \"A **surprise** for all of you. Because this was a very good year.\""
+   },
+   {
+    "text": "Nobody said anything for a moment. Then Majed put his arm round her. \"Grandma, you're the best.\""
+   },
+   {
+    "text": "Mr Adel looked round the fire at all the happy faces. \"A year ago, some of you were my students,\" he said. \"You could say 'Hello' and 'My name is …'. Now you can tell stories in English. I'm very pleased with all of you.\""
+   },
+   {
+    "text": "\"What are we going to do next year?\" asked Sultan."
+   },
+   {
+    "text": "Omar **smiled**. \"The same thing. All of us, here, under the stars. **Shall** we?\""
+   },
+   {
+    "text": "\"Yes!\" said everyone."
+   },
+   {
+    "text": "The fire was getting smaller. One by one, the friends went to their tents. Grandma was the last. She looked up at the stars and smiled. \"Next spring,\" she said to **herself**. \"**Insha'Allah**.\""
+   }
+  ],
+  "check": [
+   "What happened to Fahad's car? How did they fix the problem?",
+   "What did Fahad find in his shoe? Was it really a spider?",
+   "What was Grandma's secret?"
+  ],
+  "talk": [
+   "What was the best thing that happened to you this year?",
+   "With your partner: Look back at the stories from Weeks 1–14. Which story did you like the most? Why?"
+  ],
+  "vocab": [
+   {
+    "word": "themselves",
+    "ar": "أنفسهم",
+    "meaning": "they and no one else",
+    "example": "And Nasser and Imran flew from Jeddah themselves to join them!"
+   },
+   {
+    "word": "according to",
+    "ar": "وفقاً لـ",
+    "meaning": "as said by someone or something",
+    "example": "according to Omar's phone, they had to leave the road and drive on the sand"
+   },
+   {
+    "word": "ourselves",
+    "ar": "أنفسنا",
+    "meaning": "we and no one else",
+    "example": "We did it ourselves!"
+   },
+   {
+    "word": "ancient",
+    "ar": "قديم جداً",
+    "meaning": "very, very old",
+    "example": "They found a perfect place near some ancient rocks"
+   },
+   {
+    "word": "spider",
+    "ar": "عنكبوت",
+    "meaning": "a small animal with eight legs",
+    "example": "There's a huge spider in my shoe!"
+   },
+   {
+    "word": "insect",
+    "ar": "حشرة",
+    "meaning": "a small animal with six legs",
+    "example": "It's only a small insect"
+   },
+   {
+    "word": "alive",
+    "ar": "حيّ",
+    "meaning": "not dead",
+    "example": "And it's alive!"
+   },
+   {
+    "word": "plant",
+    "ar": "نبتة",
+    "meaning": "a living thing that grows in the ground",
+    "example": "He carried it to a plant and put it down carefully"
+   },
+   {
+    "word": "whose",
+    "ar": "لمن",
+    "meaning": "asks who something belongs to",
+    "example": "Fahad, whose shoe is that?"
+   },
+   {
+    "word": "frog",
+    "ar": "ضفدع",
+    "meaning": "a small green animal that lives near water",
+    "example": "Later, Sultan found a small green frog near a pool of rain water"
+   },
+   {
+    "word": "smile",
+    "ar": "ابتسامة",
+    "meaning": "a happy look on your face",
+    "example": "No,\" said Grandma with a smile"
+   },
+   {
+    "word": "either … or",
+    "ar": "إمّا … أو",
+    "meaning": "one or the other",
+    "example": "Either something funny or something important"
+   },
+   {
+    "word": "secret",
+    "ar": "سرّ",
+    "meaning": "something you don't tell other people",
+    "example": "Now I have a secret"
+   },
+   {
+    "word": "present",
+    "ar": "هدية",
+    "meaning": "a gift",
+    "example": "It's a present"
+   },
+   {
+    "word": "surprise",
+    "ar": "مفاجأة",
+    "meaning": "something you don't expect",
+    "example": "A surprise for all of you"
+   }
+  ],
+  "more": [
+   {
+    "word": "herself",
+    "meaning": "she and no one else"
+   },
+   {
+    "word": "neither",
+    "meaning": "not one and not the other"
+   },
+   {
+    "word": "attention",
+    "meaning": "listening and looking carefully"
+   },
+   {
+    "word": "board",
+    "meaning": "a flat piece of wood"
+   },
+   {
+    "word": "field",
+    "meaning": "an area of land with grass"
+   },
+   {
+    "word": "law",
+    "meaning": "a rule made by the government"
+   },
+   {
+    "word": "sense",
+    "meaning": "one of sight, hearing, smell, taste and touch"
+   },
+   {
+    "word": "bear",
+    "meaning": "a large wild animal with thick hair"
+   },
+   {
+    "word": "farm",
+    "meaning": "land where people grow food and keep animals"
+   },
+   {
+    "word": "rest",
+    "meaning": "a time when you relax or sleep"
+   },
+   {
+    "word": "broken",
+    "meaning": "not working"
+   },
+   {
+    "word": "crazy",
+    "meaning": "very strange or silly"
+   },
+   {
+    "word": "exist",
+    "meaning": "be real"
+   },
+   {
+    "word": "focus",
+    "meaning": "give all your attention to something"
+   },
+   {
+    "word": "pronounce",
+    "meaning": "say a word in the right way"
+   }
+  ],
+  "level": "a2",
+  "unit": "Course review – the rest of the A2 words",
+  "grammar": "all A2 tenses: present simple and continuous, past simple and continuous, present perfect, will, going to, the passive"
+ }
+]

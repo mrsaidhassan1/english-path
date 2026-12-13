@@ -13,6 +13,10 @@ export interface Reader {
   talk: string[];
   vocab: { word: string; ar: string; meaning: string; example: string }[];
   more: { word: string; meaning: string }[];
+  /** A2 readers only: the level, the Open World unit and the grammar of the week. */
+  level?: 'a2';
+  unit?: string;
+  grammar?: string;
 }
 export const READERS = data as Reader[];
 
