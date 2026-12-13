@@ -3,7 +3,7 @@ import { onlineEnabled, teacherSignOut } from '../lib/online';
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Home, Route, BookOpen, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare, PenLine,
+  Home, Route, BookOpen, BookOpenText, Layers, Mic, Dumbbell, RefreshCcw, ClipboardCheck, BarChart3, LayoutDashboard, Presentation, MoreHorizontal, LogOut, Languages, X, BookText, LibraryBig, MessagesSquare, PenLine,
 } from 'lucide-react';
 import { useSyncState } from '../hooks/useOnlineSync';
 import { Cloud, CloudOff, RefreshCw, UserRound } from 'lucide-react';
@@ -34,10 +34,16 @@ export const NAV = [
 
 type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?: boolean; teacher?: boolean; key?: string };
 
+// A2 has one extra page: A2 Stories (the 15 A2 Graded Readers), between Reading and Writing.
+const A2_STORIES: NavEntry = { to: '/a2/stories', key: '/a2/stories', label: 'A2 Stories', ar: 'قصص A2', icon: BookOpenText };
+
 /** The menu for the chosen level: in A2 every learning page opens its A2 version. */
 function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
   if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
-  return items.map((n) => ({ ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end }));
+  return items.flatMap((n) => {
+    const a2 = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end };
+    return n.to === '/reading' ? [a2, A2_STORIES] : [a2];
+  });
 }
 
 function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
@@ -77,6 +83,8 @@ export function Layout({ children }: { children: ReactNode }) {
     if (c === 'A2') {
       const from = Object.keys(A2_PATHS).find((k) => loc.pathname.startsWith(k));
       if (from) nav(A2_PATHS[from]);
+    } else if (loc.pathname.startsWith('/a2/stories')) {
+      nav('/reading'); // the A1 Reading page is the A1 stories
     } else if (loc.pathname.startsWith('/a2')) {
       const back = Object.entries(A2_PATHS).find(([, a2]) => a2 !== '/a2' && loc.pathname.startsWith(a2));
       nav(back ? back[0] : '/lessons');

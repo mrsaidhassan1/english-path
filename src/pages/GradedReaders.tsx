@@ -1,9 +1,10 @@
-// A1 Graded Readers (Weeks 1-15): one short story per week, shown on the Reading page (/reading?week=N).
-// Data: src/data/generated/graded-readers.json, made by scripts/import_graded_readers.py (student version: no teacher notes).
+// Graded Readers (Weeks 1-15): one short story per week, shown on the Reading page (/reading?week=N).
+// A1: src/data/generated/graded-readers.json; A2 (on /a2/stories?week=N): src/data/a2/readers.ts.
+// Both are made by scripts/import_graded_readers.py (student version: no teacher notes).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Check, Pause, Play, RotateCcw, Turtle } from 'lucide-react';
-import { readerActivities } from '../data/readerActivities';
+import { A1_READER_SET, readerActivities, type ReaderSet } from '../data/readerActivities';
 import { ActivityView, type ActivityResult } from '../components/activities/ActivityView';
 import { recordAnswer, recordLesson } from '../lib/learner';
 import { DEFAULT_NARRATOR, NARRATORS, READERS, readerLine, type Reader } from '../data/narrators';
@@ -26,28 +27,38 @@ function savedNarrator() {
   }
 }
 
-export default function GradedReaders() {
+interface Props {
+  /** The stories to show (default: the A1 readers). */
+  readers?: Reader[];
+  /** Their activity ids, level and questions (default: A1). */
+  set?: ReaderSet;
+  /** The heading above the list of stories. */
+  label?: string;
+}
+
+export default function GradedReaders({ readers = READERS, set = A1_READER_SET, label = 'A1 Graded Readers · Stories 1–15' }: Props) {
   const [params, setParams] = useSearchParams();
   const week = Number(params.get('week'));
-  const reader = READERS.find((r) => r.week === week);
+  const reader = readers.find((r) => r.week === week);
   const open = (w: number | null) => {
     stopSpeaking();
     setParams(w ? { week: String(w) } : {});
   };
-  return reader ? <ReaderView reader={reader} open={open} /> : <ReaderList open={open} />;
+  return reader ? <ReaderView reader={reader} readers={readers} set={set} open={open} /> : <ReaderList readers={readers} label={label} open={open} />;
 }
 
-function ReaderList({ open }: { open: (w: number) => void }) {
+function ReaderList({ readers, label, open }: { readers: Reader[]; label: string; open: (w: number) => void }) {
   return (
     <div>
-      <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-navy"><BookOpen size={22} /> A1 Graded Readers · Stories 1–15</h2>
+      <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-navy"><BookOpen size={22} /> {label}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {READERS.map((r) => (
+        {readers.map((r) => (
           <button key={r.week} type="button" onClick={() => open(r.week)} className="text-left">
             <Card className="h-full transition hover:-translate-y-0.5 hover:border-coral">
               <Pill tone="coral">Story {r.week}</Pill>
               <h3 className="mt-3 text-xl font-bold text-navy">{r.title}</h3>
               <p className="mt-1 text-navy-500">{r.setting}</p>
+              {r.unit && <p className="mt-1 text-sm font-semibold text-sky-900">Open World: {r.unit}</p>}
               <p className="mt-3 text-sm font-semibold text-navy-400">{r.vocab.length} key words · 4 activities</p>
             </Card>
           </button>
@@ -57,7 +68,7 @@ function ReaderList({ open }: { open: (w: number) => void }) {
   );
 }
 
-function ReaderView({ reader: r, open }: { reader: Reader; open: (w: number | null) => void }) {
+function ReaderView({ reader: r, readers, set, open }: { reader: Reader; readers: Reader[]; set: ReaderSet; open: (w: number | null) => void }) {
   const { data: app } = useApp();
   const [line, setLine] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -82,8 +93,8 @@ function ReaderView({ reader: r, open }: { reader: Reader; open: (w: number | nu
     setNarrator(id);
     try { localStorage.setItem(NARRATOR_KEY, id); } catch { /* private mode: keep it for this visit */ }
   };
-  const prev = READERS.find((x) => x.week === r.week - 1);
-  const next = READERS.find((x) => x.week === r.week + 1);
+  const prev = readers.find((x) => x.week === r.week - 1);
+  const next = readers.find((x) => x.week === r.week + 1);
 
   return (
     <article ref={top} className="scroll-mt-24">
@@ -92,11 +103,13 @@ function ReaderView({ reader: r, open }: { reader: Reader; open: (w: number | nu
         <Pill tone="coral">Story {r.week}</Pill>
         <h2 className="mt-2 text-2xl font-bold text-navy sm:text-3xl">{r.title}</h2>
         <p className="text-navy-500">📍 {r.setting}</p>
+        {r.unit && <p className="mt-1 font-semibold text-sky-900">Open World: {r.unit}</p>}
       </header>
 
       <Card className="mb-4">
         <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-coral-700">Vocabulary focus</h3>
         <div className="flex flex-wrap gap-2">{r.focus.map((f) => <Pill key={f} tone="navy">{f}</Pill>)}</div>
+        {r.grammar && <p className="mt-3 text-navy-600"><b className="text-navy">Grammar:</b> {r.grammar}</p>}
       </Card>
 
       <Card as="section" className="mb-4 border-l-8 border-l-coral bg-slate-50">
@@ -160,7 +173,7 @@ function ReaderView({ reader: r, open }: { reader: Reader; open: (w: number | nu
         </div>
       </Card>
 
-      <Practice key={r.week} reader={r} />
+      <Practice key={r.week} reader={r} set={set} />
 
       <Card as="section" className="mb-6">
         <h3 className="mb-3 text-xl font-bold text-navy">More words from this story</h3>
@@ -184,9 +197,9 @@ function ReaderView({ reader: r, open }: { reader: Reader; open: (w: number | nu
 const STEP_LABEL: Record<string, string> = { check: 'Questions', match: 'Match', gap: 'Fill the gap', talk: 'Talk' };
 
 /** The interactive practice after the story: questions, matching, gap-fill and speaking, one at a time. */
-function Practice({ reader }: { reader: Reader }) {
+function Practice({ reader, set }: { reader: Reader; set: ReaderSet }) {
   const { me, updateStudent } = useApp();
-  const acts = useMemo(() => readerActivities(reader), [reader]);
+  const acts = useMemo(() => readerActivities(reader, set), [reader, set]);
   const [step, setStep] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [results, setResults] = useState<Record<string, ActivityResult>>({});

@@ -4,14 +4,18 @@
 //
 // What is recorded: the listening exam scripts (each person in their own voice; the Conversations page plays
 // the same lines), the Grammar Spot examples, the examiner's Speaking
-// questions, the useful-language frames, and the lesson words with their examples. Words the A1 course
-// already recorded are not recorded again (the player finds them by their text).
+// questions, the useful-language frames, the lesson words with their examples, and the A2 Graded Readers (every
+// story read by each narrator, plus the words and practice of each story). Words the A1 course already recorded
+// are not recorded again (the player finds them by their text).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { A2_PARTS, A2_UNITS, a2Extras } from '../src/data/a2';
 import { audioKey } from '../src/lib/audioKey';
+import { NARRATORS, readerLine } from '../src/data/narrators';
+import { A2_READERS, a2ReaderActivities } from '../src/data/a2/readers';
+import { filledSentence } from '../src/lib/speech';
 import type { KetLine } from '../src/types';
 
-interface Req { key: string; text: string; speaker: string; group: string; kind: 'dialogue' | 'model' | 'teacher' | 'word' | 'example'; voice?: string; bundle: string }
+interface Req { key: string; text: string; speaker: string; group: string; kind: 'dialogue' | 'model' | 'teacher' | 'word' | 'example' | 'reading'; voice?: string; bundle: string }
 const reqs = new Map<string, Req>();
 const a1 = JSON.parse(readFileSync('src/data/generated/audio-manifest.json', 'utf-8')) as Record<string, string>;
 const a1Text = new Set(Object.keys(a1).map((k) => k.slice(k.indexOf('|') + 1)));
@@ -65,6 +69,28 @@ for (const u of A2_UNITS) for (const l of u.lessons) {
   for (const w of l.words) {
     add(w.word.replace(/…/g, ''), '', 'word', b);
     if (w.example) add(w.example, '', 'example', b);
+  }
+}
+
+// A2 Graded Readers (A2 Reading page): every story read by each narrator, one bundle file per story per narrator,
+// with the speaker's name first, as on the page ("Mr Adel: Good morning!").
+for (const n of NARRATORS) {
+  for (const r of A2_READERS) {
+    const b = `a2rd-${n.id}-w${String(r.week).padStart(2, '0')}`;
+    for (const l of r.story) add(readerLine(l), n.speaker, 'reading', b, n.voice);
+  }
+}
+// The words of each story, their examples, and what the practice reads aloud (right answers, finished gap sentences).
+for (const r of A2_READERS) {
+  const b = `a2rq-w${String(r.week).padStart(2, '0')}`;
+  for (const v of r.vocab) { add(v.word.replace(/…/g, ''), '', 'word', b); add(v.example, '', 'example', b); }
+  for (const a of a2ReaderActivities(r)) {
+    if (a.kind === 'mcq') for (const it of a.items) {
+      const ans = it.options[it.answer];
+      if (!/^(true|false|yes|no)$/i.test(ans.trim())) add(it.q.includes('___') ? filledSentence(it.q, ans) : ans, '', 'example', b);
+    }
+    if (a.kind === 'gap') for (const it of a.items) add(filledSentence(it.text, it.answer), '', 'example', b);
+    if (a.kind === 'match') for (const [w] of a.pairs) add(w.replace(/…/g, ''), '', 'word', b);
   }
 }
 

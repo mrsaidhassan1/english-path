@@ -208,6 +208,16 @@ export function Speak({ activity, onDone }: ActivityProps<'speak'>) {
   const [conf, setConf] = useState<number | null>(null);
   return (
     <Shell activity={activity}>
+      {(t.picture || t.pdf) && (
+        <div className="mb-5 rounded-3xl border-2 border-navy-100 p-5">
+          {t.picture && <img src={t.picture.src} alt={t.picture.alt} className="mx-auto w-full max-w-3xl rounded-2xl" />}
+          {t.pdf && (
+            <p className="mt-3 text-center">
+              <a href={t.pdf} target="_blank" rel="noreferrer" className="font-bold text-navy underline">Open the exam paper (PDF)</a>
+            </p>
+          )}
+        </div>
+      )}
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="rounded-3xl border-2 border-navy-100 p-5">
           <h3 className="mb-2 text-xl font-bold text-navy">Say these things:</h3>
