@@ -5,6 +5,7 @@
 // and every part is its own small lesson (id a2-u{unit}-d{lesson}-{part}), so A1 progress is never touched.
 import raw from '../generated/a2-content.json';
 import ketRaw from '../generated/a2-grammar-ket.json';
+import { KET_SPEAKING } from './ketSpeaking';
 import type { A2Word, Activity, KetLine, KetListeningPart, Lesson, Skill, Tags } from '../../types';
 
 // ------------------------------------------------------------------ raw data (see scripts/import_a2.py)
@@ -129,7 +130,16 @@ function buildLesson(u: RawUnit, l: RawLesson): A2Lesson {
   lp(5, 'Matching', { type: 'match', title: 'Part 5 · Matching', instructions: `${li.p5.intro} Choose the right answer for each person. There are extra answers.`, audio: lines(li.p5.lines),
     left: li.p5.left, options: li.p5.options, example: { name: li.p5.example[0], answer: li.p5.example[1] },
     items: li.p5.items.map((x, k) => ({ num: k + 21, name: x.name, answer: x.ans })) }, li.p5.items.length);
-  // Speaking
+  // Speaking: the A2 KET Speaking Exam where the lesson has one; Part 1 and Part 2 where it does not yet.
+  const exam = KET_SPEAKING[base];
+  if (exam) {
+    parts.push(part(u.n, l, `${base}-speak-ket`, 'speaking', 'KET Exam', exam.title,
+      { kind: 'speak', id: `${base}-speak-ket-a`, title: `A2 KET Speaking Exam · ${exam.title}`, prompt: 'Warm up with the questions. Then look at the picture card and talk with your partner.', promptAr: 'ابدأ بأسئلة التهيئة، ثم انظر إلى بطاقة الصور وتحدث مع زميلك.',
+        task: { title: exam.title, steps: [...exam.warm, `Talk with your partner about the pictures of ${exam.theme}. Which do you like best? Why?`],
+          picture: { src: exam.picture, alt: `Picture card: ${exam.theme}` }, pdf: exam.pdf,
+          usefulLanguage: [...exam.say.map((x) => [x, ''] as [string, string]), ['I think …', 'أعتقد …'], ['I prefer … because …', 'أفضّل … لأن …'], ['Me too. / I agree.', 'وأنا كذلك. / أوافق.'], ['What about you?', 'ماذا عنك؟']] }, tags: t('speaking') }));
+    return { id: base, unit: u.n, n: l.n, title: l.title, topic: l.topic === l.title ? '' : l.topic, vocabTitle: l.vocabTitle, words: l.words, parts };
+  }
   parts.push(part(u.n, l, `${base}-speak-p1`, 'speaking', 'Part 1', 'Interview questions',
     { kind: 'speak', id: `${base}-speak-p1-a`, title: 'Speaking Part 1 · Interview', prompt: 'The examiner asks you these questions. Answer in full sentences and add one more idea.', promptAr: 'أجب عن الأسئلة بجمل كاملة وأضف فكرة إضافية.',
       task: { title: 'Interview questions', steps: s.p1, examiner: A2_EXAMINER, usefulLanguage: s.frames.map((f) => [f, ''] as [string, string]) }, tags: t('speaking') }, s.p1.length));
