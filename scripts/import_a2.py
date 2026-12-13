@@ -442,7 +442,10 @@ def listening_week1():
         t = pdf_text(base / f"Week_1_Lesson_{n}_A2_Listening_Exam_Teacher_Version.pdf")
         lines = [x.strip() for x in t.splitlines() if x.strip()]
         key = listening_key(base / f"Week_1_Lesson_{n}_A2_Listening_Exam_Teacher_Version.pdf")
-        script = (base / "OpenVox Scripts" / f"W1_L{n}_A2_Listening_Exam_OpenVox_Script.txt").read_text(encoding="utf-8").splitlines()
+        sp = base / "OpenVox Scripts" / f"W1_L{n}_A2_Listening_Exam_OpenVox_Script.txt"
+        if not sp.exists():  # Lesson 4 was rewritten on 9 Dec 2026 (new PDFs + W1_L4_..._NEW_OpenVox_Script.txt)
+            sp = base / "OpenVox Scripts" / f"W1_L{n}_A2_Listening_Exam_NEW_OpenVox_Script.txt"
+        script = sp.read_text(encoding="utf-8").splitlines()
         sc = []
         for s in script:
             m = re.match(r"^\[(\w+)\]:\s*(.*?)\s*(?:<[\d.]+s>)?$", s.strip())

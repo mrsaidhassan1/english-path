@@ -3866,33 +3866,33 @@
       }
      },
      "listening": {
-      "theme": "How Otien? — Adverbs of Frequency",
+      "theme": "How Often? — Adverbs of Frequency",
       "ex": {
-       "q": "How otien does Ali play football?",
+       "q": "How often does Tariq go swimming?",
        "opts": [
-        "twice a week",
-        "once a week",
-        "every day"
+        "every day",
+        "once a month",
+        "twice a week"
        ],
        "lines": [
         [
          "Woman",
          "F",
-         "Do you play football every day, Ali?"
+         "Do you go swimming every week, Tariq?"
         ],
         [
-         "Ali",
+         "Tariq",
          "M",
-         "No, I play twice a week."
+         "No, I go once a month, usually on Sunday."
         ]
        ]
       },
       "p1": [
        {
-        "q": "How otien does Sami go to the gym?",
+        "q": "How often does Hala go to the library?",
         "opts": [
-         "once a week",
          "twice a week",
+         "three times a week",
          "every day"
         ],
         "ans": 1,
@@ -3900,259 +3900,259 @@
          [
           "Woman",
           "F",
-          "Do you go to the gym every day, Sami?"
+          "Do you go to the library every day, Hala?"
          ],
          [
-          "Sami",
-          "M",
-          "No, I go twice a week, on Sunday and Wednesday."
-         ]
-        ]
-       },
-       {
-        "q": "What does the woman never eat?",
-        "opts": [
-         "fish",
-         "breakfast",
-         "fruit"
-        ],
-        "ans": 1,
-        "lines": [
-         [
-          "Man",
-          "M",
-          "Do you eat breakfast?"
-         ],
-         [
-          "Woman",
+          "Hala",
           "F",
-          "Never! I am not hungry in the morning. But I love fruit, especially mangoes."
+          "No, three times a week. On Monday, Wednesday and Friday."
          ]
         ]
        },
        {
-        "q": "What time does the bus usually come?",
+        "q": "What does the boy usually have for lunch at school?",
         "opts": [
-         "at eight",
-         "at half past eight",
-         "at nine"
-        ],
-        "ans": 1,
-        "lines": [
-         [
-          "Woman",
-          "F",
-          "Is the bus always at eight?"
-         ],
-         [
-          "Man",
-          "M",
-          "It is usually at half past eight. Sometimes it is late."
-         ]
-        ]
-       },
-       {
-        "q": "What does the man hardly ever watch?",
-        "opts": [
-         "TV",
-         "films",
-         "football"
+         "a sandwich",
+         "rice",
+         "soup"
         ],
         "ans": 0,
         "lines": [
          [
           "Woman",
           "F",
-          "Do you watch TV?"
+          "What do you usually have for lunch at school?"
          ],
          [
-          "Man",
+          "Boy",
           "M",
-          "Hardly ever. I often watch films, but I do not like TV."
+          "A sandwich, usually. Sometimes rice. I never have soup."
          ]
         ]
        },
        {
-        "q": "How many times a month does she visit her grandparents?",
+        "q": "What time does the shop open on Fridays?",
         "opts": [
-         "once",
-         "twice",
-         "three times"
+         "at nine",
+         "at ten",
+         "at eleven"
         ],
         "ans": 1,
         "lines": [
          [
           "Man",
           "M",
-          "Do you visit your grandparents?"
+          "What time does the shop open?"
          ],
          [
           "Woman",
           "F",
-          "Yes, twice a month. Once is not enough!"
+          "At nine on most days, but on Friday it opens at ten."
+         ]
+        ]
+       },
+       {
+        "q": "What does Lina hardly ever do?",
+        "opts": [
+         "cook",
+         "wash the dishes",
+         "go shopping"
+        ],
+        "ans": 0,
+        "lines": [
+         [
+          "Man",
+          "M",
+          "Do you cook at home, Lina?"
+         ],
+         [
+          "Lina",
+          "F",
+          "Hardly ever. My mum cooks, but I always wash the dishes."
+         ]
+        ]
+       },
+       {
+        "q": "How often does Dana paint?",
+        "opts": [
+         "once a week",
+         "twice a week",
+         "every weekend"
+        ],
+        "ans": 1,
+        "lines": [
+         [
+          "Man",
+          "M",
+          "How often do you paint, Dana?"
+         ],
+         [
+          "Dana",
+          "F",
+          "Twice a week, on Friday and Sunday. I never paint on Saturday."
          ]
         ]
        }
       ],
       "p2": {
-       "intro": "You will hear a message about a sports club.",
-       "title": "Sports club — notes",
+       "intro": "You will hear a message from a swimming centre.",
+       "title": "Swimming class — notes",
        "rows": [
         {
-         "label": "Club:",
-         "pre": "Riyadh",
-         "post": "Club",
-         "answer": "Falcon"
+         "label": "Level:",
+         "pre": "",
+         "post": "",
+         "answer": "beginners"
         },
         {
          "label": "Days:",
-         "pre": "Sunday and",
+         "pre": "Tuesday and",
          "post": "",
-         "answer": "Tuesday"
+         "answer": "Thursday"
         },
         {
          "label": "Time:",
          "pre": "",
-         "post": "p.m.",
-         "answer": "6.00"
+         "post": "a.m.",
+         "answer": "7"
         },
         {
          "label": "Price:",
          "pre": "",
-         "post": "riyals per month",
-         "answer": "80"
+         "post": "riyals a month",
+         "answer": "60"
         },
         {
-         "label": "Coach:",
-         "pre": "Mr",
+         "label": "Teacher:",
+         "pre": "Ms",
          "post": "",
-         "answer": "Hamdan"
+         "answer": "Rania"
         }
        ],
        "lines": [
         [
-         "Man",
-         "M",
-         "Hello, this is the Riyadh Falcon Club. That is F-A-L-C-O-N. We train twice a week, on Sunday and Monday … no, sorry, on Sunday and Tuesday. Training is at six o'clock in the evening. The price is eighty riyals per month. Our coach is Mr Hamdan. That is H-A-M-D-A-N. Welcome to the club!"
+         "Receptionist",
+         "F",
+         "Hello, this is Al Noor Swimming Centre. Our class for adults is for beginners, so do not worry if you cannot swim well yet. We have classes on Tuesday and Thursday, at seven in the morning. The price is sixty riyals a month. Our teacher is Ms Rania. That is R-A-N-I-A. Please bring a towel and a swimming hat. Welcome!"
         ]
        ]
       },
       "p3": {
-       "intro": "You will hear a reporter asking Faisal about his healthy habits.",
+       "intro": "You will hear a teacher asking Faris about his weekends.",
        "qs": [
         {
-         "q": "How otien does Faisal exercise?",
+         "q": "How often does Faris go to the beach?",
          "opts": [
-          "every day",
-          "three times a week",
-          "once a month"
+          "almost every weekend",
+          "once a month",
+          "hardly ever"
          ],
-         "ans": 1
+         "ans": 0
         },
         {
-         "q": "What does he usually have for breakfast?",
+         "q": "What does he usually do on Friday morning?",
          "opts": [
-          "eggs",
-          "fruit",
-          "bread"
+          "goes to the market",
+          "plays football",
+          "sleeps late"
          ],
-         "ans": 1
+         "ans": 0
         },
         {
-         "q": "What does he hardly ever drink?",
+         "q": "What does he hardly ever do at the weekend?",
          "opts": [
-          "tea",
-          "water",
-          "cola"
+          "cook",
+          "watch films",
+          "wash up"
+         ],
+         "ans": 0
+        },
+        {
+         "q": "Where does he go once a month with his family?",
+         "opts": [
+          "to the mountains",
+          "to the cinema",
+          "to his grandparents' house"
          ],
          "ans": 2
         },
         {
-         "q": "When does he go to bed?",
+         "q": "What does he never do on Saturdays?",
          "opts": [
-          "at nine",
-          "at ten",
-          "at eleven"
+          "work",
+          "study",
+          "go to school"
          ],
          "ans": 1
-        },
-        {
-         "q": "What does he sometimes do at the weekend?",
-         "opts": [
-          "plays football",
-          "does nothing",
-          "goes shopping"
-         ],
-         "ans": 0
         }
        ],
        "lines": [
         [
-         "Reporter",
+         "Teacher",
          "F",
-         "Faisal, how often do you exercise?"
+         "Faris, how often do you go to the beach?"
         ],
         [
-         "Faisal",
+         "Faris",
          "M",
-         "Three times a week. I run in the park."
+         "I go almost every weekend. In winter it is too cold, but in summer I go every Saturday."
         ],
         [
-         "Reporter",
+         "Teacher",
          "F",
-         "And what do you usually eat for breakfast?"
+         "And what do you usually do on Friday morning?"
         ],
         [
-         "Faisal",
+         "Faris",
          "M",
-         "Fruit, mostly. I love bananas and mangoes."
+         "I go to the market with my dad. I love the fish there."
         ],
         [
-         "Reporter",
+         "Teacher",
          "F",
-         "Do you drink cola?"
+         "Do you cook at the weekend?"
         ],
         [
-         "Faisal",
+         "Faris",
          "M",
-         "Hardly ever. I drink water, and sometimes tea."
+         "I hardly ever cook. My sister cooks, and I wash up. I often watch films with her in the evening."
         ],
         [
-         "Reporter",
+         "Teacher",
          "F",
-         "What time do you go to bed?"
+         "Do you travel with your family?"
         ],
         [
-         "Faisal",
+         "Faris",
          "M",
-         "At ten o'clock, almost every night."
+         "Once a month we go to my grandparents' house. We sometimes go to the mountains in spring."
         ],
         [
-         "Reporter",
+         "Teacher",
          "F",
-         "Do you relax at the weekend?"
+         "What do you never do on Saturdays?"
         ],
         [
-         "Faisal",
+         "Faris",
          "M",
-         "I sometimes play football with my cousins. Nearly every Saturday, actually."
+         "On Saturdays I always work at my uncle's shop. So I never study on Saturdays. I study on Sunday."
         ]
        ]
       },
       "p4": {
-       "intro": "You will hear Nora and Omar planning a trip to the cinema.",
+       "intro": "You will hear Ali and Maryam planning a cycling trip.",
        "qs": [
         {
-         "q": "How otien does Omar go to the cinema?",
+         "q": "How often will Ali and Maryam go cycling from now on?",
          "opts": [
           "once a month",
-          "twice a month",
-          "every week"
+          "twice a week",
+          "every day"
          ],
-         "ans": 0
+         "ans": 1
         },
         {
-         "q": "Which day is the film?",
+         "q": "Which day is the ride?",
          "opts": [
           "Thursday",
           "Friday",
@@ -4161,114 +4161,119 @@
          "ans": 1
         },
         {
-         "q": "What time does the film start?",
+         "q": "What time will they meet?",
          "opts": [
           "at six",
           "at seven",
           "at eight"
          ],
+         "ans": 1
+        },
+        {
+         "q": "What does Maryam always take?",
+         "opts": [
+          "a water bottle",
+          "a camera",
+          "a helmet"
+         ],
          "ans": 2
         },
         {
-         "q": "What does Nora always buy at the cinema?",
+         "q": "How long is the ride?",
          "opts": [
-          "popcorn",
-          "a drink",
-          "sweets"
-         ],
-         "ans": 0
-        },
-        {
-         "q": "How much is a ticket?",
-         "opts": [
-          "25 riyals",
-          "35 riyals",
-          "45 riyals"
+          "one hour",
+          "two hours",
+          "three hours"
          ],
          "ans": 1
         }
        ],
        "lines": [
         [
-         "Nora",
-         "F",
-         "Omar, do you often go to the cinema?"
-        ],
-        [
-         "Omar",
+         "Ali",
          "M",
-         "Not really. Once a month, perhaps."
+         "Maryam, do you go cycling often?"
         ],
         [
-         "Nora",
+         "Maryam",
          "F",
-         "There is a new film on Friday. Do you want to come?"
+         "Not really. Once a month, perhaps. But I want to go more."
         ],
         [
-         "Omar",
+         "Ali",
          "M",
-         "Definitely! What time does it start?"
+         "Let's cycle together twice a week from now on."
         ],
         [
-         "Nora",
+         "Maryam",
          "F",
-         "At eight o'clock. The film at seven is full."
+         "Good idea. Let's go on Friday morning, then."
         ],
         [
-         "Omar",
+         "Ali",
          "M",
-         "OK. How much is a ticket?"
+         "Friday is perfect. Where shall we meet?"
         ],
         [
-         "Nora",
+         "Maryam",
          "F",
-         "Thirty-five riyals, I think. It is rather expensive."
+         "At the park gate, at seven. Before it gets hot."
         ],
         [
-         "Omar",
+         "Ali",
          "M",
-         "That is fine. Do you always buy something to eat?"
+         "OK. Do you need anything?"
         ],
         [
-         "Nora",
+         "Maryam",
          "F",
-         "Always! I never go without popcorn."
+         "I always take a helmet. I never ride without one."
+        ],
+        [
+         "Ali",
+         "M",
+         "And how long is the ride?"
+        ],
+        [
+         "Maryam",
+         "F",
+         "About two hours. So bring some water!"
         ]
        ]
       },
       "p5": {
-       "intro": "Hana is telling Tom how otien her colleagues do things. How otien does each person do it?",
+       "intro": "Mr Saeed is telling his friend how often his family does things. How often does each person do it?",
        "left": "People",
        "example": [
-        "Mona",
-        5
+        "Dad",
+        1
        ],
        "items": [
         {
-         "name": "Waleed",
+         "name": "Mum",
          "ans": 0
         },
         {
-         "name": "Reem",
-         "ans": 6
-        },
-        {
-         "name": "Fahad",
+         "name": "Khalid (brother)",
          "ans": 4
         },
         {
-         "name": "Dr Saleh",
+         "name": "Noura (sister)",
+         "ans": 6
+        },
+        {
+         "name": "Grandad",
          "ans": 7
         },
         {
-         "name": "Shahd",
+         "name": "Uncle Adnan",
          "ans": 3
         }
        ],
        "options": [
         "always",
         "usually",
-        "otien",
+        "often",
         "sometimes",
         "hardly ever",
         "never",
@@ -4277,64 +4282,64 @@
        ],
        "lines": [
         [
-         "Tom",
+         "Friend",
          "M",
-         "Is Mona late for work?"
+         "Does your dad read the newspaper?"
         ],
         [
-         "Hana",
-         "F",
-         "Mona is never late!"
-        ],
-        [
-         "Tom",
+         "Mr Saeed",
          "M",
-         "What about Waleed?"
+         "Dad usually reads the newspaper after lunch."
         ],
         [
-         "Hana",
-         "F",
-         "Waleed is always late. Every single day."
-        ],
-        [
-         "Tom",
+         "Friend",
          "M",
-         "And Reem?"
+         "What about your mum?"
         ],
         [
-         "Hana",
-         "F",
-         "Reem goes to the gym twice a week, on Monday and Wednesday."
-        ],
-        [
-         "Tom",
+         "Mr Saeed",
          "M",
-         "Does Fahad play video games?"
+         "Mum always makes breakfast for everyone."
         ],
         [
-         "Hana",
-         "F",
-         "Fahad hardly ever plays. He is too busy."
-        ],
-        [
-         "Tom",
+         "Friend",
          "M",
-         "What about Dr Saleh?"
+         "And your brother Khalid?"
         ],
         [
-         "Hana",
-         "F",
-         "Dr Saleh goes to the cinema once a month, and that is all."
-        ],
-        [
-         "Tom",
+         "Mr Saeed",
          "M",
-         "And Shahd?"
+         "Khalid hardly ever cooks. He is too busy with his games."
         ],
         [
-         "Hana",
-         "F",
-         "Shahd sometimes brings cake to the office. Not every week, but sometimes."
+         "Friend",
+         "M",
+         "What about your sister Noura?"
+        ],
+        [
+         "Mr Saeed",
+         "M",
+         "Noura goes swimming twice a week."
+        ],
+        [
+         "Friend",
+         "M",
+         "And your grandad?"
+        ],
+        [
+         "Mr Saeed",
+         "M",
+         "Grandad visits his farm once a month."
+        ],
+        [
+         "Friend",
+         "M",
+         "And your uncle Adnan?"
+        ],
+        [
+         "Mr Saeed",
+         "M",
+         "Uncle Adnan sometimes calls us from Jeddah."
         ]
        ]
       }
