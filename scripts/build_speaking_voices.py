@@ -41,7 +41,8 @@ WORK = os.path.join(APP, "scripts", "out", "chatterbox")
 REFS = os.path.join(WORK, "refs")
 CACHE = os.path.join(WORK, "cache")
 
-WORKERS, THREADS = 2, 6           # two engines with 6 threads each: twice the speed of one with 12
+# two engines with 6 threads each: twice the speed of one with 12 (WORKERS=1 THREADS=12 when memory is short)
+WORKERS, THREADS = int(os.environ.get("WORKERS", "2")), int(os.environ.get("THREADS", "6"))
 CHUNK = 20                        # lines per engine run (the manifest is saved after each run)
 SEED = 7
 TEMPO = 0.87                      # slower than natural speech, for A1 learners (pitch unchanged)
@@ -192,6 +193,9 @@ def job(n, voice, chunk, total):
     with lock:
         stats["retried"] += len(redo)
     for (key, _, _), (cid, say) in zip(chunk, items):
+        if not os.path.exists(wavs[cid]):  # the engine failed on this line: left for the next run
+            print(f"  not recorded ({voice}): {say}", flush=True)
+            continue
         to_mp3(wavs[cid], os.path.join(OUT_DIR, mp3_name(cid)))
         os.replace(wavs[cid], os.path.join(CACHE, cid + ".wav"))
         with lock:
