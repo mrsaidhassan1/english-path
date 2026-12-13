@@ -4,13 +4,17 @@
 // /a2/a2-u1/a2-u1-d1           a lesson: Vocabulary → Reading → Writing → Listening → Speaking, each with its parts
 // /a2/a2-u1/a2-u1-d1/<part>    one part
 // /a2/words, /a2/reading, /a2/writing, /a2/speaking, /a2/listening   the A2 words and each skill of every unit
+// /a2/stories                  the 15 A2 Graded Readers (?week=N opens one)
 // /a2/grammar, /a2/conversations, /a2/practice, /a2/review (+ /<id>)  pages beside the lessons (see A2_EXTRAS)
 import { useEffect, useMemo, useState } from 'react';
-import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, BookText, Check, ClipboardCheck, Dumbbell, Headphones, Layers, LibraryBig, MessagesSquare, Mic, PenLine, Play, RefreshCcw, RotateCcw, Square } from 'lucide-react';
+import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, BookText, Check, ClipboardCheck, Dumbbell, Headphones, Layers, LibraryBig, MessagesSquare, Mic, PenLine, Play, RefreshCcw, RotateCcw, Square } from 'lucide-react';
 import type { Skill, Student } from '../types';
 import { A2_GRAMMAR_UNITS, A2_UNITS, type A2Extra, type A2ExtraKind, type A2Lesson, type A2Part, a2Extras, getA2Extra, getA2Lesson, getA2Part, getA2Unit, nextA2Part, partsBySkill } from '../data/a2';
 import a2Audio from '../data/generated/a2-audio.json';
+import a2ListeningAudio from '../data/generated/a2-listening-audio.json';
+import { A2_READERS, A2_READER_SET } from '../data/a2/readers';
+import GradedReaders from './GradedReaders';
 import { addClips, speakLines, stopSpeaking, ttsSupported } from '../lib/speech';
 import { useApp } from '../store';
 import { useLearner } from '../hooks/useLearner';
@@ -23,6 +27,8 @@ import { AudioButton } from '../components/AudioButton';
 import { Ar, Button, Card, EmptyState, LinkButton, PageHeader, Pill, ProgressBar, ProgressRing } from '../components/ui';
 
 addClips(a2Audio as Record<string, string>);
+// The A2 Listening Exams in their new Chatterbox voices (scripts/build_a2_listening_voices.py): these win over the older voices.
+addClips(a2ListeningAudio as Record<string, string>);
 
 const SKILL_ICON: Record<string, typeof BookOpen> = { vocabulary: Layers, reading: LibraryBig, writing: PenLine, listening: Headphones, speaking: Mic };
 const SKILL_TONE: Record<string, string> = { vocabulary: 'bg-sun-50 text-sun-700', reading: 'bg-sky-50 text-sky-900', writing: 'bg-coral-50 text-coral-800', listening: 'bg-mint-50 text-mint-700', speaking: 'bg-navy-50 text-navy' };
@@ -45,7 +51,9 @@ export default function A2Routes() {
     <Routes>
       <Route index element={<A2Units />} />
       <Route path="words" element={<A2Words />} />
-      <Route path="reading" element={<A2SkillList skill="reading" />} />
+      <Route path="reading" element={<A2Reading />} />
+      <Route path="reading/ket" element={<Navigate to="/a2/reading" replace />} />
+      <Route path="stories" element={<A2Stories />} />
       <Route path="writing" element={<A2SkillList skill="writing" />} />
       <Route path="speaking" element={<A2SkillList skill="speaking" />} />
       <Route path="listening" element={<A2SkillList skill="listening" />} />
@@ -331,6 +339,26 @@ const SKILL_PAGE = {
   speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Part 1 interview questions and Part 2 discussion cards for every lesson.', Icon: Mic },
   listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
+
+// A2 Stories (/a2/stories, its own menu item between Reading and Writing): the 15 A2 Graded Readers, one story
+// per Open World unit. ?week=N opens one story.
+function A2Stories() {
+  return (
+    <div>
+      <PageHeader title="A2 Stories" ar="قصص A2" sub="15 A2 stories, one for each Open World unit. Read, listen, then practise the words." icon={<BookOpenText />} />
+      <GradedReaders readers={A2_READERS} set={A2_READER_SET} label="A2 Graded Readers · Stories 1–15" />
+    </div>
+  );
+}
+
+// A2 Reading (/a2/reading) is the KET Reading Parts of every lesson. Old links still work: a story link
+// (/a2/reading?week=N) opens that story, and /a2/reading/ket opens Reading.
+function A2Reading() {
+  const [params] = useSearchParams();
+  const week = params.get('week');
+  if (week) return <Navigate to={`/a2/stories?week=${week}`} replace />;
+  return <A2SkillList skill="reading" />;
+}
 
 function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
   const { learner: s } = useLearner();

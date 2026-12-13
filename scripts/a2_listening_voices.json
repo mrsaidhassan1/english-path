@@ -1,0 +1,68 @@
+{
+  "_about": "Settings for build_a2_listening_voices.py. On 13 Dec 2026 Said chose pilot cast C (mixed: Gareth, Everett, Laurence, Delaney, Isobel, Dawson) and asked for more voices like them, clear and conversational: the pool is cast C, the other pilot voices he heard, and the voices designed with Qwen3 VoiceDesign (a2_designed_voices.json). Voices not yet designed are skipped.",
+  "engine": {
+    "host": "chatterbox",
+    "character": "chatterbox"
+  },
+  "tempo": 0.95,
+  "turn_gap": 0.5,
+  "announcers": {
+    "B": [
+      "Gareth",
+      "Felicity"
+    ],
+    "A": [
+      "Everett",
+      "Hudson"
+    ]
+  },
+  "pool": {
+    "M": {
+      "Y": [
+        "Laurence",
+        "Dawson",
+        "Rory",
+        "Tyler",
+        "Dominic",
+        "Landon",
+        "Callum",
+        "Grant"
+      ],
+      "M": [
+        "Everett",
+        "Gareth",
+        "Martin",
+        "Doug",
+        "Edmund",
+        "Hudson"
+      ],
+      "O": [
+        "Bernard",
+        "Walter"
+      ]
+    },
+    "F": {
+      "Y": [
+        "Isobel",
+        "Maddie",
+        "Poppy",
+        "Cassidy",
+        "Cecily",
+        "Erin",
+        "Imogen"
+      ],
+      "M": [
+        "Delaney",
+        "Harriet",
+        "Karen",
+        "Hester",
+        "Juniper",
+        "Felicity"
+      ],
+      "O": [
+        "Margaret",
+        "Joyce"
+      ]
+    }
+  }
+}
