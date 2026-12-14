@@ -13,15 +13,15 @@ const walk = (x: unknown): Line[] => (isLine(x) ? [x] : Array.isArray(x) ? x.fla
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const lines = (l: any): Line[] => walk(l.listening ?? {});
 const key = ([name, sex, text]: Line) => `${voiceOf(name, sex)}${audioKey(text).id}`;
-// Units whose exams are recorded (the rest still use the older voices until their recording is done).
-const recorded = new Set(Object.values(CLIPS).map((f) => Number(/a2-u(\d+)-/.exec(f)?.[1])));
+// Lessons whose exams are recorded, as "unit-lesson" (the rest keep the older voices until their recording is done).
+const recorded = new Set(Object.values(CLIPS).map((f) => /a2-u(\d+)-d(\d+)-/.exec(f)?.slice(1).join('-')));
 
 describe('A2 listening voices', () => {
-  it('Unit 1 is recorded', () => expect(recorded.has(1)).toBe(true));
+  it('Unit 1 is recorded', () => expect([1, 2, 3, 4, 5].every((n) => recorded.has(`1-${n}`))).toBe(true));
 
-  it('every line of a recorded unit has its new voice', () => {
+  it('every line of a recorded lesson has its new voice', () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const missing = (DATA as any).units.filter((u: any) => recorded.has(u.n)).flatMap((u: any) => u.lessons.flatMap(lines)).filter((x: Line) => !CLIPS[key(x)]);
+    const missing = (DATA as any).units.flatMap((u: any) => u.lessons.filter((l: any) => recorded.has(`${u.n}-${l.n}`)).flatMap(lines)).filter((x: Line) => !CLIPS[key(x)]);
     expect(missing).toEqual([]);
   });
 
