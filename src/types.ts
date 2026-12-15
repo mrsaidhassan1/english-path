@@ -118,7 +118,6 @@ export interface SpeakingTask {
   model?: string;
   examiner?: string; // the steps are questions an examiner asks: each gets a listen button in this speaker's voice (A2)
   picture?: { src: string; alt: string }; // a picture card to talk about, under public/ (A2 KET Speaking Exam)
-  pdf?: string; // the printable exam paper, under public/
 }
 
 export interface WritingTask {
