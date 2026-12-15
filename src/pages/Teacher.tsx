@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LayoutDashboard, Presentation, Printer, Users, BarChart3, Send, PenLine, Database, Settings as Cog, Download, Upload, Trash2, RotateCcw, Copy, School, Cloud, UserCog, LayoutGrid, FileSpreadsheet } from 'lucide-react';
 import { ClassesPanel } from './Classes';
@@ -29,6 +29,11 @@ import { Ar, Button, Card, EmptyState, LinkButton, PageHeader, Pill, ProgressBar
 import { nameOf } from '../lib/classes';
 import { canDownload, canPrint } from '../lib/env';
 import { ask } from '../components/Confirm';
+import { useCourse } from '../hooks/useCourse';
+import type { Course } from '../types';
+
+// The A2 view is its own download, so the A2 course data never joins the main bundle.
+const A2ClassOverview = lazy(() => import('../components/A2ClassOverview'));
 
 type Tab = 'overview' | 'classes' | 'all' | 'online' | 'staff' | 'students' | 'assign' | 'writing' | 'content' | 'settings';
 
@@ -78,10 +83,28 @@ export default function Teacher() {
 }
 
 function Overview() {
+  const { students } = useApp();
+  const [course] = useCourse();
+  const [params, setParams] = useSearchParams();
+  const level: Course = params.get('level') === 'A2' ? 'A2' : params.get('level') === 'A1' ? 'A1' : course;
+  if (students.length === 0) return <EmptyState icon="👥" title="No students yet" text="Add your class in the Students tab." action={<LinkButton to="/teacher?tab=students">Add pupils</LinkButton>} />;
+  return (
+    <div className="space-y-6">
+      <Tabs<Course> className="w-fit print:hidden" value={level} onChange={(l) => setParams({ tab: 'overview', level: l })} tabs={[
+        { id: 'A1', label: `A1 · Units 1–${MODULES.length}` },
+        { id: 'A2', label: 'A2 · Units 1–14' },
+      ]} />
+      {level === 'A2'
+        ? <Suspense fallback={<p className="text-lg text-navy-500">Loading the A2 data…</p>}><A2ClassOverview /></Suspense>
+        : <A1Overview />}
+    </div>
+  );
+}
+
+function A1Overview() {
   const { data, students } = useApp();
   const st = students;
   const week = lastNDays(7);
-  if (st.length === 0) return <EmptyState icon="👥" title="No students yet" text="Add your class in the Students tab." action={<LinkButton to="/teacher?tab=students">Add pupils</LinkButton>} />;
   const avgProgress = Math.round(st.reduce((t, s) => t + overallProgress(s), 0) / st.length);
   const active = st.filter((s) => s.activeDays.some((d) => week.includes(d))).length;
   const exams = st.map(lastExam).filter(Boolean);
