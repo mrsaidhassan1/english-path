@@ -256,10 +256,45 @@ export function writingFromRow(w: OnlineWriting, studentId: string): WritingSubm
  * A learner's phone forgot him (the browser cleared its data) and he got his record back with his restore
  * code: put his online progress and writing back on this phone.
  */
+/**
+ * Combine progress brought back from online with what this phone already holds, so a restore never
+ * wipes work done since (e.g. A2 parts done on a new entry after the phone forgot the learner).
+ * Lessons: the later attempt wins and attempts add up. Lists: union. Counters: the larger value.
+ */
+export function mergeProgress(s: Student, p: Partial<Student>): void {
+  const hadOwn = Object.keys(s.lessons).length > 0; // work done on this phone before the restore
+  if (p.lessons) {
+    const out = { ...s.lessons };
+    for (const [id, r] of Object.entries(p.lessons)) {
+      const mine = out[id];
+      if (!mine) { out[id] = r; continue; }
+      const later = (r.completedAt ?? '') > (mine.completedAt ?? '') ? r : mine;
+      out[id] = { ...later, attempts: (mine.attempts ?? 1) + (r.attempts ?? 1) };
+    }
+    s.lessons = out;
+  }
+  if (p.vocab) for (const [w, v] of Object.entries(p.vocab)) { const m = s.vocab[w]; if (!m || (v.last ?? '') > (m.last ?? '')) s.vocab[w] = v; }
+  const bigger = <T extends Record<string, unknown>>(a: Record<string, T>, b: Record<string, T> | undefined, size: (x: T) => number) => {
+    for (const [k, v] of Object.entries(b ?? {})) if (!a[k] || size(v) > size(a[k])) a[k] = v;
+  };
+  bigger(s.skillStats as Record<string, { correct: number; total: number }>, p.skillStats as Record<string, { correct: number; total: number }> | undefined, (x) => x.total);
+  bigger(s.grammarStats, p.grammarStats, (x) => x.correct + x.wrong);
+  if (p.practiseAgain) s.practiseAgain = [...new Set([...s.practiseAgain, ...p.practiseAgain])];
+  if (p.activeDays) s.activeDays = [...new Set([...s.activeDays, ...p.activeDays])].sort();
+  if (p.badges) s.badges = { ...p.badges, ...s.badges };
+  if (p.exams) { const key = (e: { examId: string; date: string }) => `${e.examId}|${e.date}`; const have = new Set(s.exams.map(key)); s.exams = [...s.exams, ...p.exams.filter((e) => !have.has(key(e)))].sort((a, b) => a.date.localeCompare(b.date)); }
+  if (p.log) { const key = (e: { at: string; ref: string }) => `${e.at}|${e.ref}`; const have = new Set(s.log.map(key)); s.log = [...s.log, ...p.log.filter((e) => !have.has(key(e)))].sort((a, b) => a.at.localeCompare(b.at)); }
+  if (p.speaking) s.speaking = { recordings: Math.max(s.speaking.recordings, p.speaking.recordings ?? 0), tasks: Math.max(s.speaking.tasks, p.speaking.tasks ?? 0), confidence: s.speaking.confidence.length >= (p.speaking.confidence?.length ?? 0) ? s.speaking.confidence : p.speaking.confidence };
+  if (p.streak && (p.streak.last ?? '') > (s.streak.last ?? '')) s.streak = p.streak;
+  if (p.avatar && !hadOwn) s.avatar = p.avatar;
+  if (p.goal && !s.goal) s.goal = p.goal;
+  if (p.interests?.length && !s.interests.length) s.interests = p.interests;
+}
+
 export function restoreOnPhone(d: AppData, studentId: string, onlineId: string, progress: Partial<Student>, restoreCode: string, writing: OnlineWriting[]): void {
   const s = d.students.find((x) => x.id === studentId);
   if (!s) return;
-  for (const f of ONLINE_FIELDS) if (progress[f] !== undefined) (s as unknown as Record<string, unknown>)[f] = structuredClone(progress[f]);
+  mergeProgress(s, structuredClone(progress));
   s.onlineId = onlineId;
   s.restoreCode = restoreCode;
   for (const w of writing) if (!d.writing.some((x) => x.id === w.id)) d.writing.push({ ...writingFromRow(w, s.id), sentOnline: true });

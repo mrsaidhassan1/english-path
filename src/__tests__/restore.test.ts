@@ -30,3 +30,21 @@ describe('restoring a learner on a phone that forgot him', () => {
     expect(d.students[0].restoreCode).toBe('Q2RT');
   });
 });
+
+describe('restore keeps work done on this phone since', () => {
+  it('combines old online lessons with new ones on the phone, later attempt wins', () => {
+    const d: AppData = emptyData();
+    d.classes.push({ ...newClass('FND 99'), code: 'FND99-ABC' });
+    const s = joinWithCode(d, 'FND99-ABC', 'Omar Example').student!;
+    s.lessons['a2-u1-d1-vocab-cards'] = { score: 0, total: 0, completedAt: '2026-12-15T10:00:00Z', attempts: 1 };
+    s.lessons['u1-d1'] = { score: 5, total: 10, completedAt: '2026-12-15T11:00:00Z', attempts: 1 };
+    s.activeDays = ['2026-12-15'];
+    restoreOnPhone(d, s.id, 'login', {
+      lessons: { 'u1-d1': { score: 9, total: 10, completedAt: '2026-10-20', attempts: 2 }, 'u2-d1': { score: 8, total: 10, completedAt: '2026-10-21', attempts: 1 } },
+      activeDays: ['2026-10-20', '2026-10-21'], streak: { count: 3, last: '2026-10-21' },
+    }, 'K7P4', []);
+    expect(Object.keys(s.lessons).sort()).toEqual(['a2-u1-d1-vocab-cards', 'u1-d1', 'u2-d1']);
+    expect(s.lessons['u1-d1']).toMatchObject({ score: 5, attempts: 3 });
+    expect(s.activeDays).toEqual(['2026-10-20', '2026-10-21', '2026-12-15']);
+  });
+});

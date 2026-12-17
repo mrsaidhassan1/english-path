@@ -7,7 +7,7 @@ import { ArrowRight, Flame, Layers, Mic, ClipboardCheck, LibraryBig, MessagesSqu
 import { useApp } from '../store';
 import { useLearner } from '../hooks/useLearner';
 import { recommend, todayMessage } from '../lib/recommend';
-import { currentModule, moduleProgress, overallProgress } from '../lib/progress';
+import { currentModule, moduleProgress, unitPct } from '../lib/progress';
 import { LogoMark, APP_NAME, APP_SUBTITLE } from '../components/Logo';
 import { Avatar } from '../components/Avatar';
 import { Ar, Card, LinkButton, ProgressRing } from '../components/ui';
@@ -97,8 +97,8 @@ export default function Home() {
             <div><div className="text-sm font-semibold text-navy-400">Streak</div><div className="text-2xl font-bold text-navy">{learner.streak.count} day{learner.streak.count === 1 ? '' : 's'}</div></div>
           </Card>
           <Card className="flex items-center gap-4">
-            <ProgressRing pct={inA2 ? a2.pct : overallProgress(learner)} size={64} stroke={7} textClass="text-sm" />
-            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'A2 course' : 'Course'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
+            <ProgressRing pct={inA2 ? unitPct(a2.unit.done, a2.unit.total) : unitPct(mp.done, mp.total)} size={64} stroke={7} textClass="text-sm" />
+            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'This A2 unit' : 'This unit'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
           </Card>
         </div>
       )}

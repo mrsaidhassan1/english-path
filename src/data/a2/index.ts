@@ -184,7 +184,7 @@ export function a2Status(done: Record<string, unknown>): A2Status {
   return {
     next: x ? { title: `Unit ${x.unit.n} · Lesson ${x.lesson.n}: ${x.lesson.title} · ${skill} ${x.part.label}`, to: `/a2/${x.unit.id}/${x.lesson.id}/${x.part.id}` } : null,
     unit: { n: u.n, id: u.id, title: u.title, done: uParts.filter((p) => done[p.id]).length, total: uParts.length },
-    pct: Math.round((all / A2_PARTS.length) * 100),
+    pct: all ? Math.max(1, Math.round((all / A2_PARTS.length) * 100)) : 0,
   };
 }
 export const partsBySkill = (l: A2Lesson) => A2_SKILLS.map((s) => ({ ...s, parts: l.parts.filter((p) => p.skill === s.skill) })).filter((s) => s.parts.length);

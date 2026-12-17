@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { unitPct } from '../lib/progress';
 import { review, statusOf, dueWords } from '../lib/srs';
 import { fairPick } from '../lib/picker';
 import { newStudent, recordAnswer, recordWord, checkBadges, recordLesson } from '../lib/learner';
@@ -98,5 +99,14 @@ describe('monster avatars', () => {
       const t = monsterTraits(i);
       if (t.accessory === 2) expect(t.horns + t.hair).toBe(0);
     }
+  });
+});
+
+describe('unit percentage', () => {
+  it('never shows 0% once a part is done', () => {
+    expect(unitPct(0, 81)).toBe(0);
+    expect(unitPct(1, 81)).toBe(1);
+    expect(unitPct(16, 81)).toBe(20);
+    expect(unitPct(81, 81)).toBe(100);
   });
 });
