@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Path A2 Student Dashboard</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb;
+  --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6;                 /* categorical slot 1: the single series colour */
+  --track: #cde2fb;              /* lighter step of the same blue ramp (meter track) */
+  --o1: #184f95; --o2: #2a78d6; --o3: #5598e7; --o4: #86b6ef; --o5: #a9a8a0;   /* ordinal: most engaged to none */
+  --o1t: #ffffff; --o2t: #ffffff; --o3t: #0b0b0b; --o4t: #0b0b0b; --o5t: #0b0b0b;
+  --focus: #0b0b0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19;
+    --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --track: #184f95;
+    --o1: #86b6ef; --o2: #3987e5; --o3: #256abf; --o4: #184f95; --o5: #4a4a47;
+    --o1t: #0b0b0b; --o2t: #0b0b0b; --o3t: #ffffff; --o4t: #ffffff; --o5t: #ffffff;
+    --focus: #f0efec;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19;
+  --ink: #f0efec; --ink2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --track: #184f95;
+  --o1: #86b6ef; --o2: #3987e5; --o3: #256abf; --o4: #184f95; --o5: #4a4a47;
+  --o1t: #0b0b0b; --o2t: #0b0b0b; --o3t: #ffffff; --o4t: #ffffff; --o5t: #ffffff;
+  --focus: #f0efec;
+}
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 4px 0 6px; font-weight: 650; }
+h2 { font-size: 17px; margin: 0; font-weight: 650; }
+p { margin: 0; }
+.eyebrow { color: var(--ink2); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.sub { color: var(--ink2); }
+.conf { margin-top: 10px; display: inline-block; font-size: 13px; color: var(--ink2); border: 1px solid var(--ring); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 20px 22px; margin-top: 16px; }
+.card-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+.card-head p { color: var(--ink2); font-size: 14px; margin-top: 2px; }
+button.link { font: inherit; font-size: 13px; color: var(--ink2); background: none; border: 1px solid var(--ring); border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+button.link:hover { background: var(--page); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* lead */
+.lead { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 28px; align-items: center; }
+.hero .num { font-size: 64px; line-height: 1; font-weight: 650; letter-spacing: -.01em; }
+.hero .num small { font-size: 26px; font-weight: 500; color: var(--ink2); margin-left: 4px; }
+.hero .cap { margin-top: 8px; color: var(--ink2); font-size: 15px; }
+.points { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.points li { padding-left: 14px; border-left: 3px solid var(--s1); }
+.points b { display: block; font-weight: 650; }
+.points span { color: var(--ink2); font-size: 14px; }
+
+/* kpi tiles */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+.tile .label { color: var(--ink2); font-size: 13px; }
+.tile .value { font-size: 30px; font-weight: 650; margin-top: 2px; line-height: 1.15; }
+.tile .value small { font-size: 15px; font-weight: 500; color: var(--ink2); }
+.tile .note { color: var(--ink2); font-size: 13px; margin-top: 2px; }
+
+/* segmented bar */
+.seg { display: flex; gap: 2px; height: 28px; }
+.seg .part { border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 13px; font-weight: 600; min-width: 0; cursor: default; }
+.seg .part span { white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13px; color: var(--ink2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; color: var(--ink2); font-size: 14px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 10px; }
+.groups h3 { font-size: 13px; margin: 0 0 4px; font-weight: 650; }
+.groups h3 i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.groups ul { margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--ink2); }
+
+/* ranked bars */
+.rows { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 76px; align-items: center; gap: 10px; border-radius: 6px; }
+.row .name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .name em { font-style: normal; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.row .track { height: 14px; border-left: 1px solid var(--axis); position: relative; }
+.row .bar { position: absolute; left: 0; top: 0; height: 14px; background: var(--s1); border-radius: 0 4px 4px 0; }
+.row .val { font-size: 14px; color: var(--ink2); white-space: nowrap; }
+.row:hover, .row:focus-visible { background: var(--page); }
+.row:hover .bar, .row:focus-visible .bar { filter: brightness(1.12); }
+.scale { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 76px; gap: 10px; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.scale .ticks { display: flex; justify-content: space-between; border-left: 1px solid transparent; }
+.meter { height: 12px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--s1); border-radius: 999px; }
+.meter-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 14px; }
+.callout { margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: var(--page); color: var(--ink2); font-size: 14px; }
+.callout b { color: var(--ink); }
+
+/* svg charts */
+.chartwrap { overflow-x: auto; }
+svg.chart { width: 100%; min-width: 760px; height: auto; display: block; overflow: visible; }
+svg text { font-family: inherit; fill: var(--muted); font-size: 12px; }
+svg text.lbl { fill: var(--ink2); }
+svg text.big { fill: var(--ink); font-weight: 650; }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg .col { fill: var(--s1); }
+svg .hit { fill: transparent; cursor: default; }
+svg .hit:hover + .col, svg .hit:focus-visible + .col { filter: brightness(1.15); }
+svg .hit:focus-visible { outline: 2px solid var(--focus); }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 650; color: var(--ink2); font-size: 13px; white-space: nowrap; }
+th button { all: unset; cursor: pointer; font-weight: 650; }
+th button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.small { font-size: 13px; color: var(--ink2); }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+tr.sep td { color: var(--muted); font-size: 12px; background: var(--page); }
+
+/* tooltip */
+.tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: var(--page); border-radius: 8px; padding: 7px 10px; max-width: 280px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.18); display: grid; gap: 1px; }
+.tip strong { font-size: 15px; }
+.tip .t2 { opacity: .85; }
+.foot { margin-top: 22px; color: var(--ink2); font-size: 13px; }
+.foot p + p { margin-top: 6px; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .lead { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr auto; }
+  .row .track { grid-column: 1 / -1; grid-row: 2; }
+  .scale > :first-child { display: none; }
+  .scale { grid-template-columns: 1fr; }
+  .hero .num { font-size: 52px; }
+}
+@media (forced-colors: active) {
+  .row .bar, .meter i, .seg .part { background: CanvasText; forced-color-adjust: none; }
+  svg .col { fill: CanvasText; }
+}
+@media print {
+  body { background: #fff; }
+  .tip, button.link { display: none; }
+  .card { break-inside: avoid; }
+}
+
+/* A2 additions */
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.langs { display: flex; gap: 4px; }
+.langs button { font: inherit; font-size: 13px; border: 1px solid var(--ring); background: var(--surface); color: var(--ink2); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.warn { margin-top: 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid #e3b341; background: rgba(227,179,65,.12); font-size: 14px; }
+.warn b { display: block; }
+.lead { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center; }
+.heat { border-collapse: separate; border-spacing: 3px; font-size: 12px; }
+.heat th, .heat td { border: 0; padding: 0; text-align: center; }
+.heat th { color: var(--muted); font-weight: 600; padding: 0 2px 4px; }
+.heat td.n { text-align: start; white-space: nowrap; padding-inline-end: 8px; font-size: 13px; color: var(--ink2); }
+.heat td.c { width: 38px; height: 26px; border-radius: 4px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.skills { display: grid; gap: 14px; }
+.skills .sk { display: grid; grid-template-columns: 110px 1fr 120px; gap: 12px; align-items: center; font-size: 14px; }
+.skills .sk .v { color: var(--ink2); text-align: end; white-space: nowrap; }
+.search { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--ring); border-radius: 8px; background: var(--surface); color: var(--ink); width: 220px; max-width: 100%; }
+.empty { padding: 18px; text-align: center; color: var(--ink2); background: var(--page); border-radius: 8px; }
+[dir="rtl"] .points li { padding-left: 0; padding-right: 14px; border-left: 0; border-right: 3px solid var(--s1); }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+[dir="rtl"] td.num, [dir="rtl"] th.num { text-align: left; }
+[dir="rtl"] body { font-family: "Segoe UI", Tahoma, system-ui, sans-serif; }
+@media (max-width: 720px) { .kpis { grid-template-columns: 1fr 1fr; } .lead { grid-template-columns: 1fr; } .skills .sk { grid-template-columns: 90px 1fr; } .skills .sk .v { grid-column: 1 / -1; text-align: start; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="title"></h1>
+      <p class="sub" id="asof"></p>
+      <p class="conf" data-t="conf"></p>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ar">العربية</button>
+    </div>
+  </header>
+  <div class="warn" id="warn"></div>
+
+  <section class="card lead" aria-label="Summary">
+    <div class="hero"><div class="num" id="hero"></div><p class="cap" data-t="heroCap"></p></div>
+    <ul class="points" id="points"></ul>
+  </section>
+  <section class="kpis" id="kpis"></section>
+  <div id="cards"></div>
+  <footer class="foot" id="foot"></footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+
+<script type="application/json" id="data">"__DATA__"</script>
+<script>
+(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const SK = ['vocabulary', 'reading', 'writing', 'listening', 'speaking'];
+const T = {
+  en: {
+    eyebrow: 'English Path · FND 68 · A2 course', title: 'How your students are doing in A2', conf: 'Confidential: this page names students. Keep it on this laptop.',
+    asof: (a) => `Data as of ${a}. Read-only from the online class store.`,
+    warnT: 'The A2 course is still under review', warnB: 'A2 content is being checked against CEFR A2 and the A2 Key format, so lessons and topics may change. A high A2 percentage means "finished many parts", not "ready for A2 Key".',
+    heroCap: 'students have started the A2 course', skills: { vocabulary: 'Vocabulary', reading: 'Reading', writing: 'Writing', listening: 'Listening', speaking: 'Speaking' },
+    kStarted: 'Started A2', kStartedN: 'finished at least one A2 part', kAvg: 'Average A2 progress', kAvgN: (n) => `share of all ${n} A2 parts`, kParts: 'A2 parts finished', kPartsN: 'by the whole class',
+    kAcc: 'A2 accuracy', kAccN: 'correct answers in scored parts', kLess: 'Full A2 lessons', kLessN: 'all five skills done in a lesson',
+    p0: 'Nobody has started A2 yet.', p0b: 'Every student is still in the A1 course. This page fills in as soon as they open A2 lessons.',
+    pStart: (a, b) => `${a} of ${b} students have started A2.`, pStartB: (n) => n ? `${n} have not opened it yet.` : 'Everyone has opened it.',
+    pTop: (n, p) => `${n} is furthest ahead, at ${p}% of the course.`, pTopB: 'See the table at the bottom for every student.',
+    pSkill: (s, p) => `${s} is the least practised skill (${p}% of its parts done by those who started).`, pSkillB: 'Students tend to skip it; consider setting it as a task.',
+    pAcc: (s, p) => `${s} has the lowest accuracy, ${p}%.`, pAccB: 'Worth reviewing in class.',
+    standT: 'Where each student stands in A2', standS: 'Grouped by how much of the A2 course they have finished.',
+    st: ['Well into A2 (25%+)', 'Under way (20+ parts)', 'Just started', 'Not started A2'],
+    skillT: 'Skill balance', skillS: 'Bar: share of each skill\'s parts done by students who started A2. Right: accuracy in that skill.',
+    unitT: 'Progress by unit', unitS: 'Share of each unit\'s parts each student has finished. Only students who started A2 are shown.',
+    hardT: 'Hardest A2 parts so far', hardS: 'Lowest average score, where at least 3 students did the part.', hardNone: 'Not enough data yet: a part shows here once 3 students have done it.',
+    dayT: 'A2 activity by day', dayS: 'A2 parts finished each day (Riyadh date by the phone\'s clock).', dayNone: 'No A2 activity recorded yet.',
+    contT: 'What the A2 course holds', contS: 'Parts per unit in the app today (each unit has 5 lessons).',
+    allT: 'All students', allS: 'Click a heading to sort.', search: 'Search a name',
+    cols: ['No.', 'Student', 'Level', 'A1 lessons', 'A2 parts', 'A2 %', 'Accuracy', 'Weakest skill', 'Last A2 day', 'Next step'],
+    next: { none: 'Open A2 Unit 1, Lesson 1', unit: (u) => `Continue Unit ${u}`, skill: (s) => `Do the ${s} parts` },
+    unit: 'Unit', lesson: 'Lesson', students: 'students', parts: 'parts', avg: 'average',
+    footSrc: 'Source.', footWhat: 'What counts.', what: (n) => `An "A2 part" is one skill section of an A2 lesson (word cards, a reading part, a writing task, a listening part or a speaking task) that the app records as finished. The course has ${n}. Grammar, readers and review pages are counted separately as extras. Accuracy uses only parts that have a score.`,
+  },
+  ar: {
+    eyebrow: 'English Path · FND 68 · مقرر A2', title: 'كيف يتقدّم طلابك في مستوى A2', conf: 'سرّي: هذه الصفحة تحتوي على أسماء الطلاب. احتفظ بها على هذا الجهاز.',
+    asof: (a) => `البيانات حتى ${a}. قراءة فقط من قاعدة بيانات الفصل على الإنترنت.`,
+    warnT: 'مقرر A2 ما زال قيد المراجعة', warnB: 'يجري التحقق من محتوى A2 مقابل إطار CEFR A2 وصيغة اختبار A2 Key، لذا قد تتغير بعض الدروس والموضوعات. النسبة العالية تعني "أنهى أجزاء كثيرة" وليس "جاهز لاختبار A2 Key".',
+    heroCap: 'طالبًا بدؤوا مقرر A2', skills: { vocabulary: 'المفردات', reading: 'القراءة', writing: 'الكتابة', listening: 'الاستماع', speaking: 'التحدث' },
+    kStarted: 'بدؤوا A2', kStartedN: 'أنهوا جزءًا واحدًا على الأقل', kAvg: 'متوسط التقدم في A2', kAvgN: (n) => `من أصل ${n} جزءًا`, kParts: 'أجزاء A2 المنجزة', kPartsN: 'للفصل كله',
+    kAcc: 'الدقة في A2', kAccN: 'الإجابات الصحيحة في الأجزاء المصححة', kLess: 'دروس A2 مكتملة', kLessN: 'المهارات الخمس منجزة في الدرس',
+    p0: 'لم يبدأ أي طالب مقرر A2 بعد.', p0b: 'جميع الطلاب ما زالوا في مقرر A1. ستمتلئ هذه الصفحة عندما يفتحون دروس A2.',
+    pStart: (a, b) => `بدأ ${a} من ${b} طلاب مقرر A2.`, pStartB: (n) => n ? `${n} لم يفتحوه بعد.` : 'الجميع فتحوه.',
+    pTop: (n, p) => `${n} هو الأكثر تقدمًا، بنسبة ${p}% من المقرر.`, pTopB: 'انظر الجدول في الأسفل لكل طالب.',
+    pSkill: (s, p) => `${s} هي المهارة الأقل تدريبًا (${p}% من أجزائها لمن بدؤوا).`, pSkillB: 'يميل الطلاب إلى تخطيها؛ يمكنك إسنادها كمهمة.',
+    pAcc: (s, p) => `${s} هي الأقل دقة، ${p}%.`, pAccB: 'تستحق المراجعة في الصف.',
+    standT: 'موقع كل طالب في A2', standS: 'مجمّعون حسب ما أنهوه من مقرر A2.',
+    st: ['متقدم في A2 (25%+)', 'في الطريق (20+ جزءًا)', 'بدأ للتو', 'لم يبدأ A2'],
+    skillT: 'توازن المهارات', skillS: 'الشريط: نسبة أجزاء كل مهارة التي أنجزها من بدؤوا A2. اليسار: الدقة في هذه المهارة.',
+    unitT: 'التقدم حسب الوحدة', unitS: 'نسبة أجزاء كل وحدة التي أنهاها كل طالب. يظهر فقط من بدأ A2.',
+    hardT: 'أصعب أجزاء A2 حتى الآن', hardS: 'أدنى متوسط درجات، حيث أنجز الجزء 3 طلاب على الأقل.', hardNone: 'لا توجد بيانات كافية بعد: يظهر الجزء هنا عندما ينجزه 3 طلاب.',
+    dayT: 'نشاط A2 حسب اليوم', dayS: 'أجزاء A2 المنجزة كل يوم (حسب ساعة الهاتف، بتوقيت الرياض).', dayNone: 'لم يُسجَّل أي نشاط في A2 بعد.',
+    contT: 'محتوى مقرر A2', contS: 'عدد الأجزاء في كل وحدة في التطبيق اليوم (لكل وحدة 5 دروس).',
+    allT: 'جميع الطلاب', allS: 'اضغط على العنوان للترتيب.', search: 'ابحث عن اسم',
+    cols: ['رقم', 'الطالب', 'المستوى', 'دروس A1', 'أجزاء A2', 'نسبة A2', 'الدقة', 'أضعف مهارة', 'آخر يوم A2', 'الخطوة التالية'],
+    next: { none: 'افتح A2 الوحدة 1، الدرس 1', unit: (u) => `أكمل الوحدة ${u}`, skill: (s) => `أنجز أجزاء ${s}` },
+    unit: 'الوحدة', lesson: 'الدرس', students: 'طلاب', parts: 'أجزاء', avg: 'المتوسط',
+    footSrc: 'المصدر.', footWhat: 'ما الذي يُحتسب.', what: (n) => `"جزء A2" هو قسم مهارة واحد من درس A2 (بطاقات الكلمات، جزء قراءة، مهمة كتابة، جزء استماع أو مهمة تحدث) يسجّله التطبيق كمنجز. في المقرر ${n} جزءًا. صفحات القواعد والقصص والمراجعة تُحتسب منفصلة كإضافات. الدقة تعتمد فقط على الأجزاء التي لها درجة.`,
+  },
+};
+let L = localStorage.getItem('ep-a2-lang') === 'ar' ? 'ar' : 'en';
+const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); return e; };
+const tip = document.getElementById('tip');
+const showTip = (ev, a, b) => { tip.replaceChildren(h('strong', {}, a), b ? h('span', { class: 't2' }, b) : ''); tip.hidden = false; const x = Math.min(ev.clientX + 12, innerWidth - 290); tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; };
+const hideTip = () => { tip.hidden = true; };
+const card = (title, sub, ...body) => h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('div', {}, h('h2', {}, title), sub ? h('p', {}, sub) : '')), ...body);
+const shade = (p) => p === 0 ? 'var(--page)' : `color-mix(in srgb, var(--s1) ${Math.round(18 + p * 0.82)}%, var(--surface))`;
+
+function render() {
+  const t = T[L];
+  document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
+  document.getElementById('asof').textContent = t.asof(D.asof);
+  document.getElementById('warn').replaceChildren(h('b', {}, t.warnT), t.warnB);
+
+  const st = D.students, N = st.length;
+  const started = st.filter((s) => s.parts > 0);
+  const totalParts = st.reduce((a, s) => a + s.parts, 0);
+  const avgPct = N ? (st.reduce((a, s) => a + s.pct, 0) / N) : 0;
+  let sc = 0, tt = 0; // class accuracy weighted by parts
+  const accs = started.filter((s) => s.acc !== null);
+  const classAcc = accs.length ? Math.round(accs.reduce((a, s) => a + s.acc * s.parts, 0) / accs.reduce((a, s) => a + s.parts, 0)) : null;
+  const skillAgg = SK.map((k) => {
+    const done = started.reduce((a, s) => a + s.skills[k].done, 0);
+    const possible = started.length * D.skillParts[k];
+    const as = started.filter((s) => s.skills[k].acc !== null);
+    const acc = as.length ? Math.round(as.reduce((a, s) => a + s.skills[k].acc * s.skills[k].done, 0) / as.reduce((a, s) => a + s.skills[k].done, 0)) : null;
+    return { k, done, share: possible ? Math.round((done / possible) * 1000) / 10 : 0, acc };
+  });
+
+  document.getElementById('hero').replaceChildren(String(started.length), h('small', {}, `/ ${N}`));
+  const pts = [];
+  if (!started.length) pts.push([t.p0, t.p0b]);
+  else {
+    pts.push([t.pStart(started.length, N), t.pStartB(N - started.length)]);
+    const top = [...started].sort((a, b) => b.pct - a.pct)[0]; pts.push([t.pTop(top.name, top.pct), t.pTopB]);
+    const low = [...skillAgg].sort((a, b) => a.share - b.share)[0]; pts.push([t.pSkill(t.skills[low.k], low.share), t.pSkillB]);
+    const la = skillAgg.filter((x) => x.acc !== null).sort((a, b) => a.acc - b.acc)[0]; if (la && la.acc < 70) pts.push([t.pAcc(t.skills[la.k], la.acc), t.pAccB]);
+  }
+  document.getElementById('points').replaceChildren(...pts.map(([a, b]) => h('li', {}, h('b', {}, a), h('span', {}, b))));
+
+  const tile = (label, value, note) => h('div', { class: 'tile' }, h('div', { class: 'label' }, label), h('div', { class: 'value' }, value), h('div', { class: 'note' }, note));
+  document.getElementById('kpis').replaceChildren(
+    tile(t.kStarted, `${started.length}/${N}`, t.kStartedN),
+    tile(t.kAvg, `${avgPct.toFixed(1)}%`, t.kAvgN(D.totalParts)),
+    tile(t.kParts, totalParts, t.kPartsN),
+    tile(t.kAcc, classAcc === null ? '—' : `${classAcc}%`, t.kAccN),
+    tile(t.kLess, st.reduce((a, s) => a + s.lessonsFull, 0), t.kLessN));
+
+  const cards = [];
+  // where each student stands
+  const band = (s) => s.parts === 0 ? 3 : s.pct >= 25 ? 0 : s.parts >= 20 ? 1 : 2;
+  const groups = [0, 1, 2, 3].map((i) => st.filter((s) => band(s) === i));
+  const cols = ['var(--o1)', 'var(--o2)', 'var(--o3)', 'var(--o5)'], txt = ['var(--o1t)', 'var(--o2t)', 'var(--o3t)', 'var(--o5t)'];
+  cards.push(card(t.standT, t.standS,
+    h('div', { class: 'seg' }, ...groups.map((g, i) => g.length ? h('div', { class: 'part', style: `flex:${g.length};background:${cols[i]};color:${txt[i]}`, onmousemove: (e) => showTip(e, `${t.st[i]}: ${g.length}`, g.map((s) => s.name).join(', ')), onmouseleave: hideTip }, h('span', {}, g.length)) : '')),
+    h('div', { class: 'legend' }, ...t.st.map((s, i) => h('span', {}, h('i', { style: `background:${cols[i]}` }), `${s} (${groups[i].length})`))),
+    h('details', {}, h('summary', {}, t.allT), h('div', { class: 'groups' }, ...groups.map((g, i) => h('div', {}, h('h3', {}, h('i', { style: `background:${cols[i]}` }), t.st[i]), h('ul', {}, ...g.map((s) => h('li', {}, s.name)))))))));
+
+  // skill balance
+  cards.push(card(t.skillT, t.skillS, h('div', { class: 'skills' }, ...skillAgg.map((x) => h('div', { class: 'sk' }, h('b', {}, t.skills[x.k]), h('div', { class: 'meter' }, h('i', { style: `width:${Math.min(100, x.share)}%` })), h('span', { class: 'v' }, `${x.share}% · ${x.acc === null ? '—' : x.acc + '%'}`))))));
+
+  // unit heat map
+  const shown = [...started].sort((a, b) => b.pct - a.pct);
+  cards.push(card(t.unitT, t.unitS, shown.length ? h('div', { class: 'tablewrap' }, h('table', { class: 'heat' },
+    h('thead', {}, h('tr', {}, h('th', {}, ''), ...D.units.map((u) => h('th', { title: u.title }, `U${u.n}`)))),
+    h('tbody', {}, ...shown.map((s) => h('tr', {}, h('td', { class: 'n' }, s.name), ...D.units.map((u) => { const p = s.units[u.n] || 0; return h('td', { class: 'c', style: `background:${shade(p)};color:${p >= 55 ? '#fff' : 'var(--ink2)'}`, onmousemove: (e) => showTip(e, `${s.name} · ${t.unit} ${u.n}`, `${p}% · ${u.title}`), onmouseleave: hideTip }, p ? p : '·'); }))))))
+    : h('p', { class: 'empty' }, t.p0)));
+
+  // hardest parts
+  cards.push(card(t.hardT, t.hardS, D.hard.length ? h('div', { class: 'rows' }, ...D.hard.map(([id, u, ln, lt, skill, label, avg, n]) => h('div', { class: 'row', tabindex: 0 },
+    h('span', { class: 'name' }, `U${u} L${ln} · ${t.skills[skill]} ${label}`, h('em', {}, lt)), h('span', { class: 'track' }, h('i', { class: 'bar', style: `width:${avg}%` })), h('span', { class: 'val' }, `${avg}% · ${n}`))))
+    : h('p', { class: 'empty' }, t.hardNone)));
+
+  // activity by day
+  if (D.daily.length) {
+    const max = Math.max(...D.daily.map((d) => d[1])), W = 760, H = 160, bw = Math.max(4, Math.floor((W - 40) / D.daily.length) - 2);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H + 24}`); svg.setAttribute('class', 'chart');
+    svg.innerHTML = `<line class="axis" x1="30" x2="${W}" y1="${H}" y2="${H}"/>` + D.daily.map(([d, n], i) => { const x = 32 + i * (bw + 2), hh = Math.max(2, (n / max) * (H - 10)); return `<rect class="col" x="${x}" y="${H - hh}" width="${bw}" height="${hh}" rx="2"><title>${d}: ${n}</title></rect>` + (i % Math.ceil(D.daily.length / 8) === 0 ? `<text x="${x}" y="${H + 16}">${d.slice(5)}</text>` : ''); }).join('') + `<text x="0" y="12">${max}</text>`;
+    cards.push(card(t.dayT, t.dayS, h('div', { class: 'chartwrap' }, svg)));
+  } else cards.push(card(t.dayT, t.dayS, h('p', { class: 'empty' }, t.dayNone)));
+
+  // all students table
+  const weakest = (s) => { const xs = SK.map((k) => [k, s.skills[k].done / D.skillParts[k]]).sort((a, b) => a[1] - b[1]); return s.parts ? xs[0][0] : null; };
+  const nextStep = (s) => { if (!s.parts) return t.next.none; const w = weakest(s); const behind = s.skills[w].done / D.skillParts[w] < 0.5 * Math.max(...SK.map((k) => s.skills[k].done / D.skillParts[k])); if (behind) return t.next.skill(t.skills[w]); const u = D.units.find((u) => (s.units[u.n] || 0) < 100); return t.next.unit(u ? u.n : 14); };
+  const rows = st.map((s) => ({ s, v: [s.no, s.name, s.level || '', s.a1, s.parts, s.pct, s.acc, weakest(s) ? t.skills[weakest(s)] : '—', s.last || '—', nextStep(s)] }));
+  let sortBy = 0, dir = 1, q = '';
+  const tbody = h('tbody');
+  const draw = () => { const r = rows.filter((x) => x.s.name.toLowerCase().includes(q)).sort((a, b) => { const A = a.v[sortBy], B = b.v[sortBy]; return (A === null ? -1 : B === null ? 1 : A > B ? 1 : A < B ? -1 : 0) * dir; });
+    tbody.replaceChildren(...r.map(({ v }) => h('tr', {}, ...v.map((x, i) => h('td', { class: [0, 3, 4, 5, 6].includes(i) ? 'num' : i >= 7 ? 'small' : '' }, i === 5 ? `${x}%` : i === 6 ? (x === null ? '—' : `${x}%`) : x))))); };
+  const thead = h('thead', {}, h('tr', {}, ...t.cols.map((c, i) => h('th', { class: [0, 3, 4, 5, 6].includes(i) ? 'num' : '' }, h('button', { type: 'button', onclick: () => { dir = sortBy === i ? -dir : (i >= 3 && i <= 6 ? -1 : 1); sortBy = i; draw(); } }, c)))));
+  const search = h('input', { class: 'search', type: 'search', placeholder: t.search, 'aria-label': t.search, oninput: (e) => { q = e.target.value.toLowerCase(); draw(); } });
+  draw();
+  cards.push(card(t.allT, t.allS, h('p', { style: 'margin-bottom:10px' }, search), h('div', { class: 'tablewrap' }, h('table', {}, thead, tbody))));
+
+  // course content
+  cards.push(card(t.contT, t.contS, h('div', { class: 'rows' }, ...D.units.map((u) => h('div', { class: 'row' }, h('span', { class: 'name' }, `${t.unit} ${u.n}`, h('em', {}, u.title)), h('span', { class: 'track' }, h('i', { class: 'bar', style: `width:${(u.parts / 90) * 100}%` })), h('span', { class: 'val' }, `${u.parts} ${t.parts}`))))));
+
+  document.getElementById('cards').replaceChildren(...cards);
+  document.getElementById('foot').replaceChildren(
+    h('p', {}, h('b', {}, t.footSrc), ' ', D.source),
+    h('p', {}, h('b', {}, t.footWhat), ' ', t.what(D.totalParts)),
+    ...D.notes.map((n) => h('p', {}, n)));
+}
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { L = b.dataset.lang; localStorage.setItem('ep-a2-lang', L); render(); }));
+render();
+})();
+</script>
+</body>
+</html>
