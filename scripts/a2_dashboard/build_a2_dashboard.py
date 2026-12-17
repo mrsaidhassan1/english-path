@@ -68,7 +68,8 @@ for s in D['students']:
         'parts': len(parts), 'extras': len(extras), 'lessonsFull': lessons_full,
         'pct': round(100 * len(parts) / TOTAL_PARTS, 1), 'acc': round(100 * sc / tt) if tt else None,
         'units': {str(u): round(100 * n / UNIT_PARTS[u]) for u, n in units.items()},
-        'skills': {k: {'done': v[2], 'acc': round(100 * v[0] / v[1]) if v[1] else None} for k, v in sk.items()},
+        'skills': {k: {'done': v[2], 'acc': round(100 * v[0] / v[1]) if v[1] else None, 'sc': v[0], 'tt': v[1]} for k, v in sk.items()},
+        'sc': sc, 'tt': tt,
         'first': dates[0] if dates else None, 'last': dates[-1] if dates else None,
         'detail': [{'id': k, **v} for k, v in sorted(a2.items())],
     })

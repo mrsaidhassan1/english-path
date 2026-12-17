@@ -264,7 +264,8 @@ const T = {
     footSrc: 'المصدر.', footWhat: 'ما الذي يُحتسب.', what: (n) => `"جزء A2" هو قسم مهارة واحد من درس A2 (بطاقات الكلمات، جزء قراءة، مهمة كتابة، جزء استماع أو مهمة تحدث) يسجّله التطبيق كمنجز. في المقرر ${n} جزءًا. صفحات القواعد والقصص والمراجعة تُحتسب منفصلة كإضافات. الدقة تعتمد فقط على الأجزاء التي لها درجة.`,
   },
 };
-let L = localStorage.getItem('ep-a2-lang') === 'ar' ? 'ar' : 'en';
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* settings not available */ } } };
+let L = store.get('ep-a2-lang') === 'ar' ? 'ar' : 'en';
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c)); return e; };
 const tip = document.getElementById('tip');
 const showTip = (ev, a, b) => { tip.replaceChildren(h('strong', {}, a), b ? h('span', { class: 't2' }, b) : ''); tip.hidden = false; const x = Math.min(ev.clientX + 12, innerWidth - 290); tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; };
@@ -284,14 +285,13 @@ function render() {
   const started = st.filter((s) => s.parts > 0);
   const totalParts = st.reduce((a, s) => a + s.parts, 0);
   const avgPct = N ? (st.reduce((a, s) => a + s.pct, 0) / N) : 0;
-  let sc = 0, tt = 0; // class accuracy weighted by parts
-  const accs = started.filter((s) => s.acc !== null);
-  const classAcc = accs.length ? Math.round(accs.reduce((a, s) => a + s.acc * s.parts, 0) / accs.reduce((a, s) => a + s.parts, 0)) : null;
+  const csc = st.reduce((a, s) => a + s.sc, 0), ctt = st.reduce((a, s) => a + s.tt, 0);
+  const classAcc = ctt ? Math.round((100 * csc) / ctt) : null; // correct answers / questions
   const skillAgg = SK.map((k) => {
     const done = started.reduce((a, s) => a + s.skills[k].done, 0);
     const possible = started.length * D.skillParts[k];
-    const as = started.filter((s) => s.skills[k].acc !== null);
-    const acc = as.length ? Math.round(as.reduce((a, s) => a + s.skills[k].acc * s.skills[k].done, 0) / as.reduce((a, s) => a + s.skills[k].done, 0)) : null;
+    const ksc = started.reduce((a, s) => a + s.skills[k].sc, 0), ktt = started.reduce((a, s) => a + s.skills[k].tt, 0);
+    const acc = ktt ? Math.round((100 * ksc) / ktt) : null;
     return { k, done, share: possible ? Math.round((done / possible) * 1000) / 10 : 0, acc };
   });
 
@@ -369,7 +369,7 @@ function render() {
     h('p', {}, h('b', {}, t.footWhat), ' ', t.what(D.totalParts)),
     ...D.notes.map((n) => h('p', {}, n)));
 }
-document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { L = b.dataset.lang; localStorage.setItem('ep-a2-lang', L); render(); }));
+document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { L = b.dataset.lang; store.set('ep-a2-lang', L); render(); }));
 render();
 })();
 </script>
