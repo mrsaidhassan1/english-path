@@ -336,7 +336,7 @@ function WordGrid({ words, title }: { words: (A2Lesson['words'][number] & { wher
 const SKILL_PAGE = {
   reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.', Icon: LibraryBig },
   writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Writing Part 6 (an email) and Part 7 (a picture story) of every lesson. Your teacher reads what you write.', Icon: PenLine },
-  speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Three A2 Key-style Speaking exams in every unit, at Lessons 1, 3 and 5, each on its lesson’s topic. Lessons 2 and 4 have Part 1 and Part 2 practice.', Icon: Mic },
+  speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Three A2 KET-style Speaking exams in every unit, at Lessons 1, 3 and 5, each on its lesson’s topic. Lessons 2 and 4 have Part 1 and Part 2 practice.', Icon: Mic },
   listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
 
@@ -435,7 +435,7 @@ function A2SpeakingPage() {
 
   return (
     <div>
-      <PageHeader title={page.title} ar={page.ar} sub="Three A2 Key-style Speaking exams in every unit, at Lessons 1, 3 and 5." icon={<Icon />} />
+      <PageHeader title={page.title} ar={page.ar} sub="Three A2 KET-style Speaking exams in every unit, at Lessons 1, 3 and 5." icon={<Icon />} />
 
       {/* 1. next exam */}
       <Card className="mb-4 overflow-hidden p-0">
@@ -526,7 +526,7 @@ function A2SpeakingPage() {
         <ol className="mt-3 list-decimal space-y-2 pl-6 text-navy-700">
           <li><b>Warm-up (Part 1):</b> the examiner asks you about yourself. Answer in full sentences and add one more idea.</li>
           <li><b>Picture card (Part 2):</b> talk with your partner about the pictures. Say what you like and why, and ask “What about you?”</li>
-          <li><b>AI practice:</b> when you join your class online, the AI Teacher gives feedback after each answer, Sara (the AI Student) talks with you, and you get an AI grade in A2 Key bands. Your teacher marks pronunciation.</li>
+          <li><b>AI practice:</b> when you join your class online, the AI Teacher gives feedback after each answer, Sara (the AI Student) talks with you, and you get an AI grade in A2 KET bands. Your teacher marks pronunciation.</li>
         </ol>
         <Ar className="mt-2 text-navy-600">الجزء الأول: أسئلة عنك. الجزء الثاني: تحدث مع زميلك عن الصور. تدرّب مع المعلم الذكي والطالبة سارة عند الانضمام إلى صفك عبر الإنترنت.</Ar>
       </details>

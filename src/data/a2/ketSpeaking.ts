@@ -1,4 +1,4 @@
-// The A2 Key-style Speaking Exams: three per unit, at Lessons 1, 3 and 5, each on its own lesson's topic.
+// The A2 KET-style Speaking Exams: three per unit, at Lessons 1, 3 and 5, each on its own lesson's topic.
 // 20 exams come from EFL Instructor Agent/build/ket_speaking/export_app.py (moved to their topic's lesson);
 // 22 were written for the app (Units 7-14) with emoji picture cards (public/a2/speaking/u*-d*.svg).
 // Lessons 2 and 4 keep their Speaking Part 1 / Part 2.
