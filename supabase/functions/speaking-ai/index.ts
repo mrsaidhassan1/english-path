@@ -140,12 +140,15 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const action = body.action === 'grade' ? 'grade' : body.action === 'turn' ? 'turn' : null;
     if (!action) return json({ error: 'unknown action' }, 400);
+    const exam = cleanExam(body.exam);
+    const history = cleanHistory(body.history);
+    const answer = clip(body.answer);
+    // check the request before it counts against the learner's daily limit
+    if (action === 'turn' && !answer) return json({ error: 'Say something first.' }, 400);
+    if (action === 'grade' && !history.some((l) => l.who === 'student')) return json({ error: 'Answer some questions first.' }, 400);
     const { data: used, error: limitErr } = await admin.rpc('ai_speaking_use', { p_user: user.id, p_kind: action, p_limit: LIMITS[action] });
     if (limitErr) throw limitErr;
     if (used === false) return json({ error: 'You have used all your AI speaking practice for today. Try again tomorrow.' }, 429);
-
-    const exam = cleanExam(body.exam);
-    const history = cleanHistory(body.history);
     const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY')! });
     const examText = `Exam topic: ${exam.title} (picture card: ${exam.theme}: ${exam.pictures.join(', ')}).
 Part 1 questions: ${exam.questions.join(' | ')}
@@ -153,8 +156,6 @@ Useful phrases for the learner: ${exam.phrases.join(' | ')}`;
 
     if (action === 'turn') {
       const mode = body.mode === 'partner' ? 'partner' : 'teacher';
-      const answer = clip(body.answer);
-      if (!answer) return json({ error: 'Say something first.' }, 400);
       const role = mode === 'partner'
         ? `You are two people at once. (1) A kind English TEACHER who gives quick feedback on the learner's last answer.
 (2) "Sara" or "Omar", an AI STUDENT at A2 level who is the learner's partner in Part 2. As the partner, give your own
@@ -174,7 +175,6 @@ Sometimes use a useful phrase from the list so the learner hears it. Never corre
     }
 
     // grade
-    if (!history.some((l) => l.who === 'student')) return json({ error: 'Answer some questions first.' }, 400);
     const msg = await client.beta.messages.create({
       model: GRADE_MODEL, max_tokens: 4000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
