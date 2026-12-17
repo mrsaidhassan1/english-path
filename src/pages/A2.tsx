@@ -55,7 +55,7 @@ export default function A2Routes() {
       <Route path="reading/ket" element={<Navigate to="/a2/reading" replace />} />
       <Route path="stories" element={<A2Stories />} />
       <Route path="writing" element={<A2SkillList skill="writing" />} />
-      <Route path="speaking" element={<A2SkillList skill="speaking" />} />
+      <Route path="speaking" element={<A2SpeakingPage />} />
       <Route path="listening" element={<A2SkillList skill="listening" />} />
       <Route path="grammar" element={<A2ExtraList kind="grammar" />} />
       <Route path="conversations" element={<A2ExtraList kind="conversation" />} />
@@ -336,7 +336,7 @@ function WordGrid({ words, title }: { words: (A2Lesson['words'][number] & { wher
 const SKILL_PAGE = {
   reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.', Icon: LibraryBig },
   writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Writing Part 6 (an email) and Part 7 (a picture story) of every lesson. Your teacher reads what you write.', Icon: PenLine },
-  speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Part 1 interview questions and Part 2 discussion cards for every lesson.', Icon: Mic },
+  speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Three A2 Key-style Speaking exams in every unit, at Lessons 1, 3 and 5, each on its lesson’s topic. Lessons 2 and 4 have Part 1 and Part 2 practice.', Icon: Mic },
   listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
 
@@ -396,6 +396,66 @@ function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
   );
 }
 
+
+// A2 Speaking (/a2/speaking): each unit's three KET-style exams (Lessons 1, 3 and 5) first, then the Part 1 and
+// Part 2 practice of Lessons 2 and 4. The picture cards are shown on screen only (no PDFs).
+function A2SpeakingPage() {
+  const { learner: s } = useLearner();
+  const { Icon, ...page } = SKILL_PAGE.speaking;
+  const all = A2_UNITS.flatMap((u) => u.lessons.flatMap((l) => l.parts.filter((p) => p.skill === 'speaking' && p.label === 'KET Exam')));
+  const doneExams = all.filter((p) => partDone(s, p)).length;
+  return (
+    <div>
+      <PageHeader title={page.title} ar={page.ar} sub={page.sub} icon={<Icon />} />
+      <Card className="mb-4 p-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <ProgressRing pct={(doneExams / Math.max(1, all.length)) * 100} />
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-bold text-navy">{doneExams} of {all.length} Speaking exams done</p>
+            <p className="text-navy-600">Each exam has warm-up questions and a picture card to talk about with your partner.</p>
+            <p className="text-navy-600">When you join your class online, you can also practise with the <b>AI Teacher</b> (feedback after each answer), talk with <b>Sara, the AI Student</b>, and get an <b>AI grade</b> in A2 Key bands. Your teacher marks pronunciation.</p>
+            <Ar className="text-navy-600">ثلاثة اختبارات محادثة في كل وحدة: الدروس 1 و3 و5. تدرّب مع المعلم الذكي والطالبة سارة عند الانضمام إلى صفك عبر الإنترنت.</Ar>
+          </div>
+        </div>
+      </Card>
+      <div className="space-y-4">
+        {A2_UNITS.map((u) => {
+          const exams = u.lessons.flatMap((l) => l.parts.filter((p) => p.skill === 'speaking' && p.label === 'KET Exam').map((p) => ({ l, p })));
+          const practice = u.lessons.map((l) => ({ l, parts: l.parts.filter((p) => p.skill === 'speaking' && p.label !== 'KET Exam') })).filter((x) => x.parts.length);
+          return (
+            <Card key={u.id} className="p-4">
+              <h2 className="mb-2 text-lg font-bold text-navy">Unit {u.n}</h2>
+              <div className="grid gap-2 md:grid-cols-3">
+                {exams.map(({ l, p }) => {
+                  const done = partDone(s, p);
+                  const title = p.lesson.title.replace(/^KET Exam: /, '');
+                  return (
+                    <Link key={p.id} to={partUrl(l, p)} className={`flex min-h-[44px] items-start gap-2 rounded-2xl border p-3 ${done ? 'border-mint-200 bg-mint-50' : 'border-navy-100 bg-white hover:bg-navy-50'}`}>
+                      <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full ${done ? 'bg-mint text-white' : 'border-2 border-navy-200'}`}>{done && <Check size={14} />}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold text-navy-500">Lesson {l.n} · KET Exam</span>
+                        <b className="block text-navy">{title}</b>
+                        {l.title !== title && <span className="block text-sm text-navy-600">Lesson topic: {l.title}</span>}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+              {practice.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-sm font-semibold text-navy-500">Practice:</span>
+                  {practice.flatMap(({ l, parts }) => parts.map((p) => (
+                    <Link key={p.id} to={partUrl(l, p)} className={`rounded-full px-3 py-1 text-sm font-semibold ${partDone(s, p) ? 'bg-mint text-white' : 'bg-navy-50 text-navy hover:bg-navy-100'}`}>Lesson {l.n} · {p.label}</Link>
+                  )))}
+                </div>
+              )}
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 // ------------------------------------------------------------------ Grammar, Conversations, Practice, Review
 const EXTRA_PAGE: Record<A2ExtraKind, { title: string; ar: string; sub: string; path: string; Icon: typeof BookOpen }> = {
