@@ -137,6 +137,7 @@ function buildLesson(u: RawUnit, l: RawLesson): A2Lesson {
       { kind: 'speak', id: `${base}-speak-ket-a`, title: `A2 KET Speaking Exam · ${exam.title}`, prompt: 'Warm up with the questions. Then look at the picture card and talk with your partner.', promptAr: 'ابدأ بأسئلة التهيئة، ثم انظر إلى بطاقة الصور وتحدث مع زميلك.',
         task: { title: exam.title, steps: [...exam.warm, `Talk with your partner about the pictures of ${exam.theme}. Which do you like best? Why?`],
           picture: { src: exam.picture, alt: `Picture card: ${exam.theme}` },
+          ai: { title: exam.title, theme: exam.theme, pictures: exam.pics ?? [], questions: exam.warm, phrases: exam.say },
           usefulLanguage: [...exam.say.map((x) => [x, ''] as [string, string]), ['I think …', 'أعتقد …'], ['I prefer … because …', 'أفضّل … لأن …'], ['Me too. / I agree.', 'وأنا كذلك. / أوافق.'], ['What about you?', 'ماذا عنك؟']] }, tags: t('speaking') }));
     return { id: base, unit: u.n, n: l.n, title: l.title, topic: l.topic === l.title ? '' : l.topic, vocabTitle: l.vocabTitle, words: l.words, parts };
   }

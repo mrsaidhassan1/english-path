@@ -2,7 +2,7 @@
 // 20 exams come from EFL Instructor Agent/build/ket_speaking/export_app.py (moved to their topic's lesson);
 // 22 were written for the app (Units 7-14) with emoji picture cards (public/a2/speaking/u*-d*.svg).
 // Lessons 2 and 4 keep their Speaking Part 1 / Part 2.
-export interface KetSpeakingExam { title: string; theme: string; picture: string; warm: string[]; say: string[] }
+export interface KetSpeakingExam { title: string; theme: string; picture: string; pics?: string[]; warm: string[]; say: string[] }
 
 export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
   "a2-u1-d1": {
@@ -369,6 +369,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Money and Places",
     "theme": "ways to spend a free day",
     "picture": "a2/speaking/u7-d5.svg",
+    "pics": [
+      "shopping",
+      "a restaurant",
+      "a museum",
+      "a park with a view",
+      "an event"
+    ],
     "warm": [
       "How do you usually spend your money?",
       "Have you ever borrowed money from a friend?",
@@ -387,6 +394,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Appointments and ID",
     "theme": "places where you need an appointment",
     "picture": "a2/speaking/u8-d1.svg",
+    "pics": [
+      "a clinic",
+      "a dentist",
+      "a barber",
+      "a passport office",
+      "a bank"
+    ],
     "warm": [
       "How do you make an appointment with a doctor?",
       "Do you have a passport?",
@@ -405,6 +419,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Light at Night",
     "theme": "lights at night",
     "picture": "a2/speaking/u8-d3.svg",
+    "pics": [
+      "city lights",
+      "stars in the sky",
+      "a lamp",
+      "a phone screen",
+      "a candle"
+    ],
     "warm": [
       "Can you see the stars from your home?",
       "Do you sleep with the light on or off?",
@@ -423,6 +444,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Learning to Drive",
     "theme": "ways to learn a new skill",
     "picture": "a2/speaking/u8-d5.svg",
+    "pics": [
+      "driving lessons",
+      "a teacher",
+      "online videos",
+      "a book",
+      "help from your father"
+    ],
     "warm": [
       "Can you drive?",
       "Is traffic a problem in your city?",
@@ -441,6 +469,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Going Shopping",
     "theme": "places to go shopping",
     "picture": "a2/speaking/u9-d1.svg",
+    "pics": [
+      "a supermarket",
+      "a mall",
+      "a market",
+      "an online shop",
+      "a small corner shop"
+    ],
     "warm": [
       "Where do you usually go shopping?",
       "Do you make a shopping list?",
@@ -459,6 +494,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Good at Business",
     "theme": "jobs in business",
     "picture": "a2/speaking/u9-d3.svg",
+    "pics": [
+      "a manager",
+      "a hotel owner",
+      "a tour guide",
+      "a shop owner",
+      "an online seller"
+    ],
     "warm": [
       "Would you like to have your own business?",
       "Who is the most hard-working person you know?",
@@ -477,6 +519,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Meeting Friends in the City",
     "theme": "places to meet friends",
     "picture": "a2/speaking/u9-d5.svg",
+    "pics": [
+      "a café",
+      "a metro station",
+      "a mall",
+      "a square",
+      "a stadium"
+    ],
     "warm": [
       "Where do you meet your friends?",
       "How do you arrange to meet?",
@@ -495,6 +544,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Technology Every Day",
     "theme": "technology we use",
     "picture": "a2/speaking/u10-d1.svg",
+    "pics": [
+      "a smartphone",
+      "a laptop",
+      "a games console",
+      "a robot",
+      "a smart watch"
+    ],
     "warm": [
       "What technology do you use every day?",
       "Do you shop online?",
@@ -513,6 +569,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Amazing Buildings",
     "theme": "buildings to visit",
     "picture": "a2/speaking/u10-d3.svg",
+    "pics": [
+      "a tall tower",
+      "an old mosque",
+      "a stadium",
+      "a factory",
+      "a museum"
+    ],
     "warm": [
       "Do you like modern buildings?",
       "What is the most famous building in your city?",
@@ -531,6 +594,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "A Night Away",
     "theme": "places to sleep away from home",
     "picture": "a2/speaking/u10-d5.svg",
+    "pics": [
+      "a tent",
+      "a hotel",
+      "a relative's house",
+      "a university room",
+      "a camper van"
+    ],
     "warm": [
       "Have you ever slept in a tent?",
       "What do you take when you go camping?",
@@ -549,6 +619,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Sounds Around Us",
     "theme": "sounds we hear",
     "picture": "a2/speaking/u11-d1.svg",
+    "pics": [
+      "birds",
+      "traffic",
+      "a bell",
+      "rain",
+      "an alarm clock"
+    ],
     "warm": [
       "What sounds can you hear at home?",
       "Is your street noisy or quiet?",
@@ -567,6 +644,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Eating Out",
     "theme": "places to eat",
     "picture": "a2/speaking/u11-d3.svg",
+    "pics": [
+      "a restaurant",
+      "a fast-food place",
+      "a seafood restaurant",
+      "a café",
+      "a picnic"
+    ],
     "warm": [
       "Do you like eating in restaurants?",
       "Do you book a table before you go?",
@@ -585,6 +669,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "An Invitation",
     "theme": "places to visit with friends",
     "picture": "a2/speaking/u11-d5.svg",
+    "pics": [
+      "a picnic in a valley",
+      "a friend's flat",
+      "the beach",
+      "the desert",
+      "a bowling centre"
+    ],
     "warm": [
       "Have you invited friends to your home?",
       "Do you like picnics?",
@@ -603,6 +694,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Saving Money",
     "theme": "things people save for",
     "picture": "a2/speaking/u12-d1.svg",
+    "pics": [
+      "a car",
+      "a new phone",
+      "a trip",
+      "a gift",
+      "a course"
+    ],
     "warm": [
       "Do you save money?",
       "What are you saving for?",
@@ -621,6 +719,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Recycling",
     "theme": "things we can recycle",
     "picture": "a2/speaking/u12-d3.svg",
+    "pics": [
+      "bottles",
+      "paper",
+      "cans",
+      "old clothes",
+      "boxes"
+    ],
     "warm": [
       "What do you recycle at home?",
       "Why is plastic a problem?",
@@ -639,6 +744,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Feeling Ill on Holiday",
     "theme": "things to do on holiday",
     "picture": "a2/speaking/u12-d5.svg",
+    "pics": [
+      "a theme park",
+      "a mall",
+      "a fountain show",
+      "the beach",
+      "resting at the hotel"
+    ],
     "warm": [
       "Where would you like to go on holiday?",
       "Do you like theme park rides?",
@@ -657,6 +769,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "A Place to Live",
     "theme": "homes",
     "picture": "a2/speaking/u13-d1.svg",
+    "pics": [
+      "a house",
+      "a flat",
+      "a villa with a garden",
+      "a quiet street",
+      "a house with a garage"
+    ],
     "warm": [
       "Do you live in a house or a flat?",
       "Is your street quiet or noisy?",
@@ -675,6 +794,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Helping in an Emergency",
     "theme": "people who help in an emergency",
     "picture": "a2/speaking/u13-d3.svg",
+    "pics": [
+      "an ambulance",
+      "firefighters",
+      "the police",
+      "first aid",
+      "calling for help"
+    ],
     "warm": [
       "What is the emergency number in your country?",
       "Have you ever learned first aid?",
@@ -693,6 +819,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Weddings and Saying Sorry",
     "theme": "special family events",
     "picture": "a2/speaking/u13-d5.svg",
+    "pics": [
+      "a wedding",
+      "a new baby",
+      "a graduation",
+      "Eid",
+      "a new home"
+    ],
     "warm": [
       "Have you been to a wedding recently?",
       "How do you say sorry to a friend?",
@@ -711,6 +844,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Waiting",
     "theme": "places where people wait",
     "picture": "a2/speaking/u14-d1.svg",
+    "pics": [
+      "a hospital waiting room",
+      "a car repair shop",
+      "an airport",
+      "a bank",
+      "a bus stop"
+    ],
     "warm": [
       "Where do you often have to wait?",
       "What do you do while you wait?",
@@ -729,6 +869,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "After the Storm",
     "theme": "bad weather",
     "picture": "a2/speaking/u14-d3.svg",
+    "pics": [
+      "a storm",
+      "strong wind",
+      "a flood",
+      "a sandstorm",
+      "a broken tree"
+    ],
     "warm": [
       "Have lessons ever been cancelled because of the weather?",
       "What happens after a storm in your city?",
@@ -747,6 +894,13 @@ export const KET_SPEAKING: Record<string, KetSpeakingExam> = {
     "title": "Travelling and Neighbours",
     "theme": "problems when you travel",
     "picture": "a2/speaking/u14-d5.svg",
+    "pics": [
+      "lost luggage",
+      "a late flight",
+      "a long queue",
+      "noisy neighbours",
+      "a parcel at the wrong door"
+    ],
     "warm": [
       "What do you pack in your suitcase?",
       "Have you ever lost your luggage?",

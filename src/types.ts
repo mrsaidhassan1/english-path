@@ -118,7 +118,11 @@ export interface SpeakingTask {
   model?: string;
   examiner?: string; // the steps are questions an examiner asks: each gets a listen button in this speaker's voice (A2)
   picture?: { src: string; alt: string }; // a picture card to talk about, under public/ (A2 KET Speaking Exam)
+  ai?: AiSpeakingExam; // AI speaking practice (Teacher, Grader, AI Student): see lib/speakingAi.ts
 }
+
+/** What the AI speaking Teacher / Grader / AI Student needs to know about an A2 Key-style Speaking Exam. */
+export interface AiSpeakingExam { title: string; theme: string; pictures: string[]; questions: string[]; phrases: string[] }
 
 export interface WritingTask {
   title: string;

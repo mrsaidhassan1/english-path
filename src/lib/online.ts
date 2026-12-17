@@ -364,3 +364,16 @@ export async function setTeacherPassword(password: string): Promise<void> {
   if (error) throw error;
   pendingPassword = false;
 }
+
+// ------------------------------------------------------------------ AI speaking practice (functions/speaking-ai, phase7_speaking_ai.sql)
+/** Calls the "speaking-ai" Edge Function with this phone's login. Throws an Error with a message a learner can read. */
+export async function speakingAiCall<T>(body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await sb().functions.invoke('speaking-ai', { body });
+  if (error) {
+    let msg = '';
+    try { msg = (await (error as { context?: Response }).context?.json())?.error ?? ''; } catch { /* not JSON */ }
+    if (!msg && /Failed to send a request|FunctionsFetchError|Function not found|404/i.test(String(error.message))) msg = 'AI speaking practice is not set up yet.';
+    throw new Error(msg || 'AI speaking practice is not available right now.');
+  }
+  return data as T;
+}

@@ -6,6 +6,7 @@ import { AudioButton } from '../AudioButton';
 import { Markup } from '../Markup';
 import { DialoguePlayer } from '../DialoguePlayer';
 import { Recorder } from '../Recorder';
+import { AiSpeaking } from './AiSpeaking';
 import { getWord } from '../../data/content';
 import { wordImage } from '../../data/images';
 import { useApp } from '../../store';
@@ -242,6 +243,7 @@ export function Speak({ activity, onDone }: ActivityProps<'speak'>) {
           )}
         </div>
       </div>
+      {t.ai && <AiSpeaking exam={t.ai} />}
       <div className="mt-5 rounded-3xl border-2 border-coral-100 bg-coral-50/50 p-5">
         <h3 className="mb-3 text-xl font-bold text-navy">Your turn 🎤</h3>
         <Recorder onRecorded={() => setRecorded(true)} label="Record my answer" />
