@@ -9,7 +9,7 @@ const lessons = A2_UNITS.flatMap((u) => u.lessons);
 
 describe('A2 KET Speaking Exams', () => {
   it('replaces the old speaking in the lessons that have an exam, and only there', () => {
-    expect(Object.keys(KET_SPEAKING)).toHaveLength(34);
+    expect(Object.keys(KET_SPEAKING)).toHaveLength(42);
     for (const l of lessons) {
       const ids = l.parts.filter((p) => p.skill === 'speaking').map((p) => p.id);
       if (KET_SPEAKING[l.id]) expect(ids, l.id).toEqual([`${l.id}-speak-ket`]);
@@ -17,8 +17,8 @@ describe('A2 KET Speaking Exams', () => {
     }
   });
 
-  it('gives every unit at least two exams, each with its picture card', () => {
-    for (const u of A2_UNITS) expect(u.lessons.filter((l) => KET_SPEAKING[l.id]).length, u.id).toBeGreaterThanOrEqual(2);
+  it('gives every unit three exams, at Lessons 1, 3 and 5, each with its picture card', () => {
+    for (const u of A2_UNITS) expect(u.lessons.filter((l) => KET_SPEAKING[l.id]).map((l) => l.n), u.id).toEqual([1, 3, 5]);
     for (const e of Object.values(KET_SPEAKING)) {
       expect(existsSync(`public/${e.picture}`), e.picture).toBe(true);
       expect(e).not.toHaveProperty('pdf');
