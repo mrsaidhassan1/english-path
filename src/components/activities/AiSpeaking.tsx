@@ -1,8 +1,8 @@
-// AI speaking practice inside an A2 Key-style Speaking Exam:
+// AI speaking practice inside an A2 KET-style Speaking Exam:
 //   Part 1 · the examiner asks the warm-up questions and the AI Teacher gives feedback on every answer;
 //   Part 2 · the AI Student (Sara) talks about the picture card with the learner, and the AI Teacher keeps
 //            giving feedback on every answer;
-//   then the AI Grader marks the whole practice with the A2 Key Speaking criteria: Grammar and Vocabulary,
+//   then the AI Grader marks the whole practice with the A2 KET Speaking criteria: Grammar and Vocabulary,
 //   Interactive Communication and Global Achievement, bands 0-5 (Pronunciation is left to the teacher).
 // Speech is turned into text in the browser; only the text goes to the "speaking-ai" Edge Function.
 import { useState } from 'react';
@@ -191,7 +191,7 @@ function GradeView({ grade }: { grade: AiGrade }) {
   ];
   return (
     <div className="mt-4 rounded-2xl bg-white p-4">
-      <h4 className="mb-2 text-lg font-bold text-navy">AI Grader · A2 Key Speaking criteria</h4>
+      <h4 className="mb-2 text-lg font-bold text-navy">AI Grader · A2 KET Speaking criteria</h4>
       <p className="mb-3 text-navy">{grade.summary}</p>
       <ul className="mb-3 space-y-3">
         {rows.map(([label, b]) => (

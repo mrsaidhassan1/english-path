@@ -1,5 +1,5 @@
 // English Path · Edge Function "speaking-ai": the AI speaking Teacher, Grader and AI Student partner
-// for the A2 Key-style Speaking Exams.
+// for the A2 KET-style Speaking Exams.
 //
 // Deploy: Supabase → Edge Functions → Deploy a new function → Via Editor → name "speaking-ai" → paste this
 // file → Deploy. Keep "Verify JWT" on. Then Edge Functions → Secrets → add ANTHROPIC_API_KEY.
@@ -14,7 +14,7 @@
 //   { action: 'grade', exam, history }
 //        → { grammarVocabulary, interactiveCommunication, globalAchievement (each { band 0-5, reason }),
 //            strengths[], nextSteps[], summary }   Claude Opus 5.5
-//        Criteria and bands follow the A2 Key Speaking assessment scales (A2 Key Handbook for Teachers,
+//        Criteria and bands follow the A2 KET Speaking assessment scales (A2 Key Handbook for Teachers,
 //        Cambridge English), described here in our own words. Pronunciation is left to the teacher.
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -50,7 +50,7 @@ function cleanHistory(x: unknown): Line[] {
 const transcript = (h: Line[]) => h.map((l) => `${l.who.toUpperCase()}: ${l.text}`).join('\n') || '(nothing yet)';
 
 const SHARED = `You work inside English Path, an English course for adult learners in Saudi Arabia at CEFR A2.
-The learner is practising an A2 Key-style Speaking exam. Part 1: the examiner asks personal questions.
+The learner is practising an A2 KET-style Speaking exam. Part 1: the examiner asks personal questions.
 Part 2: two candidates talk together about a picture card and say what they like and why.
 The learner's words come from speech-to-text, so ignore spelling and punctuation, and never comment on pronunciation.
 Keep every sentence you write at A2 level: short, common words, present and past simple, no idioms.
@@ -85,7 +85,7 @@ const GRADE_SCHEMA = {
   },
 };
 
-// The A2 Key Speaking criteria (A2 Key Handbook for Teachers, Cambridge English), in our own words.
+// The A2 KET Speaking criteria (A2 Key Handbook for Teachers, Cambridge English), in our own words.
 // Bands 5, 3 and 1 are described; 4 sits between 3 and 5, 2 between 1 and 3, and 0 is below 1.
 const RUBRIC = `Grade with the three criteria below, each on bands 0-5.
 Bands 5, 3 and 1 are described. Give 4 when the performance has features of both 3 and 5, 2 when it has
@@ -181,7 +181,7 @@ Sometimes use a useful phrase from the list so the learner hears it. Never corre
       output_config: { effort: 'medium', format: { type: 'json_schema', schema: GRADE_SCHEMA } },
       system: `${SHARED}
 
-You are an experienced A2 Key-style speaking GRADER. Grade only what the learner (STUDENT lines) said.
+You are an experienced A2 KET-style speaking GRADER. Grade only what the learner (STUDENT lines) said.
 
 ${RUBRIC}
 

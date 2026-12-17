@@ -1,4 +1,4 @@
-// AI speaking practice for the A2 Key-style Speaking Exams: the browser turns speech into text, the
+// AI speaking practice for the A2 KET-style Speaking Exams: the browser turns speech into text, the
 // "speaking-ai" Edge Function (supabase/functions/speaking-ai) gives feedback (AI Teacher), plays the
 // other candidate (AI Student) and grades the whole practice (AI Grader). No audio is uploaded or saved.
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -8,7 +8,7 @@ import type { AiSpeakingExam } from '../types';
 export interface AiLine { who: 'examiner' | 'student' | 'partner'; text: string }
 export interface AiFeedback { good: string; fix: string; better: string }
 export interface AiBand { band: number; reason: string }
-/** A2 Key Speaking criteria (pronunciation is marked by the teacher, not the AI). */
+/** A2 KET Speaking criteria (pronunciation is marked by the teacher, not the AI). */
 export interface AiGrade { grammarVocabulary: AiBand; interactiveCommunication: AiBand; globalAchievement: AiBand; strengths: string[]; nextSteps: string[]; summary: string }
 
 export const aiSpeakingEnabled = onlineEnabled;

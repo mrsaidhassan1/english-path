@@ -121,7 +121,7 @@ export interface SpeakingTask {
   ai?: AiSpeakingExam; // AI speaking practice (Teacher, Grader, AI Student): see lib/speakingAi.ts
 }
 
-/** What the AI speaking Teacher / Grader / AI Student needs to know about an A2 Key-style Speaking Exam. */
+/** What the AI speaking Teacher / Grader / AI Student needs to know about an A2 KET-style Speaking Exam. */
 export interface AiSpeakingExam { title: string; theme: string; pictures: string[]; questions: string[]; phrases: string[] }
 
 export interface WritingTask {
