@@ -2,7 +2,8 @@
 //   Part 1 · the examiner asks the warm-up questions and the AI Teacher gives feedback on every answer;
 //   Part 2 · the AI Student (Sara) talks about the picture card with the learner, and the AI Teacher keeps
 //            giving feedback on every answer;
-//   then the AI Grader marks the whole practice (grammar and vocabulary, interaction, overall; 0-5).
+//   then the AI Grader marks the whole practice with the A2 Key Speaking criteria: Grammar and Vocabulary,
+//   Interactive Communication and Global Achievement, bands 0-5 (Pronunciation is left to the teacher).
 // Speech is turned into text in the browser; only the text goes to the "speaking-ai" Edge Function.
 import { useState } from 'react';
 import { Bot, GraduationCap, Mic, Send, Square, UserRound } from 'lucide-react';
@@ -183,21 +184,32 @@ function Answer({ stt, busy, onSend }: { stt: ReturnType<typeof useSpeechToText>
 }
 
 function GradeView({ grade }: { grade: AiGrade }) {
-  const rows: [string, number][] = [['Grammar and vocabulary', grade.grammarVocabulary], ['Interaction', grade.interaction], ['Overall', grade.overall]];
+  const rows: [string, AiGrade['grammarVocabulary']][] = [
+    ['Grammar and Vocabulary', grade.grammarVocabulary],
+    ['Interactive Communication', grade.interactiveCommunication],
+    ['Global Achievement', grade.globalAchievement],
+  ];
   return (
     <div className="mt-4 rounded-2xl bg-white p-4">
-      <h4 className="mb-2 text-lg font-bold text-navy">AI Grader</h4>
+      <h4 className="mb-2 text-lg font-bold text-navy">AI Grader · A2 Key Speaking criteria</h4>
       <p className="mb-3 text-navy">{grade.summary}</p>
-      <ul className="mb-3 space-y-2">
-        {rows.map(([label, v]) => (
-          <li key={label} className="flex items-center gap-3">
-            <span className="w-52 font-semibold text-navy">{label}</span>
-            <span className="flex gap-1" aria-label={`${v} of 5`}>{[1, 2, 3, 4, 5].map((n) => <span key={n} className={`h-4 w-8 rounded ${n <= v ? 'bg-mint' : 'bg-navy-100'}`} />)}</span>
-            <span className="font-bold text-navy">{v} / 5</span>
+      <ul className="mb-3 space-y-3">
+        {rows.map(([label, b]) => (
+          <li key={label}>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="w-56 font-semibold text-navy">{label}</span>
+              <span className="flex gap-1" aria-label={`Band ${b.band} of 5`}>{[1, 2, 3, 4, 5].map((n) => <span key={n} className={`h-4 w-8 rounded ${n <= b.band ? 'bg-mint' : 'bg-navy-100'}`} />)}</span>
+              <span className="font-bold text-navy">Band {b.band}</span>
+            </div>
+            <p className="text-sm text-navy-500">{b.reason}</p>
           </li>
         ))}
+        <li className="flex flex-wrap items-center gap-3">
+          <span className="w-56 font-semibold text-navy">Pronunciation</span>
+          <span className="text-sm text-navy-400">Your teacher marks this. The AI cannot hear you.</span>
+        </li>
       </ul>
-      <p className="mb-1 text-sm text-navy-400">3 / 5 = A2 level. Pronunciation is not graded here.</p>
+      <p className="mb-2 text-sm text-navy-400">Bands 0–5. Band 3 = a good A2 performance.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div><div className="font-bold text-navy">What went well</div><ul className="list-disc pl-5 text-navy">{grade.strengths.map((s, k) => <li key={k}>{s}</li>)}</ul></div>
         <div><div className="font-bold text-navy">Next steps</div><ul className="list-disc pl-5 text-navy">{grade.nextSteps.map((s, k) => <li key={k}>{s}</li>)}</ul></div>

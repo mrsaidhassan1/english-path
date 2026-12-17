@@ -7,7 +7,9 @@ import type { AiSpeakingExam } from '../types';
 
 export interface AiLine { who: 'examiner' | 'student' | 'partner'; text: string }
 export interface AiFeedback { good: string; fix: string; better: string }
-export interface AiGrade { grammarVocabulary: number; interaction: number; overall: number; strengths: string[]; nextSteps: string[]; summary: string }
+export interface AiBand { band: number; reason: string }
+/** A2 Key Speaking criteria (pronunciation is marked by the teacher, not the AI). */
+export interface AiGrade { grammarVocabulary: AiBand; interactiveCommunication: AiBand; globalAchievement: AiBand; strengths: string[]; nextSteps: string[]; summary: string }
 
 export const aiSpeakingEnabled = onlineEnabled;
 

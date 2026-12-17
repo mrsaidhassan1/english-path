@@ -12,7 +12,10 @@
 //   { action: 'turn',  mode: 'teacher' | 'partner', exam, history, answer }
 //        → { feedback: { good, fix, better }, partner? }       Claude Haiku 5.5 (many short turns)
 //   { action: 'grade', exam, history }
-//        → { grammarVocabulary, interaction, overall, strengths[], nextSteps[], summary }   Claude Opus 5.5
+//        → { grammarVocabulary, interactiveCommunication, globalAchievement (each { band 0-5, reason }),
+//            strengths[], nextSteps[], summary }   Claude Opus 5.5
+//        Criteria and bands follow the A2 Key Speaking assessment scales (A2 Key Handbook for Teachers,
+//        Cambridge English), described here in our own words. Pronunciation is left to the teacher.
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -64,16 +67,60 @@ const TURN_SCHEMA = {
   },
 };
 
-const SCORE = { type: 'integer', minimum: 0, maximum: 5 };
-const GRADE_SCHEMA = {
-  type: 'object', additionalProperties: false, required: ['grammarVocabulary', 'interaction', 'overall', 'strengths', 'nextSteps', 'summary'],
+const BAND = {
+  type: 'object', additionalProperties: false, required: ['band', 'reason'],
   properties: {
-    grammarVocabulary: SCORE, interaction: SCORE, overall: SCORE,
+    band: { type: 'integer', minimum: 0, maximum: 5 },
+    reason: { type: 'string', description: 'One short sentence for the learner, quoting their own words as evidence.' },
+  },
+};
+const GRADE_SCHEMA = {
+  type: 'object', additionalProperties: false,
+  required: ['grammarVocabulary', 'interactiveCommunication', 'globalAchievement', 'strengths', 'nextSteps', 'summary'],
+  properties: {
+    grammarVocabulary: BAND, interactiveCommunication: BAND, globalAchievement: BAND,
     strengths: { type: 'array', items: { type: 'string' } },
     nextSteps: { type: 'array', items: { type: 'string' } },
     summary: { type: 'string' },
   },
 };
+
+// The A2 Key Speaking criteria (A2 Key Handbook for Teachers, Cambridge English), in our own words.
+// Bands 5, 3 and 1 are described; 4 sits between 3 and 5, 2 between 1 and 3, and 0 is below 1.
+const RUBRIC = `Grade with the three criteria below, each on bands 0-5.
+Bands 5, 3 and 1 are described. Give 4 when the performance has features of both 3 and 5, 2 when it has
+features of both 1 and 3, and 0 when it is weaker than 1. Band 3 is a solid A2 performance.
+
+GRAMMAR AND VOCABULARY
+- 5: good control of simple grammar (words, phrases, basic tenses, simple clauses); a range of suitable words
+     for everyday situations.
+- 3: enough control of simple grammar to communicate; suitable words for everyday situations.
+- 1: controls only a few simple forms; mostly single words and short memorised phrases.
+"Suitable" means the words fit the situation (e.g. "heavy rain", not "big rain"). At A2, learners may control
+only the simplest forms of a structure. Do not penalise false starts, unfinished sentences, short answers or
+self-correction when the meaning gets across.
+
+INTERACTIVE COMMUNICATION
+- 5: keeps simple exchanges going and needs very little help.
+- 3: keeps simple exchanges going with some difficulty and needs some help.
+- 1: finds it very hard to keep even simple exchanges going and needs a lot of help.
+Look for: answering what was asked, saying more than the minimum, giving a reason, reacting to what the
+partner said, and asking the partner a question (e.g. "What about you?", "Why?"). Help includes the examiner or
+partner repeating or rephrasing a question, or giving the learner a word.
+
+GLOBAL ACHIEVEMENT (the whole task, across Part 1 and Part 2)
+- 5: deals with everyday communication despite some hesitation; makes longer utterances, but complex language
+     appears only in well-practised phrases.
+- 3: gets basic meaning across in very familiar everyday situations; utterances are mostly very short (words or
+     phrases) with frequent hesitation.
+- 1: has difficulty getting basic meaning across even in very familiar situations; isolated words or short
+     phrases with frequent hesitation.
+
+Grade the learner's own performance, not in comparison with the partner. Judge across all parts together.
+You see a speech-to-text transcript: you cannot hear sounds, stress, intonation or pauses, so do NOT grade
+pronunciation, and judge hesitation only from what the transcript shows (fillers, repeated starts, very short
+or missing answers). If there is too little speech to judge a criterion, give the band the evidence supports
+and say so in its reason.`;
 
 Deno.serve(async (req) => {
   const headers = cors(req);
@@ -135,12 +182,11 @@ Sometimes use a useful phrase from the list so the learner hears it. Never corre
       system: `${SHARED}
 
 You are an experienced A2 Key-style speaking GRADER. Grade only what the learner (STUDENT lines) said.
-Use 0-5 bands, where 3 = meets A2:
-- grammarVocabulary: control of simple grammar; range of everyday vocabulary for the topic.
-- interaction: answers the questions, gives reasons, keeps the talk going, asks the partner questions (Part 2).
-- overall: how well the learner did the task as a whole.
-Do not grade pronunciation (you only have a transcript). Give 2-3 strengths and 2-3 next steps, each one short,
-concrete and quoting the learner's own words where useful. "summary" = 2 short sentences for the learner.`,
+
+${RUBRIC}
+
+Then give 2-3 strengths and 2-3 next steps, each one short, concrete and quoting the learner's own words where
+useful. "summary" = 2 short sentences for the learner. Write every reason, strength and step at A2 level.`,
       messages: [{ role: 'user', content: `${examText}\n\nFull exam transcript:\n${transcript(history)}` }],
     } as any);
     if (msg.stop_reason === 'refusal') return json({ error: 'The grader could not grade this practice.' }, 422);
