@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, BookText, Check, ClipboardCheck, Dumbbell, Headphones, Layers, LibraryBig, MessagesSquare, Mic, PenLine, Play, RefreshCcw, RotateCcw, Square } from 'lucide-react';
 import type { Skill, Student } from '../types';
-import { A2_GRAMMAR_UNITS, A2_UNITS, type A2Extra, type A2ExtraKind, type A2Lesson, type A2Part, a2Extras, getA2Extra, getA2Lesson, getA2Part, getA2Unit, nextA2Part, partsBySkill } from '../data/a2';
+import { A2_GRAMMAR_UNITS, A2_UNITS, type A2Extra, type A2ExtraKind, type A2Lesson, type A2Part, a2Extras, getA2Extra, getA2Lesson, getA2Part, getA2Unit, nextA2Part, partsBySkill, speakingCarryOver } from '../data/a2';
 import a2Audio from '../data/generated/a2-audio.json';
 import a2ListeningAudio from '../data/generated/a2-listening-audio.json';
 import { A2_READERS, A2_READER_SET } from '../data/a2/readers';
@@ -47,6 +47,12 @@ const partUrl = (l: A2Lesson, p: A2Part) => `/a2/a2-u${l.unit}/${l.id}/${p.id}`;
 const lessonUrl = (l: A2Lesson) => `/a2/a2-u${l.unit}/${l.id}`;
 
 export default function A2Routes() {
+  const { me, updateStudent } = useApp();
+  // Speaking ticks saved under the old KET exam lessons count again (see speakingCarryOver)
+  useEffect(() => {
+    const add = me && speakingCarryOver(me.lessons);
+    if (add) updateStudent((s) => { Object.assign(s.lessons, add); });
+  }, [me?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <Routes>
       <Route index element={<A2Units />} />

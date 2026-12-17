@@ -6,7 +6,7 @@
 import raw from '../generated/a2-content.json';
 import ketRaw from '../generated/a2-grammar-ket.json';
 import { KET_SPEAKING } from './ketSpeaking';
-import type { A2Word, Activity, KetLine, KetListeningPart, Lesson, Skill, Tags } from '../../types';
+import type { A2Word, Activity, KetLine, KetListeningPart, Lesson, LessonResult, Skill, Tags } from '../../types';
 
 // ------------------------------------------------------------------ raw data (see scripts/import_a2.py)
 type Line = [name: string, sex: 'M' | 'F', text: string];
@@ -187,6 +187,28 @@ export function a2Status(done: Record<string, unknown>): A2Status {
     pct: all ? Math.max(1, Math.round((all / A2_PARTS.length) * 100)) : 0,
   };
 }
+/**
+ * Speaking ticks saved before the Speaking change (PR 1) moved the KET exams to other lessons.
+ * A lesson that lost its KET exam credits the finished exam to its Part 1 and Part 2; a lesson that gained one
+ * credits Part 1 / Part 2 work to the new KET exam. Returns only the records to add (null = nothing to do);
+ * the old records are kept, so nothing is lost if this runs twice.
+ */
+export function speakingCarryOver(done: Record<string, LessonResult>): Record<string, LessonResult> | null {
+  const add: Record<string, LessonResult> = {};
+  const later = (a?: LessonResult, b?: LessonResult) => (!a ? b : !b ? a : (a.completedAt ?? '') >= (b.completedAt ?? '') ? a : b);
+  for (const l of A2_UNITS.flatMap((u) => u.lessons)) {
+    const ids = new Set(l.parts.map((p) => p.id));
+    const ket = `${l.id}-speak-ket`, p1 = `${l.id}-speak-p1`, p2 = `${l.id}-speak-p2`;
+    if (ids.has(ket)) {
+      const old = later(done[p1], done[p2]);
+      if (!done[ket] && old) add[ket] = old;
+    } else if (done[ket]) {
+      for (const p of [p1, p2]) if (ids.has(p) && !done[p]) add[p] = done[ket];
+    }
+  }
+  return Object.keys(add).length ? add : null;
+}
+
 export const partsBySkill = (l: A2Lesson) => A2_SKILLS.map((s) => ({ ...s, parts: l.parts.filter((p) => p.skill === s.skill) })).filter((s) => s.parts.length);
 
 

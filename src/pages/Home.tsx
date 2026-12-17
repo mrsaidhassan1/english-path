@@ -29,7 +29,7 @@ function Tile({ to, icon, title, ar, text, tone }: { to: string; icon: ReactNode
 }
 
 export default function Home() {
-  const { data, isTeacher, cls, students } = useApp();
+  const { data, isTeacher, cls, students, me, updateStudent } = useApp();
   const { learner, preview } = useLearner();
   const a1recs = recommend(learner, data.assignments);
   const [course] = useCourse();
@@ -41,7 +41,13 @@ export default function Home() {
   useEffect(() => {
     if (course !== 'A2') return;
     let live = true;
-    import('../data/a2').then((m) => { if (live) setA2(m.a2Status(learner.lessons)); });
+    import('../data/a2').then((m) => {
+      if (!live) return;
+      // Speaking ticks saved under the old KET exam lessons count again (see speakingCarryOver)
+      const add = m.speakingCarryOver(learner.lessons);
+      if (add && me?.id === learner.id) updateStudent((s) => { Object.assign(s.lessons, add); });
+      setA2(m.a2Status(add ? { ...learner.lessons, ...add } : learner.lessons));
+    });
     return () => { live = false; };
   }, [course, learner.lessons]);
   const inA2 = course === 'A2' && !!a2;
