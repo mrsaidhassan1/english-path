@@ -336,7 +336,7 @@ function WordGrid({ words, title }: { words: (A2Lesson['words'][number] & { wher
 const SKILL_PAGE = {
   reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.', Icon: LibraryBig },
   writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Writing Part 6 (an email) and Part 7 (a picture story) of every lesson. Your teacher reads what you write.', Icon: PenLine },
-  speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Three A2 KET-style Speaking exams in every unit, at Lessons 1, 3 and 5, each on its lesson’s topic. Lessons 2 and 4 have Part 1 and Part 2 practice.', Icon: Mic },
+  speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Five Speaking lessons in every unit. Do them in order, Lesson 1 to Lesson 5.', Icon: Mic },
   listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
 
@@ -398,122 +398,98 @@ function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
 
 
 // A2 Speaking (/a2/speaking). Built around one question: "what do I speak next?"
-//  1. Next exam: the first KET exam not done yet, with its picture card and a Start button.
-//  2. Unit picker: 14 buttons, each with its x/3 exams done (?unit=N keeps the choice in the link).
-//  3. The chosen unit: its three KET exams (Lessons 1, 3, 5) as picture cards, then the warm-up
-//     practice of Lessons 2 and 4 (Part 1 interview, Part 2 discussion).
-//  4. How the exam works: the two parts and AI practice, folded away.
-// The picture cards are shown on screen only (no PDFs).
-type SpeakItem = { l: A2Lesson; p: A2Part; title: string; pic?: string };
-const speakTitle = (p: A2Part) => p.lesson.title.replace(/^(KET Exam|Part \d): /, '');
-const speakPic = (p: A2Part) => {
-  const a = p.lesson.activities[0] as { task?: { picture?: { src: string } } };
-  return a.task?.picture?.src;
+//  1. Next lesson: the first Speaking lesson not finished yet, with a Start button.
+//  2. Unit picker: 14 buttons, each with 5 dots for its lessons (?unit=N keeps the choice in the link).
+//  3. The chosen unit: its five Speaking lessons in order (1-5), all shown the same way, each with its parts.
+//  4. How Speaking works: folded away.
+// No pictures on this page; the picture cards are inside each lesson (on screen only, no PDFs).
+type SpeakLesson = { l: A2Lesson; parts: A2Part[] };
+const speakPartName = (p: A2Part) => {
+  const t = p.lesson.title.replace(/^(KET Exam|Part \d): /, '');
+  return p.label === 'KET Exam' ? 'Speaking exam' : `${p.label}: ${t}`;
 };
-function unitSpeaking(u: (typeof A2_UNITS)[number]) {
-  const exams: SpeakItem[] = [];
-  const practice: SpeakItem[] = [];
-  for (const l of u.lessons) for (const p of l.parts) {
-    if (p.skill !== 'speaking') continue;
-    (p.label === 'KET Exam' ? exams : practice).push({ l, p, title: speakTitle(p), pic: speakPic(p) });
-  }
-  return { exams, practice };
-}
 
 function A2SpeakingPage() {
   const { learner: s } = useLearner();
   const [params, setParams] = useSearchParams();
   const { Icon, ...page } = SKILL_PAGE.speaking;
-  const units = useMemo(() => A2_UNITS.map((u) => ({ u, ...unitSpeaking(u) })), []);
-  const allExams = units.flatMap((x) => x.exams);
-  const doneCount = allExams.filter((x) => partDone(s, x.p)).length;
-  const next = allExams.find((x) => !partDone(s, x.p));
-  const nextUnit = next ? next.l.unit : 1;
-  const chosen = Number(params.get('unit')) || nextUnit;
+  const units = useMemo(() => A2_UNITS.map((u) => ({ u, lessons: u.lessons.map((l) => ({ l, parts: l.parts.filter((p) => p.skill === 'speaking') })).filter((x) => x.parts.length) as SpeakLesson[] })), []);
+  const lessonDone = (x: SpeakLesson) => x.parts.every((p) => partDone(s, p));
+  const all = units.flatMap((x) => x.lessons);
+  const doneCount = all.filter(lessonDone).length;
+  const next = all.find((x) => !lessonDone(x));
+  const nextPart = next?.parts.find((p) => !partDone(s, p));
+  const chosen = Number(params.get('unit')) || (next ? next.l.unit : 1);
   const cur = units.find((x) => x.u.n === chosen) ?? units[0];
   const pick = (n: number) => setParams({ unit: String(n) }, { replace: true });
 
   return (
     <div>
-      <PageHeader title={page.title} ar={page.ar} sub="Three A2 KET-style Speaking exams in every unit, at Lessons 1, 3 and 5." icon={<Icon />} />
+      <PageHeader title={page.title} ar={page.ar} sub="Five Speaking lessons in every unit. Do them in order, Lesson 1 to Lesson 5." icon={<Icon />} />
 
-      {/* 1. next exam */}
-      <Card className="mb-4 overflow-hidden p-0">
-        <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="flex flex-col justify-center gap-3 p-5">
-            <div className="flex items-center gap-3">
-              <ProgressRing pct={(doneCount / Math.max(1, allExams.length)) * 100} />
-              <p className="font-semibold text-navy-600">{doneCount} of {allExams.length} exams done</p>
-            </div>
-            {next ? (
+      {/* 1. next lesson */}
+      <Card className="mb-4 p-5">
+        <div className="flex flex-wrap items-center gap-4">
+          <ProgressRing pct={(doneCount / Math.max(1, all.length)) * 100} />
+          <div className="min-w-[12rem] flex-1">
+            <p className="font-semibold text-navy-600">{doneCount} of {all.length} Speaking lessons done</p>
+            {next && nextPart ? (
               <>
-                <p className="text-sm font-bold uppercase tracking-wide text-coral-700">Your next exam</p>
-                <h2 className="text-2xl font-bold text-navy">{next.title}</h2>
-                <p className="text-navy-600">Unit {next.l.unit} · Lesson {next.l.n} · about 10 minutes</p>
-                <div><LinkButton to={partUrl(next.l, next.p)}><Mic size={18} /> Start speaking</LinkButton></div>
+                <p className="mt-1 text-sm font-bold uppercase tracking-wide text-coral-700">Next</p>
+                <h2 className="text-xl font-bold text-navy sm:text-2xl">Unit {next.l.unit} · Lesson {next.l.n}: {next.l.title}</h2>
               </>
             ) : (
-              <h2 className="text-2xl font-bold text-mint-700">You finished all 42 exams. Well done!</h2>
+              <h2 className="text-2xl font-bold text-mint-700">You finished every Speaking lesson. Well done!</h2>
             )}
           </div>
-          {next?.pic && <img src={next.pic} alt={`Picture card: ${next.title}`} className="hidden h-full max-h-72 w-full bg-navy-50 object-contain md:block" />}
+          {next && nextPart && <div className="w-full sm:w-auto"><LinkButton to={partUrl(next.l, nextPart)}><Mic size={18} /> Start speaking</LinkButton></div>}
         </div>
       </Card>
 
       {/* 2. unit picker */}
       <nav aria-label="Choose a unit" className="mb-4 flex gap-2 overflow-x-auto pb-1">
-        {units.map(({ u, exams }) => {
-          const d = exams.filter((x) => partDone(s, x.p)).length;
+        {units.map(({ u, lessons }) => {
+          const d = lessons.filter(lessonDone).length;
           const on = u.n === cur.u.n;
           return (
             <button key={u.id} type="button" onClick={() => pick(u.n)} aria-pressed={on}
               className={`flex min-h-[44px] shrink-0 flex-col items-center rounded-2xl px-3 py-1.5 font-bold ${on ? 'bg-navy text-white' : 'bg-white text-navy hover:bg-navy-50'}`}>
               <span>Unit {u.n}</span>
-              <span className="flex gap-0.5" aria-label={`${d} of ${exams.length} done`}>
-                {exams.map((x) => <span key={x.p.id} className={`h-1.5 w-3 rounded-full ${partDone(s, x.p) ? 'bg-mint' : on ? 'bg-white/40' : 'bg-navy-100'}`} />)}
+              <span className="flex gap-0.5" aria-label={`${d} of ${lessons.length} lessons done`}>
+                {lessons.map((x) => <span key={x.l.id} className={`h-1.5 w-2 rounded-full ${lessonDone(x) ? 'bg-mint' : on ? 'bg-white/40' : 'bg-navy-100'}`} />)}
               </span>
             </button>
           );
         })}
       </nav>
 
-      {/* 3. the chosen unit */}
+      {/* 3. the chosen unit: Lessons 1-5 in order, all the same */}
       <Card className="mb-4 p-4">
         <div className="mb-3 flex flex-wrap items-baseline gap-2">
           <h2 className="text-xl font-bold text-navy">Unit {cur.u.n}</h2>
           {cur.u.title && <span className="text-navy-600">{cur.u.title}</span>}
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
-          {cur.exams.map((x) => {
-            const done = partDone(s, x.p);
+        <ol className="space-y-2">
+          {cur.lessons.map((x) => {
+            const done = lessonDone(x);
             return (
-              <Link key={x.p.id} to={partUrl(x.l, x.p)} className={`group overflow-hidden rounded-2xl border ${done ? 'border-mint-200' : 'border-navy-100 hover:border-navy-300'}`}>
-                <div className="relative bg-navy-50">
-                  {x.pic && <img src={x.pic} alt="" loading="lazy" className="aspect-[16/10] w-full object-contain" />}
-                  <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2.5 py-0.5 text-sm font-bold text-navy">Lesson {x.l.n}</span>
-                  {done && <span className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full bg-mint text-white"><Check size={16} /></span>}
+              <li key={x.l.id} className={`flex flex-wrap items-center gap-3 rounded-2xl border p-3 ${done ? 'border-mint-200 bg-mint-50' : 'border-navy-100 bg-white'}`}>
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg font-bold ${done ? 'bg-mint text-white' : 'bg-navy-50 text-navy'}`}>{done ? <Check size={20} /> : x.l.n}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-navy-500">Lesson {x.l.n}</p>
+                  <b className="block text-navy">{x.l.title}</b>
                 </div>
-                <div className={`p-3 ${done ? 'bg-mint-50' : 'bg-white group-hover:bg-navy-50/50'}`}>
-                  <b className="block text-navy">{x.title}</b>
-                  <span className="text-sm text-navy-600">{done ? 'Done · practise again' : 'KET exam · warm-up + picture card'}</span>
+                <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+                  {x.parts.map((p) => (
+                    <Link key={p.id} to={partUrl(x.l, p)} className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${partDone(s, p) ? 'bg-mint text-white' : 'bg-navy-50 text-navy hover:bg-navy-100'}`}>
+                      {partDone(s, p) ? <Check size={14} /> : <Mic size={14} />}{speakPartName(p)}
+                    </Link>
+                  ))}
                 </div>
-              </Link>
+              </li>
             );
           })}
-        </div>
-        {cur.practice.length > 0 && (
-          <div className="mt-4 rounded-2xl bg-navy-50/60 p-3">
-            <p className="mb-2 font-semibold text-navy">Warm-up practice <span className="font-normal text-navy-600">(Lessons 2 and 4)</span></p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {cur.practice.map((x) => (
-                <Link key={x.p.id} to={partUrl(x.l, x.p)} className={`flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 font-semibold ${partDone(s, x.p) ? 'bg-mint-50 text-mint-800' : 'bg-white text-navy hover:bg-navy-100'}`}>
-                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${partDone(s, x.p) ? 'bg-mint text-white' : 'border-2 border-navy-200'}`}>{partDone(s, x.p) && <Check size={14} />}</span>
-                  <span className="min-w-0 flex-1">Lesson {x.l.n} · {x.p.label}: {x.title}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        </ol>
         <div className="mt-3 flex justify-between">
           {cur.u.n > 1 ? <Button variant="outline" onClick={() => pick(cur.u.n - 1)}><ArrowLeft size={16} /> Unit {cur.u.n - 1}</Button> : <span />}
           {cur.u.n < units.length && <Button variant="outline" onClick={() => pick(cur.u.n + 1)}>Unit {cur.u.n + 1} <ArrowRight size={16} /></Button>}
@@ -522,17 +498,18 @@ function A2SpeakingPage() {
 
       {/* 4. how it works */}
       <details className="rounded-3xl bg-white p-4 shadow-sm">
-        <summary className="cursor-pointer text-lg font-bold text-navy">How a Speaking exam works</summary>
+        <summary className="cursor-pointer text-lg font-bold text-navy">How Speaking works</summary>
         <ol className="mt-3 list-decimal space-y-2 pl-6 text-navy-700">
-          <li><b>Warm-up (Part 1):</b> the examiner asks you about yourself. Answer in full sentences and add one more idea.</li>
-          <li><b>Picture card (Part 2):</b> talk with your partner about the pictures. Say what you like and why, and ask “What about you?”</li>
+          <li><b>Questions about you:</b> the examiner asks you questions. Answer in full sentences and add one more idea.</li>
+          <li><b>Picture card:</b> talk with your partner about the pictures. Say what you like and why, and ask “What about you?”</li>
           <li><b>AI practice:</b> when you join your class online, the AI Teacher gives feedback after each answer, Sara (the AI Student) talks with you, and you get an AI grade in A2 KET bands. Your teacher marks pronunciation.</li>
         </ol>
-        <Ar className="mt-2 text-navy-600">الجزء الأول: أسئلة عنك. الجزء الثاني: تحدث مع زميلك عن الصور. تدرّب مع المعلم الذكي والطالبة سارة عند الانضمام إلى صفك عبر الإنترنت.</Ar>
+        <Ar className="mt-2 text-navy-600">خمسة دروس محادثة في كل وحدة. أجب عن الأسئلة، ثم تحدث مع زميلك عن الصور. تدرّب مع المعلم الذكي والطالبة سارة عند الانضمام إلى صفك عبر الإنترنت.</Ar>
       </details>
     </div>
   );
 }
+
 
 // ------------------------------------------------------------------ Grammar, Conversations, Practice, Review
 const EXTRA_PAGE: Record<A2ExtraKind, { title: string; ar: string; sub: string; path: string; Icon: typeof BookOpen }> = {
