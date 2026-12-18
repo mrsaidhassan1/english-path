@@ -2,7 +2,7 @@
 // Students get the picture card on screen only: no exam-paper PDFs are shipped with the app.
 import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync } from 'node:fs';
-import { A2_UNITS } from '../data/a2';
+import { A2_UNITS, speakingCarryOver } from '../data/a2';
 import { KET_SPEAKING } from '../data/a2/ketSpeaking';
 
 const lessons = A2_UNITS.flatMap((u) => u.lessons);
@@ -27,5 +27,23 @@ describe('A2 KET Speaking Exams', () => {
 
   it('ships no speaking exam PDFs (students must not download the papers)', () => {
     expect(readdirSync('public/a2/speaking').filter((f) => /\.pdf$/i.test(f))).toEqual([]);
+  });
+});
+
+describe('Speaking ticks from before the KET exams moved', () => {
+  const r = (d: string) => ({ score: 0, total: 0, completedAt: d, attempts: 1 });
+  const lessons = A2_UNITS.flatMap((u) => u.lessons);
+  const withKet = lessons.find((l) => l.parts.some((p) => p.id.endsWith('-speak-ket')))!;
+  const without = lessons.find((l) => l.parts.some((p) => p.id.endsWith('-speak-p1')))!;
+  it('an old KET exam in a lesson that now has Part 1/2 ticks those parts', () => {
+    const add = speakingCarryOver({ [`${without.id}-speak-ket`]: r('2026-12-15') })!;
+    expect(add[`${without.id}-speak-p1`]).toBeTruthy();
+  });
+  it('old Part 1/2 work in a lesson that now has a KET exam ticks the exam', () => {
+    const add = speakingCarryOver({ [`${withKet.id}-speak-p1`]: r('2026-12-14'), [`${withKet.id}-speak-p2`]: r('2026-12-15') })!;
+    expect(add[`${withKet.id}-speak-ket`].completedAt).toBe('2026-12-15');
+  });
+  it('does nothing when every tick already matches', () => {
+    expect(speakingCarryOver({ [`${withKet.id}-speak-ket`]: r('2026-12-15') })).toBeNull();
   });
 });

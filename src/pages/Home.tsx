@@ -7,7 +7,7 @@ import { ArrowRight, Flame, Layers, Mic, ClipboardCheck, LibraryBig, MessagesSqu
 import { useApp } from '../store';
 import { useLearner } from '../hooks/useLearner';
 import { recommend, todayMessage } from '../lib/recommend';
-import { currentModule, moduleProgress, overallProgress } from '../lib/progress';
+import { currentModule, moduleProgress, unitPct } from '../lib/progress';
 import { LogoMark, APP_NAME, APP_SUBTITLE } from '../components/Logo';
 import { Avatar } from '../components/Avatar';
 import { Ar, Card, LinkButton, ProgressRing } from '../components/ui';
@@ -29,7 +29,7 @@ function Tile({ to, icon, title, ar, text, tone }: { to: string; icon: ReactNode
 }
 
 export default function Home() {
-  const { data, isTeacher, cls, students } = useApp();
+  const { data, isTeacher, cls, students, me, updateStudent } = useApp();
   const { learner, preview } = useLearner();
   const a1recs = recommend(learner, data.assignments);
   const [course] = useCourse();
@@ -41,7 +41,13 @@ export default function Home() {
   useEffect(() => {
     if (course !== 'A2') return;
     let live = true;
-    import('../data/a2').then((m) => { if (live) setA2(m.a2Status(learner.lessons)); });
+    import('../data/a2').then((m) => {
+      if (!live) return;
+      // Speaking ticks saved under the old KET exam lessons count again (see speakingCarryOver)
+      const add = m.speakingCarryOver(learner.lessons);
+      if (add && me?.id === learner.id) updateStudent((s) => { Object.assign(s.lessons, add); });
+      setA2(m.a2Status(add ? { ...learner.lessons, ...add } : learner.lessons));
+    });
     return () => { live = false; };
   }, [course, learner.lessons]);
   const inA2 = course === 'A2' && !!a2;
@@ -97,8 +103,8 @@ export default function Home() {
             <div><div className="text-sm font-semibold text-navy-400">Streak</div><div className="text-2xl font-bold text-navy">{learner.streak.count} day{learner.streak.count === 1 ? '' : 's'}</div></div>
           </Card>
           <Card className="flex items-center gap-4">
-            <ProgressRing pct={inA2 ? a2.pct : overallProgress(learner)} size={64} stroke={7} textClass="text-sm" />
-            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'A2 course' : 'Course'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
+            <ProgressRing pct={inA2 ? unitPct(a2.unit.done, a2.unit.total) : unitPct(mp.done, mp.total)} size={64} stroke={7} textClass="text-sm" />
+            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'This A2 unit' : 'This unit'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
           </Card>
         </div>
       )}

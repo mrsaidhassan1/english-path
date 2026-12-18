@@ -80,3 +80,6 @@ export const reviewsList = () => REVIEWS;
 
 export const participationStatus = (s: Student, sessionIds: Set<string>) =>
   sessionIds.has(s.id) ? 'answered' : s.participation.count === 0 ? 'not yet' : 'waiting';
+
+/** A share as a whole percentage that never reads 0% once something is done (1 of 81 parts shows 1%, not 0%). */
+export const unitPct = (done: number, total: number) => (done <= 0 || total <= 0 ? 0 : Math.max(1, Math.round((done / total) * 100)));
