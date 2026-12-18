@@ -6,6 +6,7 @@ import { AudioButton } from '../AudioButton';
 import { Markup } from '../Markup';
 import { DialoguePlayer } from '../DialoguePlayer';
 import { Recorder } from '../Recorder';
+import { AiSpeaking } from './AiSpeaking';
 import { getWord } from '../../data/content';
 import { wordImage } from '../../data/images';
 import { useApp } from '../../store';
@@ -208,14 +209,9 @@ export function Speak({ activity, onDone }: ActivityProps<'speak'>) {
   const [conf, setConf] = useState<number | null>(null);
   return (
     <Shell activity={activity}>
-      {(t.picture || t.pdf) && (
+      {t.picture && (
         <div className="mb-5 rounded-3xl border-2 border-navy-100 p-5">
-          {t.picture && <img src={t.picture.src} alt={t.picture.alt} className="mx-auto w-full max-w-3xl rounded-2xl" />}
-          {t.pdf && (
-            <p className="mt-3 text-center">
-              <a href={t.pdf} target="_blank" rel="noreferrer" className="font-bold text-navy underline">Open the exam paper (PDF)</a>
-            </p>
-          )}
+          <img src={t.picture.src} alt={t.picture.alt} className="mx-auto w-full max-w-3xl rounded-2xl" />
         </div>
       )}
       <div className="grid gap-5 lg:grid-cols-2">
@@ -247,6 +243,7 @@ export function Speak({ activity, onDone }: ActivityProps<'speak'>) {
           )}
         </div>
       </div>
+      {t.ai && <AiSpeaking exam={t.ai} />}
       <div className="mt-5 rounded-3xl border-2 border-coral-100 bg-coral-50/50 p-5">
         <h3 className="mb-3 text-xl font-bold text-navy">Your turn 🎤</h3>
         <Recorder onRecorded={() => setRecorded(true)} label="Record my answer" />

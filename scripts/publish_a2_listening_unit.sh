@@ -19,4 +19,8 @@ git commit -q -m "A2 Listening Exams in new Chatterbox voices: Unit $U
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || echo "nothing new to commit"
 node node_modules/vitest/vitest.mjs run src/__tests__/a2Listening.test.ts src/__tests__/audio.test.ts 2>&1 | tail -6
 [ "${PIPESTATUS[0]}" = 0 ] || { echo "test failed: not pushed"; exit 3; }
-git push -q origin HEAD:main && echo "pushed $(git rev-parse --short HEAD)"
+for i in 1 2 3 4 5; do   # the connection sometimes drops during the upload: try again
+  git push -q origin HEAD:main && { echo "pushed $(git rev-parse --short HEAD)"; exit 0; }
+  sleep 60
+done
+exit 1
