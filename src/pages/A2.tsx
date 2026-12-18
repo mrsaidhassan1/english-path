@@ -335,7 +335,7 @@ function WordGrid({ words, title }: { words: (A2Lesson['words'][number] & { wher
 // ------------------------------------------------------------------ every unit's speaking or listening parts
 const SKILL_PAGE = {
   reading: { title: 'A2 Reading', ar: 'القراءة A2', sub: 'Reading Parts 1-5 of every lesson: notices, three people, a long text, choose the word and write one word.', Icon: LibraryBig },
-  writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Writing Part 6 (an email) and Part 7 (a picture story) of every lesson. Your teacher reads what you write.', Icon: PenLine },
+  writing: { title: 'A2 Writing', ar: 'الكتابة A2', sub: 'Write an email and a picture story in every lesson. Your teacher reads what you write.', Icon: PenLine },
   speaking: { title: 'A2 Speaking', ar: 'التحدث A2', sub: 'Five Speaking lessons in every unit. Do them in order, Lesson 1 to Lesson 5.', Icon: Mic },
   listening: { title: 'A2 Listening exams', ar: 'اختبارات الاستماع A2', sub: 'Each lesson has a five-part A2 KET listening exam. Do the parts one by one.', Icon: ClipboardCheck },
 };
@@ -360,6 +360,9 @@ function A2Reading() {
   return <A2SkillList skill="reading" />;
 }
 
+// Writing page only: show the task name instead of the exam part number.
+const WRITING_CHIP: Record<string, string> = { 'Part 6': 'Email', 'Part 7': 'Story' };
+
 function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
   const { learner: s } = useLearner();
   const { Icon, ...page } = SKILL_PAGE[skill];
@@ -382,7 +385,7 @@ function A2SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
                     <ProgressBar pct={(done.length / Math.max(1, parts.length)) * 100} className="mb-2" label={`${done.length} of ${parts.length} parts done`} />
                     <div className="flex flex-wrap gap-1.5">
                       {parts.map((p) => (
-                        <Link key={p.id} to={partUrl(l, p)} className={`rounded-full px-3 py-1 text-sm font-semibold ${partDone(s, p) ? 'bg-mint text-white' : 'bg-white text-navy hover:bg-navy-100'}`}>{p.label}</Link>
+                        <Link key={p.id} to={partUrl(l, p)} className={`rounded-full px-3 py-1 text-sm font-semibold ${partDone(s, p) ? 'bg-mint text-white' : 'bg-white text-navy hover:bg-navy-100'}`}>{skill === 'writing' ? (WRITING_CHIP[p.label] ?? p.label) : p.label}</Link>
                       ))}
                     </div>
                   </div>
