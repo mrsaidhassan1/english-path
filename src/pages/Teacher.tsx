@@ -30,7 +30,6 @@ import { nameOf } from '../lib/classes';
 import { canDownload, canPrint } from '../lib/env';
 import { ask } from '../components/Confirm';
 import { useCourse } from '../hooks/useCourse';
-import type { Course } from '../types';
 
 // The A2 view is its own download, so the A2 course data never joins the main bundle.
 const A2ClassOverview = lazy(() => import('../components/A2ClassOverview'));
@@ -84,21 +83,12 @@ export default function Teacher() {
 
 function Overview() {
   const { students } = useApp();
+  // The A1 / A2 switch at the top of the app decides which course the dashboard shows.
   const [course] = useCourse();
-  const [params, setParams] = useSearchParams();
-  const level: Course = params.get('level') === 'A2' ? 'A2' : params.get('level') === 'A1' ? 'A1' : course;
   if (students.length === 0) return <EmptyState icon="👥" title="No students yet" text="Add your class in the Students tab." action={<LinkButton to="/teacher?tab=students">Add pupils</LinkButton>} />;
-  return (
-    <div className="space-y-6">
-      <Tabs<Course> className="w-fit print:hidden" value={level} onChange={(l) => setParams({ tab: 'overview', level: l })} tabs={[
-        { id: 'A1', label: `A1 · Units 1–${MODULES.length}` },
-        { id: 'A2', label: 'A2 · Units 1–14' },
-      ]} />
-      {level === 'A2'
-        ? <Suspense fallback={<p className="text-lg text-navy-500">Loading the A2 data…</p>}><A2ClassOverview /></Suspense>
-        : <A1Overview />}
-    </div>
-  );
+  return course === 'A2'
+    ? <Suspense fallback={<p className="text-lg text-navy-500">Loading the A2 data…</p>}><A2ClassOverview /></Suspense>
+    : <A1Overview />;
 }
 
 function A1Overview() {

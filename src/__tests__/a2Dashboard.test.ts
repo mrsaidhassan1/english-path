@@ -1,7 +1,7 @@
 // Teacher Dashboard → Overview → A2: progress maths for the A2 units.
 import { describe, expect, it } from 'vitest';
 import { A2_PARTS, A2_UNITS } from '../data/a2';
-import { a2OverallProgress, a2UnitProgress } from '../components/A2ClassOverview';
+import { a2OverallProgress, a2UnitProgress, isA2Learner } from '../components/A2ClassOverview';
 import { newStudent } from '../lib/learner';
 
 describe('A2 dashboard progress', () => {
@@ -21,5 +21,14 @@ describe('A2 dashboard progress', () => {
     expect(a2UnitProgress(s, u).pct).toBe(100);
     expect(a2UnitProgress(s, A2_UNITS[1]).pct).toBe(0);
     expect(a2OverallProgress(s)).toBe(Math.round((u.lessons.flatMap((l) => l.parts).length / A2_PARTS.length) * 100));
+  });
+});
+
+describe('who the A2 dashboard shows', () => {
+  it('only A2 learners', () => {
+    const a1 = newStudent('One'); a1.lessons['u1-d1'] = { score: 1, total: 1, completedAt: '2026-12-01', attempts: 1 };
+    const chose = newStudent('Two'); chose.course = 'A2';
+    const did = newStudent('Three'); did.lessons['a2-u1-d1-vocab-cards'] = { score: 0, total: 0, completedAt: '2026-12-01', attempts: 1 };
+    expect([a1, chose, did].map(isA2Learner)).toEqual([false, true, true]);
   });
 });

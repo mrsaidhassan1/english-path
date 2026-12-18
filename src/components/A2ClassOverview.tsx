@@ -18,6 +18,9 @@ export function a2UnitProgress(s: Student, u: A2Unit): { done: number; total: nu
   return { done, total: parts.length, pct: Math.round((done / Math.max(1, parts.length)) * 100) };
 }
 
+/** In the A2 course: chose A2 with the level switch, or has finished any A2 part. */
+export const isA2Learner = (s: Student) => s.course === 'A2' || Object.keys(s.lessons).some((id) => id.startsWith('a2-'));
+
 export function a2OverallProgress(s: Student): number {
   const done = A2_PARTS.filter((x) => !!s.lessons[x.part.id]).length;
   return Math.round((done / Math.max(1, A2_PARTS.length)) * 100);
@@ -36,9 +39,11 @@ function a2SkillPct(st: Student[], skill: string): number | null {
 }
 
 export default function A2ClassOverview() {
-  const { students: st } = useApp();
-  if (st.length === 0) return null;
+  const { students } = useApp();
+  // Only learners in the A2 course: those who chose A2 with the level switch or have done A2 work.
+  const st = students.filter(isA2Learner);
   const inA2 = st.filter((s) => A2_PARTS.some((x) => !!s.lessons[x.part.id]));
+  if (st.length === 0) return <Card><p className="text-lg font-bold text-navy">No A2 learners in this class yet</p><p className="mt-1 text-navy-500">Learners appear here once they switch to A2 or finish an A2 part. Switch to A1 at the top to see the A1 course.</p></Card>;
   const avg = Math.round(st.reduce((t, s) => t + a2OverallProgress(s), 0) / st.length);
   const words = A2_UNITS.reduce((t, u) => t + u.lessons.reduce((n, l) => n + l.words.length, 0), 0);
   const lessons = A2_UNITS.reduce((t, u) => t + u.lessons.length, 0);
@@ -55,7 +60,7 @@ export default function A2ClassOverview() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Average A2 progress" value={`${avg}%`} icon={<BarChart3 />} tone="navy" />
-        <Stat label="Started A2" value={`${inA2.length}/${st.length}`} sub="did at least one A2 part" icon={<Users />} tone="mint" />
+        <Stat label="A2 learners" value={`${st.length}/${students.length}`} sub={`${inA2.length} have finished an A2 part`} icon={<Users />} tone="mint" />
         <Stat label="A2 units" value={A2_UNITS.length} sub={`${lessons} lessons · ${A2_PARTS.length} parts`} icon={<Layers />} tone="sky" />
         <Stat label="A2 lesson words" value={words} sub="word cards across all units" icon={<Layers />} tone="sun" />
       </div>
