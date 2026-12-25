@@ -5,9 +5,16 @@ import { A2_PARTS } from '../data/a2';
 const ORDER = A0_SKILLS.map((s) => s.skill);
 
 describe('A0 course', () => {
-  it('has 8 units with 5 lessons each', () => {
-    expect(A0_UNITS).toHaveLength(8);
+  it('has 10 units with 5 lessons each', () => {
+    expect(A0_UNITS).toHaveLength(10);
     for (const u of A0_UNITS) expect(u.lessons).toHaveLength(5);
+  });
+
+  it('teaches all 26 letters in the first 7 lessons of Units 1 and 2', () => {
+    const first7 = A0_UNITS.slice(0, 2).flatMap((u) => u.lessons).slice(0, 7);
+    const letters = first7.flatMap((l) => l.parts.flatMap((p) => p.lesson.activities.filter((a) => a.kind === 'alphabet').flatMap((a) => (a.kind === 'alphabet' ? a.letters.map((x) => x.letter) : []))));
+    expect([...letters].sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    for (const l of first7) expect(l.parts.some((p) => p.lesson.activities[0].kind === 'alphabet')).toBe(true);
   });
 
   it('keeps every id apart from A1 and A2 (all start with a0-)', () => {

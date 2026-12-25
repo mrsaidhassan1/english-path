@@ -1,4 +1,4 @@
-// The A0 course (before A1): Units 1-8, five lessons each. Built from generated/a0-content.json (scripts/import_a0.py).
+// The A0 course (before A1): Units 1-10 (Units 1-2 are the alphabet), five lessons each. Built from generated/a0-content.json (scripts/import_a0.py).
 // This file is only loaded with the A0 pages (/a0/*). Every id starts with a0-, so A1 and A2 progress is never touched.
 // Each lesson is split into skill sections, always in this order:
 //   Vocabulary → Reading → Writing → Listening → Speaking
@@ -7,9 +7,12 @@ import raw from '../generated/a0-content.json';
 import type { A2Word, Activity, DialogueLine, GrammarPoint, Lesson, ListeningPart, McqItem, Skill, Tags } from '../../types';
 
 interface RawVocab extends A2Word { id: string }
+/** A part that is written out in the content file (the alphabet units): the activity is used as it is. */
+interface RawPart { key: string; skill: Skill; label: string; title: string; count?: number; activity: Activity }
 interface RawUnit {
   n: number; title: string; titleAr: string; focus: string; can_do: string[]; teacherNote?: string;
-  lessons: { id: string; day: string; theme: string; words: string[]; grammarTitle: string }[];
+  lessons: { id: string; day: string; theme: string; words: string[]; grammarTitle: string; parts?: RawPart[] }[];
+  // The other units give one set of tasks per unit; buildUnit spreads them over the five lessons.
   grammar: { title: string; ar: string; rules: string[]; examples: string[] };
   reading: { title: string; text: string; keywords: string[]; comp: [string, string][]; tf: [string, string][] };
   writing: { title: string; prompt: string; bullets: string[]; frame: string; model: string };
@@ -58,6 +61,10 @@ function buildUnit(u: RawUnit): A0Unit {
     const words = rl.words.map((id) => VOCAB.get(id)!).map(wordOf);
     const t = (skill: Skill) => tag(u.n, skill, rl.theme);
     const parts: A0Part[] = [];
+    if (rl.parts) {
+      for (const rp of rl.parts) parts.push(part(u.n, n, `${base}-${rp.key}`, rp.skill, rp.label, rp.title, rp.activity, rp.count));
+      return { id: base, unit: u.n, n, title: rl.theme, words, parts };
+    }
     const add = (id: string, skill: Skill, label: string, title: string, a: Activity | null, count?: number) => { if (a) parts.push(part(u.n, n, `${base}-${id}`, skill, label, title, a, count)); };
     // Vocabulary: word cards in every lesson, then the unit's tasks one at a time.
     add('vocab-cards', 'vocabulary', 'Word cards', rl.theme,

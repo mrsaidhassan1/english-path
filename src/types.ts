@@ -83,6 +83,8 @@ export type KetListeningPart =
   | { type: 'choice'; title: string; instructions: string; audio?: KetLine[]; items: (KetQ & { audio?: KetLine[] })[]; example?: KetQ & { audio?: KetLine[] } }
   | { type: 'notes'; title: string; instructions: string; notesTitle: string; audio: KetLine[]; items: KetOpenQ[] }
   | { type: 'match'; title: string; instructions: string; audio: KetLine[]; left: string; options: string[]; example: { name: string; answer: number }; items: { num: number; name: string; answer: number }[] };
+/** One A0 letter card: big and small letter, its name, a picture word (emoji) and its Arabic. */
+export interface AlphabetLetter { letter: string; small: string; name: string; nameAr?: string; word: string; emoji: string; ar?: string; hint: string }
 export interface A2Word { word: string; ar: string; pos: string; meaning: string; example: string }
 
 export type Activity =
@@ -107,7 +109,8 @@ export type Activity =
   | (ActivityBase & { kind: 'ketPeople'; textTitle: string; people: [name: string, text: string][]; items: KetQ[] })
   | (ActivityBase & { kind: 'ketOpen'; passage: { title: string; text: string }; items: KetOpenQ[] })
   | (ActivityBase & { kind: 'ketListening'; part: KetListeningPart })
-  | (ActivityBase & { kind: 'wordList'; words: A2Word[] });
+  | (ActivityBase & { kind: 'wordList'; words: A2Word[] })
+  | (ActivityBase & { kind: 'alphabet'; letters: AlphabetLetter[] });
 
 export type ActivityKind = Activity['kind'];
 

@@ -61,7 +61,7 @@ function A0Units() {
   const { learner: s } = useLearner();
   return (
     <div>
-      <PageHeader title="A0 Lessons" ar="دروس المستوى A0" sub="8 units for beginners. Each unit has five lessons, and the skills come in the same order every time: Vocabulary, Reading, Writing, Listening, Speaking." icon={<BookOpen />} />
+      <PageHeader title="A0 Lessons" ar="دروس المستوى A0" sub="10 units for beginners. Units 1 and 2 teach the English alphabet. Each unit has five lessons, and the skills come in the same order every time: Vocabulary, Reading, Writing, Listening, Speaking." icon={<BookOpen />} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {A0_UNITS.map((u) => {
           const pct = unitProgress(s, u.lessons);
@@ -266,7 +266,7 @@ function A0Words() {
   }, [q]);
   return (
     <div>
-      <PageHeader title="A0 Vocabulary" ar="مفردات A0" sub={`${total} words in 8 units, with Arabic, meanings and examples.`} icon={<Layers />} />
+      <PageHeader title="A0 Vocabulary" ar="مفردات A0" sub={`${total} words in 10 units, with Arabic, meanings and examples.`} icon={<Layers />} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a word" aria-label="Find a word" className="min-h-[48px] w-64 rounded-2xl border-2 border-navy-100 px-4 text-lg outline-none focus:border-navy" />
         {!found && (
