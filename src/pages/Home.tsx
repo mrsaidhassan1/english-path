@@ -2,6 +2,7 @@ import { HomeScreenTip, RestoreCodeCard } from '../components/KeepSafe';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useCourse } from '../hooks/useCourse';
 import type { A2Status } from '../data/a2';
+import type { A0Status } from '../data/a0';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Flame, Layers, Mic, ClipboardCheck, LibraryBig, MessagesSquare, Presentation, LayoutDashboard, Users, Sparkles } from 'lucide-react';
 import { useApp } from '../store';
@@ -35,7 +36,9 @@ export default function Home() {
   const [course] = useCourse();
   const msg = course === 'A2'
     ? { en: "Today, let's practise for A2 KET, one part at a time.", ar: 'اليوم نتدرب على المستوى A2 جزءًا بعد جزء.' }
-    : todayMessage(learner, a1recs);
+    : course === 'A0'
+      ? { en: "Today, let's take the first steps in English, one part at a time.", ar: 'اليوم نبدأ خطواتنا الأولى في الإنجليزية جزءًا بعد جزء.' }
+      : todayMessage(learner, a1recs);
   // In the A2 course the next step comes from the A2 data, which loads only when A2 is chosen.
   const [a2, setA2] = useState<A2Status | null>(null);
   useEffect(() => {
@@ -44,8 +47,16 @@ export default function Home() {
     import('../data/a2').then((m) => { if (live) setA2(m.a2Status(learner.lessons)); });
     return () => { live = false; };
   }, [course, learner.lessons]);
+  const [a0, setA0] = useState<A0Status | null>(null);
+  useEffect(() => {
+    if (course !== 'A0') return;
+    let live = true;
+    import('../data/a0').then((m) => { if (live) setA0(m.a0Status(learner.lessons)); });
+    return () => { live = false; };
+  }, [course, learner.lessons]);
   const inA2 = course === 'A2' && !!a2;
-  const recs = course === 'A2' ? (a2?.next ? [a2.next] : []) : a1recs;
+  const inA0 = course === 'A0' && !!a0;
+  const recs = course === 'A2' ? (a2?.next ? [a2.next] : []) : course === 'A0' ? (a0?.next ? [a0.next] : []) : a1recs;
   const m = currentModule(learner);
   const mp = moduleProgress(learner, m);
 
@@ -58,7 +69,7 @@ export default function Home() {
         <div className="relative max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="rounded-2xl bg-white p-2"><LogoMark size={44} /></span>
-            <span className="leading-tight"><span className="block text-lg font-semibold text-sky">{APP_NAME}</span><span className="block text-xs font-semibold uppercase tracking-wider text-navy-100">{course === 'A2' ? 'A2 KET Practice' : APP_SUBTITLE}</span></span>
+            <span className="leading-tight"><span className="block text-lg font-semibold text-sky">{APP_NAME}</span><span className="block text-xs font-semibold uppercase tracking-wider text-navy-100">{course === 'A2' ? 'A2 KET Practice' : course === 'A0' ? 'A0 First Steps' : APP_SUBTITLE}</span></span>
           </div>
           {preview && isTeacher ? (
             <>
@@ -97,12 +108,21 @@ export default function Home() {
             <div><div className="text-sm font-semibold text-navy-400">Streak</div><div className="text-2xl font-bold text-navy">{learner.streak.count} day{learner.streak.count === 1 ? '' : 's'}</div></div>
           </Card>
           <Card className="flex items-center gap-4">
-            <ProgressRing pct={inA2 ? a2.pct : overallProgress(learner)} size={64} stroke={7} textClass="text-sm" />
-            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'A2 course' : 'Course'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
+            <ProgressRing pct={inA2 ? a2.pct : inA0 ? a0.pct : overallProgress(learner)} size={64} stroke={7} textClass="text-sm" />
+            <div><div className="text-sm font-semibold text-navy-400">{inA2 ? 'A2 course' : inA0 ? 'A0 course' : 'Course'}</div><div className="text-lg font-bold text-navy">{inA2 ? `Unit ${a2.unit.n}: ${a2.unit.done}/${a2.unit.total} parts` : inA0 ? `Unit ${a0.unit.n}: ${a0.unit.done}/${a0.unit.total} parts` : `Unit ${m.n}: ${mp.done}/${mp.total}`}</div></div>
           </Card>
         </div>
       )}
 
+      {course === 'A0' ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {a0 && <Tile to={`/a0/${a0.unit.id}`} icon={<span className="text-xl font-bold">A0</span>} title={`Unit ${a0.unit.n}`} ar={`الوحدة ${a0.unit.n}`} text={a0.unit.title} tone="bg-navy text-white" />}
+          <Tile to="/a0/words" icon={<Layers size={28} />} title="Words" ar="الكلمات" text="Every A0 word, with Arabic." tone="bg-sky-100 text-sky-800" />
+          <Tile to="/a0/reading" icon={<LibraryBig size={28} />} title="Reading" ar="القراءة" text="A short text in every unit." tone="bg-navy-50 text-navy" />
+          <Tile to="/a0/listening" icon={<ClipboardCheck size={28} />} title="Listening" ar="الاستماع" text="Short dialogues and questions." tone="bg-mint-50 text-mint-700" />
+          <Tile to="/a0/speaking" icon={<Mic size={28} />} title="Speaking" ar="التحدث" text="Say it out loud." tone="bg-coral-50 text-coral-700" />
+        </div>
+      ) : (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {inA2
           ? <Tile to={`/a2/${a2.unit.id}`} icon={<span className="text-xl font-bold">A2</span>} title={`Unit ${a2.unit.n}`} ar={`الوحدة ${a2.unit.n}`} text={a2.unit.title} tone="bg-navy text-white" />
@@ -113,6 +133,7 @@ export default function Home() {
         <Tile to="/speaking" icon={<Mic size={28} />} title="Speaking" ar="التحدث" text="Listen, repeat, record." tone="bg-coral-50 text-coral-700" />
         <Tile to="/exams" icon={<ClipboardCheck size={28} />} title="Exam practice" ar="التدريب على الاختبار" text="A1 reading, writing and listening." tone="bg-mint-50 text-mint-700" />
       </div>
+      )}
 
       {isTeacher && (
         <Card className="flex flex-wrap items-center gap-4">

@@ -12,7 +12,8 @@ import { useApp } from '../store';
 import { Logo, LogoMark } from './Logo';
 import { Avatar } from './Avatar';
 import { ErrorBoundary } from './ErrorBoundary';
-import { A2_PATHS, useCourse } from '../hooks/useCourse';
+import type { Course } from '../types';
+import { A0_PATHS, A2_PATHS, useCourse } from '../hooks/useCourse';
 
 export const NAV = [
   { to: '/', label: 'Home', ar: 'الرئيسية', icon: Home, end: true },
@@ -38,8 +39,13 @@ type NavEntry = { to: string; label: string; ar: string; icon: typeof Home; end?
 const A2_STORIES: NavEntry = { to: '/a2/stories', key: '/a2/stories', label: 'A2 Stories', ar: 'قصص A2', icon: BookOpenText };
 
 /** The menu for the chosen level: in A2 every learning page opens its A2 version. */
-function navFor(course: 'A1' | 'A2', items: (typeof NAV)[number][]): NavEntry[] {
+function navFor(course: Course, items: (typeof NAV)[number][]): NavEntry[] {
   if (course === 'A1') return items.map((n) => ({ ...n, key: n.to }));
+  if (course === 'A0') {
+    // A0 shows only the pages that have A0 content (see A0_PATHS), plus the pages that are the same in every level.
+    return items.filter((n) => A0_PATHS[n.to] || ['/', '/learning', '/progress', '/teacher', '/classroom'].includes(n.to))
+      .map((n) => ({ ...n, key: n.to, to: A0_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end }));
+  }
   return items.flatMap((n) => {
     const a2 = { ...n, key: n.to, to: A2_PATHS[n.to] ?? n.to, label: n.to === '/exams' ? 'Listening' : n.label, ar: n.to === '/exams' ? 'الاستماع' : n.ar, end: n.to === '/lessons' ? false : n.end };
     return n.to === '/reading' ? [a2, A2_STORIES] : [a2];
@@ -75,10 +81,11 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [loc.pathname]);
-  const mobileMain = items.filter((n) => ['/', '/learning', '/lessons', '/vocabulary', course === 'A2' ? '/speaking' : '/grammar', course === 'A2' ? '/exams' : '/reading'].includes(n.key ?? n.to));
-  const switchCourse = (c: 'A1' | 'A2') => {
+  const mobileMain = items.filter((n) => ['/', '/learning', '/lessons', '/vocabulary', course !== 'A1' ? '/speaking' : '/grammar', course !== 'A1' ? '/exams' : '/reading'].includes(n.key ?? n.to));
+  const switchCourse = (c: Course) => {
     if (c === course) return;
     setCourse(c);
+    if (c === 'A0' || course === 'A0') { switchWithA0(c); return; }
     // stay on the same kind of page in the other course
     if (c === 'A2') {
       const from = Object.keys(A2_PATHS).find((k) => loc.pathname.startsWith(k));
@@ -89,6 +96,17 @@ export function Layout({ children }: { children: ReactNode }) {
       const back = Object.entries(A2_PATHS).find(([, a2]) => a2 !== '/a2' && loc.pathname.startsWith(a2));
       nav(back ? back[0] : '/lessons');
     }
+  };
+
+  /** Moves between A0 and another level, staying on the same kind of page (A1 paths are the base: /lessons, /vocabulary …). */
+  const switchWithA0 = (c: Course) => {
+    const pathsOf = (x: Course): Record<string, string> => (x === 'A0' ? A0_PATHS : x === 'A2' ? A2_PATHS : {});
+    const keys = Object.keys(A2_PATHS);
+    // which page (named by its A1 path) is open now; the Lessons page last, because its A0/A2 path is a prefix of the others
+    const open = keys.filter((k) => k !== '/lessons').find((k) => { const mine = pathsOf(course)[k] ?? k; return loc.pathname === mine || loc.pathname.startsWith(mine + '/'); })
+      ?? (/^\/(lessons|a0|a2)(\/|$)/.test(loc.pathname) ? '/lessons' : undefined);
+    const to = open ? (c === 'A1' ? open : pathsOf(c)[open]) : undefined;
+    nav(to ?? (c === 'A1' ? '/lessons' : pathsOf(c)['/lessons']));
   };
 
   const viewAs = useViewAsStudent();
@@ -105,7 +123,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-navy px-4 py-5 lg:flex">
-        <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 KET Practice' : undefined} /></div>
+        <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 KET Practice' : course === 'A0' ? 'A0 First Steps' : undefined} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
           {items.map((n) => <NavItem key={n.to} item={n} />)}
         </nav>
@@ -131,13 +149,13 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-navy-100/60 bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
-          <div className="min-w-0 lg:hidden"><Logo size={30} subtitleText={course === 'A2' ? 'A2 KET Practice' : undefined} /></div>
+          <div className="min-w-0 lg:hidden"><Logo size={30} subtitleText={course === 'A2' ? 'A2 KET Practice' : course === 'A0' ? 'A0 First Steps' : undefined} /></div>
           <div className="flex-1" />
           <div className="flex items-center rounded-2xl bg-navy-50 p-1" role="group" aria-label="Level">
-            {(['A1', 'A2'] as const).map((c) => (
+            {(['A0', 'A1', 'A2'] as const).map((c) => (
               <button key={c} onClick={() => switchCourse(c)} aria-pressed={course === c}
                 className={`min-h-[36px] rounded-xl px-3 font-bold transition ${course === c ? 'bg-navy text-white shadow-card' : 'text-navy hover:bg-white'}`}
-                title={c === 'A1' ? 'A1 course (Units 1–14)' : 'A2 course: KET practice (Units 1–14)'}>{c}</button>
+                title={c === 'A0' ? 'A0 course: first steps (Units 1–8)' : c === 'A1' ? 'A1 course (Units 1–14)' : 'A2 course: KET practice (Units 1–14)'}>{c}</button>
             ))}
           </div>
           {me && <SyncChip />}

@@ -5,7 +5,7 @@ export const SKILLS: Skill[] = ['vocabulary', 'grammar', 'reading', 'listening',
 
 export type Cefr = 'A0' | 'A1' | 'A2';
 /** The course a learner is working on: the A1 units or the A2 (KET) units. */
-export type Course = 'A1' | 'A2';
+export type Course = 'A0' | 'A1' | 'A2';
 export type ContentStatus = 'lesson' | 'revision' | 'exam';
 
 /** Where an imported item came from, so the teacher can find and edit the original. */
