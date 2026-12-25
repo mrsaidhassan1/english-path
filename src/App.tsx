@@ -28,6 +28,7 @@ import { ConfirmHost } from './components/Confirm';
 
 // The A2 course is a separate download: A1 learners never load it.
 const A2Routes = lazy(() => import('./pages/A2'));
+const A0Routes = lazy(() => import('./pages/A0'));
 
 function TeacherOnly({ children }: { children: ReactNode }) {
   const { isTeacher } = useApp();
@@ -45,6 +46,7 @@ function Shell() {
         <Route path="/" element={<Home />} />
         <Route path="/learning" element={<MyLearning />} />
         <Route path="/lessons" element={<LessonsPage />} />
+        <Route path="/a0/*" element={<Suspense fallback={<p className="p-6 text-lg text-navy-500">Loading the A0 course…</p>}><A0Routes /></Suspense>} />
         <Route path="/a2/*" element={<Suspense fallback={<p className="p-6 text-lg text-navy-500">Loading the A2 course…</p>}><A2Routes /></Suspense>} />
         <Route path="/lessons/:moduleId" element={<ModulePage />} />
         <Route path="/lessons/:moduleId/:lessonId" element={<LessonPlayer />} />
