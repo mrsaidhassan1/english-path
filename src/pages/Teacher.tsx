@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LayoutDashboard, Presentation, Printer, Users, BarChart3, Send, PenLine, Database, Settings as Cog, Download, Upload, Trash2, RotateCcw, Copy, School, Cloud, UserCog, LayoutGrid, FileSpreadsheet } from 'lucide-react';
 import { ClassesPanel } from './Classes';
@@ -29,6 +29,10 @@ import { Ar, Button, Card, EmptyState, LinkButton, PageHeader, Pill, ProgressBar
 import { nameOf } from '../lib/classes';
 import { canDownload, canPrint } from '../lib/env';
 import { ask } from '../components/Confirm';
+import { useCourse } from '../hooks/useCourse';
+
+// The A2 view is its own download, so the A2 course data never joins the main bundle.
+const A2ClassOverview = lazy(() => import('../components/A2ClassOverview'));
 
 type Tab = 'overview' | 'classes' | 'all' | 'online' | 'staff' | 'students' | 'assign' | 'writing' | 'content' | 'settings';
 
@@ -78,10 +82,19 @@ export default function Teacher() {
 }
 
 function Overview() {
+  const { students } = useApp();
+  // The A1 / A2 switch at the top of the app decides which course the dashboard shows.
+  const [course] = useCourse();
+  if (students.length === 0) return <EmptyState icon="👥" title="No students yet" text="Add your class in the Students tab." action={<LinkButton to="/teacher?tab=students">Add pupils</LinkButton>} />;
+  return course === 'A2'
+    ? <Suspense fallback={<p className="text-lg text-navy-500">Loading the A2 data…</p>}><A2ClassOverview /></Suspense>
+    : <A1Overview />;
+}
+
+function A1Overview() {
   const { data, students } = useApp();
   const st = students;
   const week = lastNDays(7);
-  if (st.length === 0) return <EmptyState icon="👥" title="No students yet" text="Add your class in the Students tab." action={<LinkButton to="/teacher?tab=students">Add pupils</LinkButton>} />;
   const avgProgress = Math.round(st.reduce((t, s) => t + overallProgress(s), 0) / st.length);
   const active = st.filter((s) => s.activeDays.some((d) => week.includes(d))).length;
   const exams = st.map(lastExam).filter(Boolean);
