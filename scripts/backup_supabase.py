@@ -12,19 +12,23 @@ TABLES = ['classes', 'students', 'writing', 'assignments', 'class_staff', 'staff
 url, key = os.environ['SUPABASE_URL'].rstrip('/'), os.environ['SUPABASE_SERVICE_KEY']
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 for t in TABLES:
-    rows, start = [], 0
+    rows, start, total, failed = [], 0, None, False
     while True:
-        headers = {'apikey': key, 'Range': f'{start}-{start+999}'}
+        headers = {'apikey': key, 'Range-Unit': 'items', 'Range': f'{start}-{start+999}', 'Prefer': 'count=exact'}
         if not key.startswith('sb_'):  # legacy JWT keys also go in Authorization; new sb_secret_ keys must not
             headers['Authorization'] = f'Bearer {key}'
         req = urllib.request.Request(f'{url}/rest/v1/{t}?select=*', headers=headers)
         try:
-            chunk = json.load(urllib.request.urlopen(req))
+            resp = urllib.request.urlopen(req)
+            chunk = json.load(resp)
+            cr = resp.headers.get('Content-Range', '')  # e.g. 0-99/250
+            if '/' in cr and cr.split('/')[1].isdigit(): total = int(cr.split('/')[1])
         except Exception as e:
-            print(f'{t}: skipped ({e})'); chunk = None
+            print(f'{t}: skipped ({e})'); failed = True; break
         if not chunk: break
-        rows += chunk; start += 1000
-        if len(chunk) < 1000: break
-    if chunk is not None or rows:
+        rows += chunk; start += len(chunk)  # page by what the server actually returned (it may cap pages below 1000)
+        if total is not None and start >= total: break
+    if not failed:
         json.dump(rows, open(os.path.join(out, f'{t}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print(f'{t}: {len(rows)} rows')
+        note = '' if total is None or total == len(rows) else f'  WARNING: server says {total} rows!'
+        print(f'{t}: {len(rows)} rows (server total: {total}){note}')
