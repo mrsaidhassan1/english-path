@@ -9,7 +9,7 @@
 // The temporary password is shown once to the Admin, who passes it on; the teacher changes it in the app.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ALLOWED = ['https://mrsaidhassan1.github.io', 'http://localhost:5173', 'http://127.0.0.1:5173'];
+const ALLOWED = ['https://mrsaidhassan1.github.io', 'https://khutwa-english.vercel.app', 'http://localhost:5173', 'http://127.0.0.1:5173'];
 const ROLES = ['admin', 'teacher', 'observer'];
 const CLASS_ROLES = ['owner', 'teacher', 'observer'];
 

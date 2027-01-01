@@ -19,7 +19,7 @@
 import Anthropic from 'npm:@anthropic-ai/sdk';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ALLOWED = ['https://mrsaidhassan1.github.io', 'http://localhost:5173', 'http://127.0.0.1:5173'];
+const ALLOWED = ['https://mrsaidhassan1.github.io', 'https://khutwa-english.vercel.app', 'http://localhost:5173', 'http://127.0.0.1:5173'];
 const TURN_MODEL = 'claude-haiku-5-5';
 const GRADE_MODEL = 'claude-opus-5-5';
 const LIMITS = { turn: 300, grade: 30 }; // per learner per day (see phase7_speaking_ai.sql)
