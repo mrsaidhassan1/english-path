@@ -1,4 +1,4 @@
--- English Path · Phase 3: the Staff tab (run once, after phase1_roles.sql). Safe to run again.
+-- Sullam English · Phase 3: the Staff tab (run once, after phase1_roles.sql). Safe to run again.
 -- Supabase dashboard → SQL Editor → New query → paste → Run.
 --
 -- Admin-only functions for Teacher Dashboard → Staff. New accounts and new passwords are made by the

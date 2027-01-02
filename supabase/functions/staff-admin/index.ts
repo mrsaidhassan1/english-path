@@ -1,4 +1,4 @@
-// English Path · Edge Function "staff-admin" (Phase 3). Deploy: Supabase → Edge Functions → Deploy a new
+// Sullam English · Edge Function "staff-admin" (Phase 3). Deploy: Supabase → Edge Functions → Deploy a new
 // function → Via Editor → name "staff-admin" → paste this file → Deploy. Keep "Verify JWT" on.
 //
 // Only an active Admin may call it (checked here with the caller's own login). It does the two things a

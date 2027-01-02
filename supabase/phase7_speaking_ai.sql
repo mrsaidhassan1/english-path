@@ -1,4 +1,4 @@
--- English Path · Phase 7: AI speaking practice (Edge Function "speaking-ai").
+-- Sullam English · Phase 7: AI speaking practice (Edge Function "speaking-ai").
 -- Run once in Supabase → SQL Editor. Counts each learner's AI calls per day so one learner cannot run up the bill.
 create table if not exists public.ai_speaking_usage (
   user_id uuid not null references auth.users (id) on delete cascade,

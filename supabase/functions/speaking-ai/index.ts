@@ -1,4 +1,4 @@
-// English Path · Edge Function "speaking-ai": the AI speaking Teacher, Grader and AI Student partner
+// Sullam English · Edge Function "speaking-ai": the AI speaking Teacher, Grader and AI Student partner
 // for the A2 KET-style Speaking Exams.
 //
 // Deploy: Supabase → Edge Functions → Deploy a new function → Via Editor → name "speaking-ai" → paste this
@@ -49,7 +49,7 @@ function cleanHistory(x: unknown): Line[] {
 }
 const transcript = (h: Line[]) => h.map((l) => `${l.who.toUpperCase()}: ${l.text}`).join('\n') || '(nothing yet)';
 
-const SHARED = `You work inside English Path, an English course for adult learners in Saudi Arabia at CEFR A2.
+const SHARED = `You work inside Sullam English, an English course for adult learners in Saudi Arabia at CEFR A2.
 The learner is practising an A2 KET-style Speaking exam. Part 1: the examiner asks personal questions.
 Part 2: two candidates talk together about a picture card and say what they like and why.
 The learner's words come from speech-to-text, so ignore spelling and punctuation, and never comment on pronunciation.
