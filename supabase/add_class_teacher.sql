@@ -1,4 +1,4 @@
--- English Path · add a class and its teacher (until the Staff tab exists).
+-- Sullam English · add a class and its teacher (until the Staff tab exists).
 -- 1. Supabase → Authentication → Users → Add user → Create new user (teacher's email, a temporary password,
 --    tick "Auto Confirm User"). The teacher changes the password in the app: Teacher Dashboard → Online class.
 -- 2. Replace CLASS-CODE, CLASS-NAME and TEACHER-EMAIL below, then SQL Editor → Run. Safe to run again.

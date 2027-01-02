@@ -116,7 +116,7 @@
       ]
     },
     "teacherNotes": [
-      "Written for the English Path app (not part of the IATC weekly pack). Same format as the A1 Listening practice papers.",
+      "Written for the Sullam English app (not part of the IATC weekly pack). Same format as the A1 Listening practice papers.",
       "All names are made up. The language stays inside Week 1 Lessons 1-2: How are you?, fine, very well, OK, thanks, lovely, today, day, am / is / are, I'm / he's / we're.",
       "Exam Skills tricks built in: the other speaker's answer (Q1), mentioned-but-wrong names (Q2), the answer changes during the dialogue (Q3), the speaker corrects himself (Q5)."
     ],
@@ -124,7 +124,7 @@
       "file": "app/src/data/extraListening.json",
       "at": "",
       "doc": null,
-      "label": "A1 Listening Practice · Week 1 Lesson 2: Greetings: How are you? (written for English Path)"
+      "label": "A1 Listening Practice · Week 1 Lesson 2: Greetings: How are you? (written for Sullam English)"
     }
   }
 ]

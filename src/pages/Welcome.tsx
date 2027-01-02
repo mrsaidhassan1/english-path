@@ -1,6 +1,6 @@
 // Sign-in: choose your class, then your card (learners); join a class with a code; or enter as the teacher.
 // Local accounts only (see README → "Adding accounts and cloud storage").
-import { BrowserWarning } from '../components/KeepSafe';
+import { BrowserWarning, MoveNotice } from '../components/KeepSafe';
 import { TeacherSignIn } from '../components/TeacherSignIn';
 import { classInfo, classNameTaken, fetchMyWriting, onlineEnabled, onlineError, restoreLearner } from '../lib/online';
 import { useMemo, useState } from 'react';
@@ -9,10 +9,11 @@ import type { ClassInfo } from '../types';
 import { useApp } from '../store';
 import { findClassByCode, joinWithCode, nameOf, newClass, restoreOnPhone, splitName, studentsIn } from '../lib/classes';
 import { claimPhone, phoneOwner } from '../hooks/useOnlineSync';
-import { LogoMark, APP_NAME, APP_SUBTITLE, APP_TAGLINE, APP_TAGLINE_AR } from '../components/Logo';
+import { LogoMark, APP_NAME, APP_NAME_AR, APP_TAGLINE, APP_TAGLINE_AR } from '../components/Logo';
+import { LevelBadge } from '../components/Ladder';
+import { LEVELS } from '../brand/brand';
 import { Avatar } from '../components/Avatar';
 import { Ar, Button, Modal } from '../components/ui';
-import { Monster } from '../components/Monster';
 
 export default function Welcome() {
   const { data, update, replaceAll, toast } = useApp();
@@ -99,16 +100,16 @@ export default function Welcome() {
 
   return (
     <div className="min-h-screen bg-paper">
+      <MoveNotice />
       <BrowserWarning />
       <div className="relative overflow-hidden bg-navy pb-24 pt-10 text-white">
-        <div className="pointer-events-none absolute -right-10 -top-10 opacity-20"><Monster seed={77} size={260} /></div>
-        <div className="pointer-events-none absolute -bottom-16 left-6 opacity-15"><Monster seed={4242} size={200} /></div>
         <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 text-center">
-          <div className="rounded-[2rem] bg-white p-4 shadow-lift"><LogoMark size={96} /></div>
-          <h1 className="mt-5 text-4xl font-bold sm:text-5xl">{APP_NAME}</h1>
-          <p className="mt-1 text-lg font-semibold uppercase tracking-[0.2em] text-sky">{APP_SUBTITLE}</p>
+          <LogoMark size={128} white />
+          <h1 className="mt-5 text-4xl font-light sm:text-5xl" aria-label={APP_NAME}><b className="font-bold">Sullam</b> English</h1>
+          <p lang="ar" className="brand-ar mt-1 text-3xl text-coral-300">{APP_NAME_AR}</p>
           <p className="mt-3 max-w-xl text-xl text-navy-100">{APP_TAGLINE}</p>
-          <p dir="rtl" lang="ar" className="mt-1 font-arabic text-lg text-sky">{APP_TAGLINE_AR}</p>
+          <p dir="rtl" lang="ar" className="mt-1 font-arabic text-lg text-level-a1">{APP_TAGLINE_AR}</p>
+          <p className="mt-5 flex flex-wrap justify-center gap-2">{LEVELS.map((l) => <LevelBadge key={l.id} course={l.id} name />)}</p>
         </div>
       </div>
 

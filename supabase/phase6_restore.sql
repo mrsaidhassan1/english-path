@@ -1,4 +1,4 @@
--- English Path · restore codes (run once, after phase5_data.sql). Safe to run again.
+-- Sullam English · restore codes (run once, after phase5_data.sql). Safe to run again.
 -- Supabase dashboard → SQL Editor → New query → paste → Run.
 --
 -- Some browsers forget a website's saved data (private mode, Instagram / TikTok / Snapchat browsers,

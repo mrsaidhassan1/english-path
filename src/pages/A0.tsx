@@ -68,7 +68,7 @@ function A0Units() {
           return (
             <Link key={u.id} to={`/a0/${u.id}`} className="group flex flex-col rounded-3xl border border-navy-100 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift">
               <div className="flex items-center gap-4">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy text-xl font-bold text-white">{u.n}</span>
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-level-a0 font-display text-xl font-bold text-navy">{u.n}</span>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-bold text-navy-400">Unit {u.n}</div>
                   <h2 className="text-lg font-bold leading-tight text-navy">{u.title}</h2>
@@ -165,7 +165,7 @@ function A0LessonPage() {
                   return (
                     <li key={x.id}>
                       <Link to={partUrl(l, x)} className="flex min-h-[48px] items-center gap-2 border-t border-navy-100 px-1 py-2 text-navy hover:bg-navy-50">
-                        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${r ? 'bg-mint text-white' : 'border-2 border-navy-200'}`}>{r && <Check size={14} />}</span>
+                        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${r ? 'bg-mint-600 text-white' : 'border-2 border-navy-200'}`}>{r && <Check size={14} />}</span>
                         <span className="min-w-0 flex-1"><b>{x.label}</b> · {x.lesson.title.split(': ').slice(1).join(': ')}</span>
                         {r && r.total > 0 ? <span className="text-sm font-bold text-mint-700">{r.score}/{r.total}</span> : x.count ? <span className="text-sm text-navy-400">{x.count}</span> : null}
                       </Link>
@@ -342,7 +342,7 @@ function A0SkillList({ skill }: { skill: keyof typeof SKILL_PAGE }) {
                     <ProgressBar pct={(done.length / Math.max(1, parts.length)) * 100} className="mb-2" label={`${done.length} of ${parts.length} parts done`} />
                     <div className="flex flex-wrap gap-1.5">
                       {parts.map((p) => (
-                        <Link key={p.id} to={partUrl(l, p)} className={`rounded-full px-3 py-1 text-sm font-semibold ${partDone(s, p) ? 'bg-mint text-white' : 'bg-white text-navy hover:bg-navy-100'}`}>{p.label}</Link>
+                        <Link key={p.id} to={partUrl(l, p)} className={`rounded-full px-3 py-1 text-sm font-semibold ${partDone(s, p) ? 'bg-mint-600 text-white' : 'bg-white text-navy hover:bg-navy-100'}`}>{p.label}</Link>
                       ))}
                     </div>
                   </div>

@@ -1,5 +1,5 @@
 """
-Import the Foundation Grammar Challenge sets (100 multiple-choice questions each) into English Path.
+Import the Foundation Grammar Challenge sets (100 multiple-choice questions each) into Sullam English.
 
 Reads, from  IATC English/Resources/A1/A1 Grammar/Grammar Practice/A1 Full Grammar Practice/
     Foundation_Grammar_Challenge_Set_N_100_Question_Answer_Key.docx   (the correct option is marked ☑)

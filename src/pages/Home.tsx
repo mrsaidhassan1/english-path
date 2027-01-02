@@ -9,10 +9,11 @@ import { useApp } from '../store';
 import { useLearner } from '../hooks/useLearner';
 import { recommend, todayMessage } from '../lib/recommend';
 import { currentModule, moduleProgress, overallProgress } from '../lib/progress';
-import { LogoMark, APP_NAME, APP_SUBTITLE } from '../components/Logo';
+import { Logo } from '../components/Logo';
+import { UnitLadder } from '../components/Ladder';
+import { levelLabel } from '../brand/brand';
 import { Avatar } from '../components/Avatar';
 import { Ar, Card, LinkButton, ProgressRing } from '../components/ui';
-import { Monster } from '../components/Monster';
 import { ModuleIcon } from '../components/ModuleIcon';
 
 function Tile({ to, icon, title, ar, text, tone }: { to: string; icon: ReactNode; title: string; ar: string; text: string; tone: string }) {
@@ -65,12 +66,9 @@ export default function Home() {
       {!isTeacher && <RestoreCodeCard />}
       {!isTeacher && <HomeScreenTip />}
       <section className="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white shadow-lift sm:p-10">
-        <div className="pointer-events-none absolute -right-6 -top-8 hidden opacity-90 sm:block"><Monster seed={learner.avatar.seed + 1} size={180} /></div>
-        <div className="relative max-w-2xl">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="rounded-2xl bg-white p-2"><LogoMark size={44} /></span>
-            <span className="leading-tight"><span className="block text-lg font-semibold text-sky">{APP_NAME}</span><span className="block text-xs font-semibold uppercase tracking-wider text-navy-100">{course === 'A2' ? 'A2 KET Practice' : course === 'A0' ? 'A0 First Steps' : APP_SUBTITLE}</span></span>
-          </div>
+        <div className="pointer-events-none absolute inset-y-6 right-8 hidden items-center md:flex"><UnitLadder course={course} unit={inA2 ? a2.unit.n : inA0 ? a0.unit.n : m.n} height={210} /></div>
+        <div className="relative max-w-2xl md:max-w-none md:pr-48">
+          <div className="mb-5"><Logo size={44} white label={levelLabel(course)} /></div>
           {preview && isTeacher ? (
             <>
               <h1 className="text-3xl font-bold sm:text-4xl">Welcome, teacher!</h1>
@@ -116,7 +114,7 @@ export default function Home() {
 
       {course === 'A0' ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {a0 && <Tile to={`/a0/${a0.unit.id}`} icon={<span className="text-xl font-bold">A0</span>} title={`Unit ${a0.unit.n}`} ar={`الوحدة ${a0.unit.n}`} text={a0.unit.title} tone="bg-navy text-white" />}
+          {a0 && <Tile to={`/a0/${a0.unit.id}`} icon={<span className="font-display text-xl font-bold">A0</span>} title={`Unit ${a0.unit.n}`} ar={`الوحدة ${a0.unit.n}`} text={a0.unit.title} tone="bg-level-a0 text-navy" />}
           <Tile to="/a0/words" icon={<Layers size={28} />} title="Words" ar="الكلمات" text="Every A0 word, with Arabic." tone="bg-sky-100 text-sky-800" />
           <Tile to="/a0/reading" icon={<LibraryBig size={28} />} title="Reading" ar="القراءة" text="A short text in every unit." tone="bg-navy-50 text-navy" />
           <Tile to="/a0/listening" icon={<ClipboardCheck size={28} />} title="Listening" ar="الاستماع" text="Short dialogues and questions." tone="bg-mint-50 text-mint-700" />
@@ -125,8 +123,8 @@ export default function Home() {
       ) : (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {inA2
-          ? <Tile to={`/a2/${a2.unit.id}`} icon={<span className="text-xl font-bold">A2</span>} title={`Unit ${a2.unit.n}`} ar={`الوحدة ${a2.unit.n}`} text={a2.unit.title} tone="bg-navy text-white" />
-          : <Tile to={`/lessons/${m.id}`} icon={<ModuleIcon name={m.icon} size={28} />} title={`Unit ${m.n}`} ar={m.titleAr} text={m.title} tone="bg-navy text-white" />}
+          ? <Tile to={`/a2/${a2.unit.id}`} icon={<span className="text-xl font-bold">A2</span>} title={`Unit ${a2.unit.n}`} ar={`الوحدة ${a2.unit.n}`} text={a2.unit.title} tone="bg-level-a2 text-navy" />
+          : <Tile to={`/lessons/${m.id}`} icon={<ModuleIcon name={m.icon} size={28} />} title={`Unit ${m.n}`} ar={m.titleAr} text={m.title} tone="bg-level-a1 text-navy" />}
         <Tile to="/vocabulary?list=daily" icon={<Layers size={28} />} title="Daily 5 words" ar="خمس كلمات يومياً" text="Five new words. Two minutes." tone="bg-sky-100 text-sky-800" />
         <Tile to="/reading" icon={<LibraryBig size={28} />} title="Reading" ar="القراءة" text="15 short stories. Read and listen." tone="bg-navy-50 text-navy" />
         <Tile to="/conversations" icon={<MessagesSquare size={28} />} title="Conversations" ar="المحادثات" text="70 short chats. Listen and act them out." tone="bg-sun-50 text-sun-700" />
@@ -140,7 +138,7 @@ export default function Home() {
           <span className="grid h-14 w-14 place-items-center rounded-2xl bg-sun-50 text-sun-700"><Users size={28} /></span>
           <div className="flex-1">
             <h2 className="text-xl font-bold text-navy">Teacher tools</h2>
-            <p className="text-navy-400">Roster, monster avatars, assignments, writing to mark and the IATC content map.</p>
+            <p className="text-navy-400">Roster, monster avatars, assignments, writing to mark and the content map.</p>
           </div>
           <LinkButton to="/teacher" variant="soft"><Sparkles size={18} /> Open dashboard</LinkButton>
         </Card>

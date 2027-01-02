@@ -1,8 +1,18 @@
-# English Path · A1 Learning Hub
+# Sullam English · سُلَّم
 
 *Learn. Practise. Speak with confidence.*
 
-A friendly, responsive English-learning web app for A0–A1 learners. It covers self-study, teacher-led lessons, personalised revision, vocabulary, grammar, speaking, exam practice and classroom participation.
+*Sullam* means ladder: a structured English course where learners climb through clear levels, units and lessons, with help in Arabic.
+
+| Level | Units |
+|---|---|
+| **A1 Beginner** | Units 1–14 |
+| **A2 Elementary** | Units 1–14 |
+| A0 Starter (first steps before A1) | Units 1–10 |
+
+It covers self-study, teacher-led lessons, revision, vocabulary, grammar, speaking, exam practice and classroom participation.
+
+**Brand and design system:** [`docs/brand/`](docs/brand/README.md) · **Rebrand reports:** [`docs/rebrand/`](docs/rebrand/)
 
 Built with **React 18 + TypeScript + Tailwind CSS + Lucide icons**. It runs fully in the browser and stores data in **localStorage** on the device, so no server or account is needed.
 
@@ -26,10 +36,10 @@ Open <http://localhost:5173>. Pick a learner card, or press **I'm the teacher**.
 | `npm run build` | Production build in `dist/` for any static host (Netlify, GitHub Pages, SharePoint, a school web server) |
 | `npm run build:single` | Builds **one file**, `dist-single/index.html`, that opens with a double-click. No server is needed, so it works from a USB stick or a shared drive. |
 | `npm run preview` | Serves the `dist/` build locally |
-| `npm test` | Logic, classes and content-integrity tests (26 tests) |
+| `npm test` | Logic, classes, brand and content-integrity tests |
 | `npm run import-content` | Re-imports the IATC resources (see section 5) |
 
-**Fonts.** The app uses Calibri on Windows, Carlito (a free Calibri-compatible font) from Google Fonts elsewhere, and Noto Sans Arabic for Arabic. If the device is offline, it falls back to the system fonts.
+**Fonts.** Readex Pro, Figtree and Noto Sans Arabic are served with the app (`src/assets/fonts`), so they also work offline.
 
 ---
 
@@ -78,10 +88,10 @@ Learners sign in by choosing their class and tapping their own card. On a projec
 
 ## 4. Branding and privacy rules (built in)
 
-- Only the **logo mark** (the SH emblem) is used: `src/assets/brand/sh-mark.png`, plus a white version for dark backgrounds. These are copies of `tools/brand/SH_mark_*.png`. The full logo with the personal name is **never** used.
-- The visible name everywhere is **"English Path"**, with the subtitle **"A1 Learning Hub"** and the tagline **"Learn. Practise. Speak with confidence."** (all set in `src/components/Logo.tsx`). The teacher's personal name in English or Arabic does not appear anywhere. The importer replaces "Mr Said" in IATC texts with "Mr Adel", and a test checks that the name never appears.
-- Colours come from the mark: navy `#161E54`, coral `#FF5151` (dark coral `#C8322F` for small text), cyan `#88E0EF`, with mint and sun as support colours.
-- Certificates show the logo mark, "English Path", the learner's first name, the achievement and the date. The signature line says only "Teacher".
+- Names, level labels and the tagline are set in `src/brand/brand.ts`. Colours, type, radii and shadows are set in `src/brand/tokens.ts`. The rules are in [`docs/brand/`](docs/brand/README.md).
+- The teacher's personal name must not appear in the app. The main importers replace it, and a test checks the A1 course data. Known gaps are in [`docs/rebrand/OUTSTANDING_ISSUES.md`](docs/rebrand/OUTSTANDING_ISSUES.md).
+- Never rename the saved-data keys that start with `sh-`: learners would lose their progress.
+- Certificates show the logo mark, "Sullam English", the learner's first name, the achievement and the date. The signature line says only "Teacher".
 - **Privacy.** Learner names, photos and results stay in this browser's localStorage. Voice recordings are kept in memory only: they are never saved or uploaded. Photos are resized to 256 px before they are saved. Class files with real names and IDs live in `Web App/class-files/`, **outside** the app folder, so they are never built into `dist/` or `dist-single/`. Load them through the Classes tab on each device, and don't upload them to the internet.
 - **Cultural sensitivity.** Content follows IATC QF 05. The importer skips any item that mentions an "avoid" topic, and a test checks the whole app for them.
 
@@ -166,7 +176,7 @@ The data model (`src/types.ts`) already separates students, assignments, writing
 
 ## 7a. Online class (GitHub Pages + Supabase)
 
-**Live app:** https://mrsaidhassan1.github.io/english-path/ (GitHub repository `mrsaidhassan1/english-path`). Every push to `main` is built, tested and published by `.github/workflows/deploy.yml`.
+**Live app:** https://mrsaidhassan1.github.io/Sullam-English/ (GitHub repository `mrsaidhassan1/Sullam-English`). Every push to `main` is built, tested and published by `.github/workflows/deploy.yml`.
 
 With an online class store, learners' work reaches the teacher from their own phones:
 
@@ -230,9 +240,11 @@ Clips are cached, so only new or changed lines are recorded. Files go to `public
 sh-a1-english-webapp/
 ├─ scripts/import_iatc_content.py   IATC → app content importer
 ├─ docs/CONTENT_MAP.md              Content map (sources → units)
-├─ public/                          favicon, web manifest
+├─ docs/brand/, docs/rebrand/       brand guide, rebrand reports
+├─ public/                          audio, video, web manifest; brand/ = app icons
 ├─ src/
-│  ├─ assets/brand/                 logo mark only
+│  ├─ brand/                        design tokens, names and levels
+│  ├─ assets/fonts/                 brand fonts and licences
 │  ├─ data/
 │  │  ├─ generated/iatc-content.json  imported IATC content (do not edit)
 │  │  ├─ modules/                   units.ts (Units 1–14 = Weeks 1–14), builder helpers, reviews

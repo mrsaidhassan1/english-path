@@ -1,4 +1,4 @@
--- English Path · Phase 4: classes and oversight (run once, after phase3_staff.sql). Safe to run again.
+-- Sullam English · Phase 4: classes and oversight (run once, after phase3_staff.sql). Safe to run again.
 -- Supabase dashboard → SQL Editor → New query → paste → Run.
 --
 --   * assignments: tasks reach learners' own phones. Teachers of the class (owner / teacher / Admin) add and

@@ -219,7 +219,7 @@ export function Speak({ activity, onDone }: ActivityProps<'speak'>) {
           <h3 className="mb-2 text-xl font-bold text-navy">Say these things:</h3>
           <ol className="space-y-2">{t.steps.map((s, k) => (
             <li key={k} className="flex items-start gap-3 text-lg text-navy">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-coral text-white">{k + 1}</span>
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-coral text-navy">{k + 1}</span>
               <span className="flex-1">{s}</span>
               {t.examiner && <AudioButton text={s} speaker={t.examiner} size="sm" label={`Listen: ${s}`} />}
             </li>

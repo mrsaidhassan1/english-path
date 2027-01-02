@@ -280,7 +280,7 @@ export function ExamRunner() {
       <div className="sticky top-16 z-20 -mx-4 mb-4 border-b border-navy-100 bg-paper/95 px-4 py-3 backdrop-blur">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="flex-1 text-lg font-bold text-navy">{exam.title}</h1>
-          <span className={`flex items-center gap-1 rounded-xl px-3 py-1 font-mono text-lg font-bold ${left < 120 ? 'bg-coral text-white' : 'bg-navy text-white'}`} role="timer" aria-label={`${mm} minutes ${ss} seconds left`}><Clock size={18} /> {mm}:{ss}</span>
+          <span className={`flex items-center gap-1 rounded-xl px-3 py-1 font-mono text-lg font-bold ${left < 120 ? 'bg-coral text-navy' : 'bg-navy text-white'}`} role="timer" aria-label={`${mm} minutes ${ss} seconds left`}><Clock size={18} /> {mm}:{ss}</span>
           <Button variant="success" onClick={async () => { if (await ask('Finish the exam now? You can’t change your answers after this.', 'Finish')) submit(); }}>Finish</Button>
         </div>
         <ProgressBar pct={(answered / totalQ) * 100} className="mt-2" label="Answered" />

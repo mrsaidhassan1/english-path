@@ -24,7 +24,7 @@ export function LearningPath({ s, recommendedId, unlockAll, assigned, limit }: {
         return (
           <li key={m.id} className={`rounded-3xl border bg-white p-4 shadow-card ${open ? 'border-navy-100' : 'border-dashed border-navy-100 opacity-75'}`}>
             <div className="mb-3 flex items-center gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white" style={{ background: m.colour }}><ModuleIcon name={m.icon} size={22} /></span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-level-a1 text-navy"><ModuleIcon name={m.icon} size={22} /></span>
               <div className="min-w-0 flex-1">
                 <Link to={`/lessons/${m.id}`} className="font-bold text-navy hover:underline">Unit {m.n}: {m.title}</Link>
                 <Ar className="text-sm">{m.titleAr}</Ar>
@@ -81,7 +81,7 @@ export function PathLegend() {
       <span className={`${chip} bg-mint-50 text-mint-700`}><Check size={12} /> Completed</span>
       <span className={`${chip} bg-navy text-white`}><Play size={12} /> Current</span>
       <span className={`${chip} border border-coral bg-coral-50 text-coral-700`}><Star size={12} /> Recommended next</span>
-      <span className={`${chip} bg-slate-100 text-slate-500`}><Lock size={12} /> Locked</span>
+      <span className={`${chip} bg-slate-100 text-slate-600`}><Lock size={12} /> Locked</span>
       <span className={`${chip} bg-sun-50 text-sun-700`}><RefreshCcw size={12} /> Revision</span>
     </div>
   );

@@ -1,4 +1,4 @@
--- English Path · Phase 1: staff roles and class access (run once, after setup.sql).
+-- Sullam English · Phase 1: staff roles and class access (run once, after setup.sql).
 -- Supabase dashboard → SQL Editor → New query → paste → Run. Safe to run again.
 --
 -- Roles

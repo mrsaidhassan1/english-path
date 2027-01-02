@@ -1,4 +1,4 @@
-// Core types for English Path.
+// Core types for Sullam English.
 
 export type Skill = 'vocabulary' | 'grammar' | 'reading' | 'listening' | 'speaking' | 'writing';
 export const SKILLS: Skill[] = ['vocabulary', 'grammar', 'reading', 'listening', 'speaking', 'writing'];
@@ -170,7 +170,6 @@ export interface Module {
   titleAr: string;
   subtitle: string;
   icon: string; // lucide icon name, see components/ModuleIcon
-  colour: string; // hex accent
   goals: string[];
   goalsAr: string[];
   grammarKeys: string[];

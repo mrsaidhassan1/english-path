@@ -225,7 +225,7 @@ function Practice({ reader, set }: { reader: Reader; set: ReaderSet }) {
           return (
             <button key={a.id} type="button" role="tab" aria-selected={i === step} onClick={() => go(i)}
               className={`flex min-h-[48px] items-center justify-center gap-2 rounded-2xl px-3 text-sm font-bold transition ${i === step ? 'bg-navy text-white' : 'bg-navy-50 text-navy hover:bg-navy-100'}`}>
-              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs ${r ? 'bg-mint text-white' : i === step ? 'bg-white/20' : 'bg-white'}`}>{r ? <Check size={14} /> : i + 1}</span>
+              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs ${r ? 'bg-mint-600 text-white' : i === step ? 'bg-white/20' : 'bg-white'}`}>{r ? <Check size={14} /> : i + 1}</span>
               {STEP_LABEL[k] ?? a.title}
             </button>
           );

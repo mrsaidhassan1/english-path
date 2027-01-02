@@ -2,6 +2,7 @@
 // (private mode, the browsers inside Instagram / TikTok / Snapchat, Safari after 7 days unused), and the
 // learner then starts at 0. These pieces show his restore code, warn in those browsers, and suggest
 // adding the app to the home screen (which keeps its data).
+import { APP_NAME } from '../brand/brand';
 import { useState } from 'react';
 import { Copy, KeyRound, Share, X } from 'lucide-react';
 import { useApp } from '../store';
@@ -29,7 +30,7 @@ export function BrowserWarning() {
   if (!inApp && !noStore) return null;
   return (
     <div className="bg-coral-700 px-4 py-3 text-white" role="alert">
-      <p className="font-bold">{inApp ? 'Open English Path in Safari or Chrome.' : 'This browser cannot save your progress (private mode?).'}</p>
+      <p className="font-bold">{inApp ? 'Open Sullam English in Safari or Chrome.' : 'This browser cannot save your progress (private mode?).'}</p>
       <p className="text-sm">{inApp ? 'This browser (inside another app) may forget your progress. Tap ••• and choose “Open in browser”, or copy the link.' : 'Use Safari or Chrome in normal (not private) mode.'}</p>
       <p dir="rtl" lang="ar" className="font-arabic text-sm">{inApp ? 'افتح التطبيق في سفاري أو كروم حتى لا يضيع تقدمك.' : 'استخدم سفاري أو كروم في الوضع العادي (غير الخاص).'}</p>
       {inApp && (
@@ -71,9 +72,26 @@ export function HomeScreenTip() {
   return (
     <div className="relative rounded-3xl bg-sky-50 p-4 pr-12">
       <button type="button" onClick={close} className="absolute right-2 top-2 grid h-10 w-10 place-items-center rounded-xl text-navy-400 hover:bg-sky-100" aria-label="Close tip"><X size={18} /></button>
-      <p className="font-bold text-navy">Keep your progress safe: add English Path to your home screen</p>
+      <p className="font-bold text-navy">Keep your progress safe: add Sullam English to your home screen</p>
       <p className="mt-1 text-navy">Tap <Share size={16} className="inline" aria-label="Share" /> (Share) at the bottom of Safari, then <b>Add to Home Screen</b>. Open the app from its icon.</p>
       <Ar>اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية»، وافتح التطبيق من الأيقونة.</Ar>
+    </div>
+  );
+}
+
+export const NEW_SITE = 'https://sullamenglish.vercel.app/';
+/** Shown only on the old GitHub address: the app has moved, and progress must be synced first. */
+export function MoveNotice() {
+  const [hidden, setHidden] = useState(false);
+  const onOldSite = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+  if (!onOldSite || hidden) return null;
+  return (
+    <div role="status" className="flex items-start gap-3 border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <p className="flex-1">
+        <b>{APP_NAME} has a new address.</b> Stay signed in on this page for a minute so your progress is saved online, then open{' '}
+        <a className="font-semibold underline" href={NEW_SITE}>{NEW_SITE.replace('https://', '')}</a> and sign in again.
+      </p>
+      <button type="button" aria-label="Close" onClick={() => setHidden(true)} className="rounded p-1 hover:bg-amber-100"><X size={16} /></button>
     </div>
   );
 }

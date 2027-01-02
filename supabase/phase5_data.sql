@@ -1,4 +1,4 @@
--- English Path · Phase 5: data care (run once, after phase4_classes.sql). Safe to run again.
+-- Sullam English · Phase 5: data care (run once, after phase4_classes.sql). Safe to run again.
 -- Supabase dashboard → SQL Editor → New query → paste → Run.
 --
 --   * classes.archived: an archived class is kept for reference but is read-only (no marking, no tasks,

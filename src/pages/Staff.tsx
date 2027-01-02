@@ -19,12 +19,12 @@ const ROLE_LABEL: Record<StaffRole, string> = { admin: 'Admin', teacher: 'Teache
 const CLASS_ROLE_LABEL = { owner: 'Class owner', teacher: 'Teacher', observer: 'Observer' } as const;
 type ClassRole = keyof typeof CLASS_ROLE_LABEL;
 const sel = 'min-h-[44px] rounded-xl border-2 border-navy-100 bg-white px-2 text-navy';
-const appUrl = () => (typeof window === 'undefined' ? 'https://mrsaidhassan1.github.io/english-path/' : window.location.origin + window.location.pathname);
+const appUrl = () => (typeof window === 'undefined' ? 'https://sullamenglish.vercel.app/' : window.location.origin + window.location.pathname);
 
 /** The message to send a teacher with their sign-in details (the password goes separately if possible). */
 export function welcomeMessage(email: string, password: string, classes: string[]): string {
   return [
-    'Your English Path teacher account is ready.',
+    'Your Sullam English teacher account is ready.',
     `1. Open ${appUrl()} and choose “I'm the teacher”.`,
     `2. Sign in with ${email} and this temporary password: ${password}`,
     '3. Then change it: Teacher Dashboard → Online class → Change my password.',

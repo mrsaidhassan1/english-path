@@ -65,10 +65,10 @@ export default function MyLearning() {
             <h2 className="flex items-center gap-2 text-lg font-bold text-navy"><Target className="text-mint" /> Weekly goal</h2>
             <p className="mt-1 text-navy-500">{Math.min(lessonsThisWeek, WEEKLY_GOAL)} of {WEEKLY_GOAL} lessons this week</p>
             <ProgressBar pct={(lessonsThisWeek / WEEKLY_GOAL) * 100} className="mt-2" label="Weekly goal" />
-            <div className="mt-4 flex justify-between">
+            <div className="mt-4 grid grid-cols-7 gap-1">
               {week.map((d) => (
                 <div key={d} className="flex flex-col items-center gap-1">
-                  <span className={`grid h-9 w-9 place-items-center rounded-full text-sm ${s.activeDays.includes(d) ? 'bg-coral text-white' : 'bg-navy-50 text-navy-300'}`}>{s.activeDays.includes(d) ? <Flame size={16} /> : '·'}</span>
+                  <span className={`grid aspect-square w-full max-w-9 place-items-center rounded-full text-sm ${s.activeDays.includes(d) ? 'bg-coral text-navy' : 'bg-navy-50 text-navy-300'}`}>{s.activeDays.includes(d) ? <Flame size={16} /> : '·'}</span>
                   <span className="text-xs text-navy-400">{shortDay(d)}</span>
                 </div>
               ))}

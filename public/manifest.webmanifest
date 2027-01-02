@@ -1,9 +1,17 @@
 {
-  "name": "English Path · A1 Learning Hub",
-  "short_name": "English Path",
+  "name": "Sullam English",
+  "short_name": "Sullam",
+  "description": "Learn English step by step, with clear levels, units and lessons and help in Arabic.",
+  "lang": "en",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F6F7FB",
   "theme_color": "#161E54",
-  "icons": [{ "src": "brand/sh-mark.png", "sizes": "500x500", "type": "image/png", "purpose": "any" }]
+  "icons": [
+    { "src": "brand/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "brand/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "brand/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "brand/pwa-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "brand/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
