@@ -10,4 +10,8 @@ export const LESSON_VIDEOS: Record<string, LessonVideoInfo> = {
   'u1-d5': { id: 'u1-d5', minutes: 4 },
 };
 
-export const lessonVideo = (lessonId: string): LessonVideoInfo | undefined => LESSON_VIDEOS[lessonId];
+/** Videos that stay in public/video but are not shown. These five still show and say the app's old name (2 Jan 2027).
+ *  When a video has been remade, replace its files and take its id out of this list. */
+export const HIDDEN_VIDEOS = new Set(['u1-d1', 'u1-d2', 'u1-d3', 'u1-d4', 'u1-d5']);
+
+export const lessonVideo = (lessonId: string): LessonVideoInfo | undefined => (HIDDEN_VIDEOS.has(lessonId) ? undefined : LESSON_VIDEOS[lessonId]);

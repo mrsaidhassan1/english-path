@@ -9,7 +9,7 @@
 | TypeScript | Pass |
 | Production build | Pass |
 | Single-file build | Pass |
-| Unit tests | 133 passed, 1 skipped, 0 failed (22 files). Four are new brand tests. The skipped test was already skipped |
+| Unit tests | 134 passed, 1 skipped, 0 failed (22 files). Five are new. The skipped test was already skipped |
 
 ## Pages
 
@@ -27,7 +27,7 @@ A1 units 1–5 and 11–14 were opened at 1280 px and units 6–10 at 390 px. A2
 | Check | Result |
 |---|---|
 | Join with the class code | Works |
-| Lesson video (Unit 1, Lesson 1) | Plays, captions present |
+| Lesson video (Unit 1, Lesson 1) | Played, captions present. All five videos were hidden after this test |
 | Audio: A1 words, A1 conversation, A2 words, A2 listening | All four play recorded voices |
 | Level switch | A1 → A2 → A1 works. The A1 menu has no A2 links |
 | Progress after a reload | Kept |

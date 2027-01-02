@@ -6,7 +6,7 @@
 
 | # | Issue | Level | What is needed |
 |---|---|---|---|
-| 1 | The five Unit 1 videos show and say the old name | High: visible to learners | Render them again with the new logo, record the opening line again, then update the captions. Or hide them until then |
+| 1 | The five Unit 1 videos show and say the old name. **Hidden in the app since 2 January 2027, by the owner's choice** | Medium | Render them again with the new logo, record the opening line again and update the captions. Then remove their ids from `HIDDEN_VIDEOS` in `src/data/lessonVideos.ts`. The files are still in `public/video`, so a direct link still opens them |
 | 2 | The teacher-name rule is broken in course data that is already live: 32 mentions in A1 conversations, A1 listening and A2 reading. Some are also in the recordings | High: privacy | Change the source files, import again and record the affected lines again. Older than the rebrand |
 | 3 | Licensing of learning content (see below) | High | Written permission, or replacement |
 | 4 | Trademark search for the name, and the web domains | High before printing or selling | Owner |

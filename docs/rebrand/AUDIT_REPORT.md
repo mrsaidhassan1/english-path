@@ -57,7 +57,7 @@ Nothing was merged, published or deployed.
 
 | Reference | Class | Action |
 |---|---|---|
-| `public/video/u1-d1…d5.mp4`: picture and voice | 1. Must replace | New render and voice needed, see issue 1 |
+| `public/video/u1-d1…d5.mp4`: picture and voice | 1. Must replace | Hidden in the app. New render and voice needed, see issue 1 |
 | `public/video/u1-d1…d5.vtt`, one line each | 1. Must replace | Captions must match the voice, so they change with the videos |
 | This folder (`docs/rebrand/`) | 2. Historical documentation | Keep |
 | `scripts/import_iatc_content.py` (folder on the owner's computer), `scripts/import_a0.py` (file name) | 3. Technical identifier | Keep |
