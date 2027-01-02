@@ -17,6 +17,11 @@ const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const SITE_URL = (process.env.SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'https://mrsaidhassan1.github.io/Sullam-English')).replace(/\/*$/, '/');
 const siteUrl = (): Plugin => ({ name: 'site-url', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', SITE_URL) });
 
+// A live site without these two settings looks fine but saves nothing online, so stop the build instead.
+if (process.env.VERCEL_ENV === 'production' && !(process.env.VITE_SUPABASE_URL && process.env.VITE_SUPABASE_ANON_KEY)) {
+  throw new Error('Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to the Production environment in Vercel.');
+}
+
 // The single-file build keeps the recorded voices in an audio/ folder beside index.html
 // (audio files play from a local folder; without the folder the app falls back to the browser voice).
 const copyAudio = (): Plugin => ({
