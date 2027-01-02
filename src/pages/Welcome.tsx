@@ -1,6 +1,6 @@
 // Sign-in: choose your class, then your card (learners); join a class with a code; or enter as the teacher.
 // Local accounts only (see README → "Adding accounts and cloud storage").
-import { BrowserWarning } from '../components/KeepSafe';
+import { BrowserWarning, MoveNotice } from '../components/KeepSafe';
 import { TeacherSignIn } from '../components/TeacherSignIn';
 import { classInfo, classNameTaken, fetchMyWriting, onlineEnabled, onlineError, restoreLearner } from '../lib/online';
 import { useMemo, useState } from 'react';
@@ -100,6 +100,7 @@ export default function Welcome() {
 
   return (
     <div className="min-h-screen bg-paper">
+      <MoveNotice />
       <BrowserWarning />
       <div className="relative overflow-hidden bg-navy pb-24 pt-10 text-white">
         <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 text-center">
