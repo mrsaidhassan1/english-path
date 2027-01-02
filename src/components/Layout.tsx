@@ -1,4 +1,4 @@
-import { BrowserWarning } from './KeepSafe';
+import { BrowserWarning, MoveNotice } from './KeepSafe';
 import { onlineEnabled, teacherSignOut } from '../lib/online';
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -145,6 +145,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <div className="lg:pl-72">
       <ViewAsStudentBanner />
+      <MoveNotice />
       <BrowserWarning />
       {/* Top bar */}
       <header className="sticky top-0 z-30 border-b border-navy-100/60 bg-white/90 backdrop-blur">
