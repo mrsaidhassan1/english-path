@@ -1,4 +1,4 @@
-"""Read-only backup of English Path online data (GET requests only; never writes or deletes).
+"""Read-only backup of Sullam English online data (GET requests only; never writes or deletes).
 
 Usage (PowerShell):
   $env:SUPABASE_URL="https://xxxx.supabase.co"

@@ -26,7 +26,7 @@ describe('brand', () => {
   });
 
   it('the old name is nowhere in the app, its page or its database scripts', () => {
-    // "sh-english-path" (saved data) and "english-path" (repository address) are technical names and stay.
+    // "sh-english-path" (saved data keys) is a technical name and stays.
     const hits = execSync('git grep -nE "English Path|Khutwa" -- src index.html public/manifest.webmanifest supabase ":!src/__tests__/brand.test.ts" || true', { encoding: 'utf8' });
     expect(hits).toBe('');
   });

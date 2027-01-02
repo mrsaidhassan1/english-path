@@ -2,6 +2,7 @@
 // (private mode, the browsers inside Instagram / TikTok / Snapchat, Safari after 7 days unused), and the
 // learner then starts at 0. These pieces show his restore code, warn in those browsers, and suggest
 // adding the app to the home screen (which keeps its data).
+import { APP_NAME } from '../brand/brand';
 import { useState } from 'react';
 import { Copy, KeyRound, Share, X } from 'lucide-react';
 import { useApp } from '../store';
@@ -79,7 +80,7 @@ export function HomeScreenTip() {
 }
 
 export const NEW_SITE = 'https://sullamenglish.vercel.app/';
-/** Shown only on the old GitHub address: English Path has moved, and progress must be synced first. */
+/** Shown only on the old GitHub address: the app has moved, and progress must be synced first. */
 export function MoveNotice() {
   const [hidden, setHidden] = useState(false);
   const onOldSite = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
@@ -87,7 +88,7 @@ export function MoveNotice() {
   return (
     <div role="status" className="flex items-start gap-3 border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
       <p className="flex-1">
-        <b>English Path has a new address.</b> Stay signed in on this page for a minute so your progress is saved online, then open{' '}
+        <b>{APP_NAME} has a new address.</b> Stay signed in on this page for a minute so your progress is saved online, then open{' '}
         <a className="font-semibold underline" href={NEW_SITE}>{NEW_SITE.replace('https://', '')}</a> and sign in again.
       </p>
       <button type="button" aria-label="Close" onClick={() => setHidden(true)} className="rounded p-1 hover:bg-amber-100"><X size={16} /></button>

@@ -12,8 +12,9 @@ const inlineIcon = (): Plugin => ({
   },
 });
 
-// Link previews (WhatsApp, X …) need a full web address for the picture. Set SITE_URL when the address changes.
-const SITE_URL = (process.env.SITE_URL ?? 'https://mrsaidhassan1.github.io/english-path').replace(/\/*$/, '/');
+// Link previews (WhatsApp, X …) need a full web address for the picture. Vercel gives its own address; SITE_URL overrides it.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const SITE_URL = (process.env.SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'https://mrsaidhassan1.github.io/Sullam-English')).replace(/\/*$/, '/');
 const siteUrl = (): Plugin => ({ name: 'site-url', transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', SITE_URL) });
 
 // The single-file build keeps the recorded voices in an audio/ folder beside index.html
