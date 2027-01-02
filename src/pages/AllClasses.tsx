@@ -57,7 +57,7 @@ export function AllClassesPanel() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-xl font-bold text-navy"><School /> All classes</h2>
-            <p className="text-navy-500">{data.session.staff?.role === 'admin' ? 'Every class in English Path.' : 'The classes you teach or observe.'} Open a class to load its learners, writing and tasks.</p>
+            <p className="text-navy-500">{data.session.staff?.role === 'admin' ? 'Every class in Sullam English.' : 'The classes you teach or observe.'} Open a class to load its learners, writing and tasks.</p>
           </div>
           <Button variant="outline" onClick={load} disabled={busy}><RefreshCw size={18} className={busy ? 'animate-spin' : ''} /> Refresh</Button>
         </div>

@@ -24,7 +24,7 @@ const appUrl = () => (typeof window === 'undefined' ? 'https://mrsaidhassan1.git
 /** The message to send a teacher with their sign-in details (the password goes separately if possible). */
 export function welcomeMessage(email: string, password: string, classes: string[]): string {
   return [
-    'Your English Path teacher account is ready.',
+    'Your Sullam English teacher account is ready.',
     `1. Open ${appUrl()} and choose “I'm the teacher”.`,
     `2. Sign in with ${email} and this temporary password: ${password}`,
     '3. Then change it: Teacher Dashboard → Online class → Change my password.',
