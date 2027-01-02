@@ -14,7 +14,9 @@ import { countByStatus } from '../lib/srs';
 import { currentModule, moduleProgress, moduleScore, skillProfile, speakingConfidence, strengthsAndNeeds } from '../lib/progress';
 import { niceDate, today } from '../lib/date';
 import { Avatar } from '../components/Avatar';
-import { LogoMark, APP_NAME } from '../components/Logo';
+import { LogoMark, APP_NAME, APP_NAME_AR } from '../components/Logo';
+import { LevelLadder } from '../components/Ladder';
+import { useCourse } from '../hooks/useCourse';
 import { Ar, Button, Card, EmptyState, LinkButton, PageHeader, Pill, ProgressBar } from '../components/ui';
 import { nameOf } from '../lib/classes';
 import { canPrint } from '../lib/env';
@@ -46,6 +48,7 @@ export function ProgressPage() {
   const { learner: s, preview } = useLearner();
   const [editGoal, setEditGoal] = useState(false);
   const [goal, setGoal] = useState(s.goal);
+  const [course] = useCourse();
   const m = currentModule(s);
   const words = countByStatus(s);
   const conf = speakingConfidence(s);
@@ -55,6 +58,7 @@ export function ProgressPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="My Progress" ar="تقدّمي" icon={<BarChart3 />} />
+      <Card><h2 className="mb-3 text-xl font-bold text-navy">Your ladder</h2><LevelLadder course={course} /></Card>
       <RestoreCodeCard always />
       <Card className="grid gap-5 md:grid-cols-[auto,1fr]">
         <Avatar student={s} size={120} ring />
@@ -207,12 +211,12 @@ export function CertificatePage() {
   return (
     <div className="mx-auto max-w-4xl">
       <div className="mb-4 flex justify-end gap-2 print:hidden">{canPrint && <Button onClick={() => window.print()}><Printer size={18} /> Print / Save as PDF</Button>}</div>
-      <section className="print-page relative aspect-[1.414] w-full overflow-hidden rounded-3xl border-[10px] border-navy bg-white p-[5%] text-center shadow-lift print:rounded-none print:shadow-none">
-        <div className="absolute inset-3 rounded-2xl border-2 border-coral/60" aria-hidden="true" />
-        <div className="relative flex h-full flex-col items-center justify-between">
+      <section className="print-page relative w-full sm:aspect-[1.414] print:aspect-[1.414] overflow-hidden rounded-3xl border-[10px] border-navy bg-white p-[5%] text-center shadow-lift print:rounded-none print:shadow-none">
+        <div className="absolute inset-3 rounded-2xl border-2 border-level-a2" aria-hidden="true" />
+        <div className="relative flex h-full flex-col items-center justify-between gap-4">
           <div className="flex flex-col items-center">
             <LogoMark size={86} />
-            <div className="mt-2 text-xl font-bold tracking-wide text-navy">{APP_NAME}</div>
+            <div className="mt-2 text-xl font-bold text-navy font-display">{APP_NAME} <span lang="ar" className="brand-ar font-normal">{APP_NAME_AR}</span></div>
           </div>
           <div>
             <div className="text-sm font-bold uppercase tracking-[0.3em] text-coral-700">Certificate of Achievement</div>

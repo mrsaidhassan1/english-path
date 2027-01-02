@@ -203,7 +203,7 @@ export function StudentPicker({ open, onClose, students, counts, onPicked, onMar
         {!rolling && ((showGroup && currentGroup && onGroupMark) || (!showGroup && current && onMark)) && (
           <div className="flex flex-wrap justify-center gap-3 px-6">
             <button onClick={() => { setMarked(true); if (showGroup) onGroupMark!(currentGroup!, true); else onMark!(current!, true); }} disabled={marked !== null}
-              className={`flex min-h-[56px] items-center gap-2 rounded-2xl px-6 text-xl font-bold ${marked === true ? 'bg-mint text-white' : 'bg-mint-50 text-mint-700 hover:bg-mint-100'} disabled:cursor-default`}><Check /> Correct{hasGroups ? ' (+1 team point)' : ''}</button>
+              className={`flex min-h-[56px] items-center gap-2 rounded-2xl px-6 text-xl font-bold ${marked === true ? 'bg-mint-600 text-white' : 'bg-mint-50 text-mint-700 hover:bg-mint-100'} disabled:cursor-default`}><Check /> Correct{hasGroups ? ' (+1 team point)' : ''}</button>
             <button onClick={() => { setMarked(false); if (showGroup) onGroupMark!(currentGroup!, false); else onMark!(current!, false); }} disabled={marked !== null}
               className={`flex min-h-[56px] items-center gap-2 rounded-2xl px-6 text-xl font-bold ${marked === false ? 'bg-sun text-navy' : 'bg-sun-50 text-sun-700 hover:bg-sun-100'} disabled:cursor-default`}><RotateCcw /> Try again</button>
           </div>
@@ -211,7 +211,7 @@ export function StudentPicker({ open, onClose, students, counts, onPicked, onMar
 
         <div className="flex flex-wrap items-center justify-center gap-3 p-6">
           <button onClick={() => (showGroup ? pickGroup() : pickStudent())} disabled={rolling || (showGroup ? groups.length === 0 : pool.length === 0)}
-            className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-coral px-10 text-2xl font-bold text-white shadow-lift transition hover:bg-coral-600 disabled:opacity-60">
+            className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-coral px-10 text-2xl font-bold text-navy shadow-lift transition hover:bg-coral-400 disabled:opacity-60">
             <Dices size={30} /> {showGroup ? 'Pick a group' : filter ? `Pick from ${filter}` : 'Pick a student'}
           </button>
           {!showGroup && (

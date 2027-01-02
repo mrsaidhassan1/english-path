@@ -107,7 +107,7 @@ export function AppProvider({ children, store = localStore }: { children: ReactN
           <div
             key={t.id}
             className={`pointer-events-auto animate-rise rounded-2xl px-5 py-3 text-base font-semibold shadow-lift ${
-              t.tone === 'good' ? 'bg-mint text-white' : t.tone === 'warn' ? 'bg-coral-700 text-white' : 'bg-navy text-white'
+              t.tone === 'good' ? 'bg-mint-600 text-white' : t.tone === 'warn' ? 'bg-coral-700 text-white' : 'bg-navy text-white'
             }`}
           >
             {t.msg}

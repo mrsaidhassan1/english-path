@@ -7,10 +7,10 @@ import { useApp } from '../store';
 type Variant = 'primary' | 'accent' | 'soft' | 'ghost' | 'success' | 'outline';
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-navy text-white hover:bg-navy-500 shadow-card',
-  accent: 'bg-coral text-white hover:bg-coral-600 shadow-card',
+  accent: 'bg-coral text-navy hover:bg-coral-400 shadow-card' /* navy on coral: white fails WCAG AA */,
   soft: 'bg-navy-50 text-navy hover:bg-navy-100',
   ghost: 'bg-transparent text-navy hover:bg-navy-50',
-  success: 'bg-mint text-white hover:bg-mint-600 shadow-card',
+  success: 'bg-mint-600 text-white hover:bg-mint-700 shadow-card',
   outline: 'bg-white text-navy border-2 border-navy-100 hover:border-navy-300',
 };
 const SIZES = { sm: 'min-h-[44px] px-4 text-sm', md: 'min-h-[48px] px-5 text-base', lg: 'min-h-[56px] px-7 text-lg', xl: 'min-h-[72px] px-9 text-2xl' };
@@ -20,7 +20,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: keyof typeof SIZES }) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-2xl font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-2xl font-display font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...rest}
     >
       {children}
@@ -30,7 +30,7 @@ export function Button({
 
 export function LinkButton({ to, variant = 'primary', size = 'md', className = '', children }: { to: string; variant?: Variant; size?: keyof typeof SIZES; className?: string; children: ReactNode }) {
   return (
-    <Link to={to} className={`inline-flex items-center justify-center gap-2 rounded-2xl font-bold transition active:scale-[.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`}>
+    <Link to={to} className={`inline-flex items-center justify-center gap-2 rounded-2xl font-display font-bold transition active:scale-[.98] ${VARIANTS[variant]} ${SIZES[size]} ${className}`}>
       {children}
     </Link>
   );
@@ -54,7 +54,7 @@ export function Ar({ children, className = '' }: { children?: ReactNode; classNa
   return <span lang="ar" className={`block font-arabic text-[0.95em] text-navy-500 ${className}`}><span dir="rtl">{children}</span></span>;
 }
 
-export function ProgressRing({ pct, size = 44, stroke = 5, colour = '#1F9D6B', label, track = '#E3E7F3', textClass = 'text-[11px]' }: { pct: number; size?: number; stroke?: number; colour?: string; label?: string; track?: string; textClass?: string }) {
+export function ProgressRing({ pct, size = 44, stroke = 5, colour = 'var(--success)', label, track = 'var(--border)', textClass = 'text-[11px]' }: { pct: number; size?: number; stroke?: number; colour?: string; label?: string; track?: string; textClass?: string }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const p = Math.max(0, Math.min(100, pct));
@@ -133,7 +133,7 @@ export function PageHeader({ title, ar, sub, children, icon }: { title: string; 
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="flex items-center gap-3">
-        {icon && <div className="grid h-12 w-12 place-items-center rounded-2xl bg-navy text-white shadow-card">{icon}</div>}
+        {icon && <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-navy text-white shadow-card">{icon}</div>}
         <div>
           <h1 className="text-2xl font-bold leading-tight text-navy sm:text-3xl">{title}</h1>
           <Ar>{ar}</Ar>
@@ -168,7 +168,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, className = '' }
           role="tab"
           aria-selected={value === t.id}
           onClick={() => onChange(t.id)}
-          className={`min-h-[44px] shrink-0 rounded-xl px-4 text-sm font-bold transition ${value === t.id ? 'bg-white text-navy shadow-card' : 'text-navy-400 hover:text-navy'}`}
+          className={`min-h-[44px] shrink-0 rounded-xl px-4 font-display text-sm font-bold transition ${value === t.id ? 'bg-white text-navy shadow-card' : 'text-navy-400 hover:text-navy'}`}
         >
           {t.label}
         </button>

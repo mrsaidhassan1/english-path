@@ -21,8 +21,8 @@ export function LessonsPage() {
           const p = moduleProgress(s, m);
           return (
             <Link key={m.id} to={`/lessons/${m.id}`} className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-white shadow-card transition hover:-translate-y-0.5 hover:shadow-lift ${open ? 'border-navy-100' : 'border-dashed border-navy-200'}`}>
-              <div className="flex items-center gap-4 p-5" style={{ background: `linear-gradient(135deg, ${m.colour}22, transparent)` }}>
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white shadow-card" style={{ background: m.colour }}><ModuleIcon name={m.icon} size={28} /></span>
+              <div className="flex items-center gap-4 p-5">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-level-a1 text-navy"><ModuleIcon name={m.icon} size={28} /></span>
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-bold text-navy-400">Unit {m.n}</div>
                   <h2 className="text-xl font-bold leading-tight text-navy">{m.title}</h2>
@@ -61,8 +61,8 @@ export function ModulePage() {
   return (
     <div className="space-y-6">
       <section className="overflow-hidden rounded-[2rem] bg-white shadow-card">
-        <div className="flex flex-wrap items-center gap-5 p-6 sm:p-8" style={{ background: `linear-gradient(135deg, ${m.colour}2a, #fff 70%)` }}>
-          <span className="grid h-20 w-20 place-items-center rounded-3xl text-white shadow-lift" style={{ background: m.colour }}><ModuleIcon name={m.icon} size={40} /></span>
+        <div className="flex flex-wrap items-center gap-5 bg-level-a0/50 p-6 sm:p-8">
+          <span className="grid h-20 w-20 place-items-center rounded-3xl bg-level-a1 text-navy"><ModuleIcon name={m.icon} size={40} /></span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2 font-bold text-navy-400">Unit {m.n}</div>
             <h1 className="text-3xl font-bold text-navy sm:text-4xl">{m.title}</h1>
@@ -107,7 +107,7 @@ export function ModulePage() {
               const r = s.lessons[l.id];
               const inner = (
                 <>
-                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-bold ${done ? 'bg-mint text-white' : un ? 'bg-navy text-white' : 'bg-slate-100 text-slate-400'}`}>{done ? <Check size={20} /> : un ? k + 1 : <Lock size={16} />}</span>
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-bold ${done ? 'bg-mint-600 text-white' : un ? 'bg-navy text-white' : 'bg-slate-100 text-slate-400'}`}>{done ? <Check size={20} /> : un ? k + 1 : <Lock size={16} />}</span>
                   <span className="flex-1">
                     <span className="block text-lg font-bold text-navy">{l.title}</span>
                     {l.titleAr && <Ar className="text-sm">{l.titleAr}</Ar>}

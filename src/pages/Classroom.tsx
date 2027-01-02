@@ -241,14 +241,14 @@ function ClassroomRun({ cfg, onExit }: { cfg: { module: number; set: Set_; mode:
             </div>
             {/* question timer ring */}
             <div className="relative grid h-28 w-28 shrink-0 place-items-center" role="timer" aria-label={`${qLeft} seconds`}>
-              <svg className="absolute inset-0 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(255,255,255,.15)" strokeWidth="9" fill="none" /><circle cx="50" cy="50" r="44" stroke={qLeft <= 5 ? '#FF5151' : '#88E0EF'} strokeWidth="9" fill="none" strokeDasharray={276} strokeDashoffset={276 - (276 * qPct) / 100} strokeLinecap="round" /></svg>
+              <svg className="absolute inset-0 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(255,255,255,.15)" strokeWidth="9" fill="none" /><circle cx="50" cy="50" r="44" stroke={qLeft <= 5 ? 'var(--accent)' : 'var(--secondary)'} strokeWidth="9" fill="none" strokeDasharray={276} strokeDashoffset={276 - (276 * qPct) / 100} strokeLinecap="round" /></svg>
               <span className="text-4xl font-bold">{revealed ? '✓' : qLeft}</span>
             </div>
           </div>
           <div className={`mt-8 grid gap-4 ${q.options.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
             {q.options.map((o, k) => {
               const isAns = k === q.answer;
-              const state = revealed ? (isAns ? 'bg-mint text-white ring-4 ring-white' : chosen === k ? 'bg-coral/80 text-white' : 'bg-white/10 text-white/60') : chosen === k ? 'bg-white text-navy ring-4 ring-sky' : 'bg-white text-navy hover:ring-4 hover:ring-sky';
+              const state = revealed ? (isAns ? 'bg-mint-600 text-white ring-4 ring-white' : chosen === k ? 'bg-coral-700 text-white' : 'bg-white/10 text-white/60') : chosen === k ? 'bg-white text-navy ring-4 ring-sky' : 'bg-white text-navy hover:ring-4 hover:ring-sky';
               return (
                 <button key={k} onClick={() => { if (!revealed) { setChosen(k); setRevealed(true); } }} className={`flex min-h-[96px] items-center gap-4 rounded-3xl px-6 text-left text-3xl font-bold transition sm:text-4xl ${state}`}>
                   <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-2xl ${revealed && isAns ? 'bg-white text-mint' : 'bg-navy text-white'}`}>{letters[k]}</span>
@@ -271,7 +271,7 @@ function ClassroomRun({ cfg, onExit }: { cfg: { module: number; set: Set_; mode:
           {ordered.map((s, k) => (
             <span key={s.id} className="flex shrink-0 items-center gap-2">
               {groups.length > 1 && s.group && s.group !== ordered[k - 1]?.group && (
-                <span className={`ml-2 shrink-0 rounded-xl px-2 py-1 text-sm font-bold ${groupCounts[s.group] ? 'bg-mint text-white' : 'bg-white/15 text-white'}`} title={`${s.group}: ${points[s.group] ?? 0} team points`}>
+                <span className={`ml-2 shrink-0 rounded-xl px-2 py-1 text-sm font-bold ${groupCounts[s.group] ? 'bg-mint-600 text-white' : 'bg-white/15 text-white'}`} title={`${s.group}: ${points[s.group] ?? 0} team points`}>
                   {s.group} · {points[s.group] ?? 0}★
                 </span>
               )}

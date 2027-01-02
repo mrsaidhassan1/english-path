@@ -75,7 +75,7 @@ export function Roster() {
           const pl = participationLabel(s);
           return (
             <Link key={s.id} to={`/teacher/student/${s.id}`} className="group relative flex flex-col items-center gap-1.5 rounded-3xl border border-navy-100 bg-white p-4 pt-5 text-center shadow-card transition hover:-translate-y-0.5 hover:border-coral">
-              <span className="absolute right-2 top-2"><ProgressRing pct={p} size={42} stroke={5} colour="#1F9D6B" label={`${nameOf(s)}: ${p}% of the course`} textClass="text-[10px]" /></span>
+              <span className="absolute right-2 top-2"><ProgressRing pct={p} size={42} stroke={5} label={`${nameOf(s)}: ${p}% of the course`} textClass="text-[10px]" /></span>
               <Avatar student={s} size={78} />
               <span className="text-lg font-bold leading-tight text-navy">{nameOf(s)}</span>
               {s.rosterNo && <span className="text-xs text-navy-400">#{s.rosterNo}{s.group ? ` · ${s.group}` : ''}{s.groupRole ? ` ${s.groupRole.replace(' (provisional)', '*')}` : ''}</span>}

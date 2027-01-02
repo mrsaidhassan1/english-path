@@ -10,6 +10,7 @@ import { Cloud, CloudOff, RefreshCw, UserRound } from 'lucide-react';
 import { ViewAsStudentBanner, useViewAsStudent } from './StaffPreview';
 import { useApp } from '../store';
 import { Logo, LogoMark } from './Logo';
+import { APP_NAME, LEVELS, levelLabel } from '../brand/brand';
 import { Avatar } from './Avatar';
 import { ErrorBoundary } from './ErrorBoundary';
 import type { Course } from '../types';
@@ -61,7 +62,7 @@ function NavItem({ item, onClick }: { item: NavEntry; onClick?: () => void }) {
       end={item.to === '/a2' ? true : item.end}
       onClick={onClick}
       className={({ isActive }) =>
-        `flex min-h-[48px] items-center gap-3 rounded-2xl px-4 font-semibold transition ${isActive ? 'bg-white text-navy shadow-card' : 'text-navy-100 hover:bg-white/10 hover:text-white'}`
+        `flex min-h-[48px] items-center gap-3 rounded-2xl px-4 font-display transition ${isActive ? 'bg-white font-bold text-navy shadow-card' : 'text-navy-100 hover:bg-white/10 hover:text-white'}`
       }
     >
       <Icon size={21} aria-hidden="true" />
@@ -123,7 +124,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col bg-navy px-4 py-5 lg:flex">
-        <div className="mb-6 px-2"><Logo size={44} white subtitleText={course === 'A2' ? 'A2 KET Practice' : course === 'A0' ? 'A0 First Steps' : undefined} /></div>
+        <div className="mb-6 px-2"><Logo size={44} white label={levelLabel(course)} /></div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
           {items.map((n) => <NavItem key={n.to} item={n} />)}
         </nav>
@@ -147,15 +148,15 @@ export function Layout({ children }: { children: ReactNode }) {
       <ViewAsStudentBanner />
       <BrowserWarning />
       {/* Top bar */}
-      <header className="sticky top-0 z-30 border-b border-navy-100/60 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-navy">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4">
-          <div className="min-w-0 lg:hidden"><Logo size={30} subtitleText={course === 'A2' ? 'A2 KET Practice' : course === 'A0' ? 'A0 First Steps' : undefined} /></div>
+          <div className="shrink-0 lg:hidden"><span className="sm:hidden"><LogoMark size={34} white /></span><span className="hidden sm:inline"><Logo size={34} white /></span></div>
           <div className="flex-1" />
-          <div className="flex items-center rounded-2xl bg-navy-50 p-1" role="group" aria-label="Level">
-            {(['A0', 'A1', 'A2'] as const).map((c) => (
+          <div className="flex items-center rounded-2xl bg-white/10 p-1" role="group" aria-label="Level">
+            {LEVELS.map(({ id: c, name, bg, units }) => (
               <button key={c} onClick={() => switchCourse(c)} aria-pressed={course === c}
-                className={`min-h-[36px] rounded-xl px-3 font-bold transition ${course === c ? 'bg-navy text-white shadow-card' : 'text-navy hover:bg-white'}`}
-                title={c === 'A0' ? 'A0 course: first steps (Units 1–8)' : c === 'A1' ? 'A1 course (Units 1–14)' : 'A2 course: KET practice (Units 1–14)'}>{c}</button>
+                className={`min-h-[36px] rounded-xl px-2.5 font-display font-bold transition sm:px-3 ${course === c ? `${bg} text-navy shadow-card` : 'text-white hover:bg-white/10'}`}
+                title={`${c} ${name}: Units 1–${units}`}>{c}{course === c && <span className="ml-1.5 hidden font-normal xl:inline">{name}</span>}</button>
             ))}
           </div>
           {me && <SyncChip />}
@@ -163,33 +164,37 @@ export function Layout({ children }: { children: ReactNode }) {
             onClick={() => update((d) => { d.settings.arabic = !d.settings.arabic; })}
             aria-pressed={data.settings.arabic}
             aria-label="Arabic help"
-            className={`flex min-h-[44px] items-center gap-2 rounded-2xl px-3 font-semibold transition ${data.settings.arabic ? 'bg-sky-100 text-sky-900' : 'bg-navy-50 text-navy'}`}
+            className={`flex min-h-[44px] items-center gap-2 rounded-2xl px-3 font-semibold transition ${data.settings.arabic ? 'bg-white text-navy' : 'bg-white/10 text-white hover:bg-white/20'}`}
             title="Arabic support for instructions and key words"
           >
-            <Languages size={20} /> <span className="hidden sm:inline">Arabic help</span> <span className="hidden font-arabic min-[400px]:inline" lang="ar">عربي</span>
+            <Languages size={20} /> <span className="hidden lg:inline">Arabic help</span> <span className="hidden font-arabic min-[400px]:inline" lang="ar">عربي</span>
           </button>
           {me ? (
-            <NavLink to="/progress" className="flex min-h-[44px] items-center gap-2 rounded-2xl px-2 hover:bg-navy-50">
+            <NavLink to="/progress" className="flex min-h-[44px] items-center gap-2 rounded-2xl px-1 hover:bg-white/10 sm:px-2">
               <Avatar student={me} size={36} />
-              <span className="hidden font-bold text-navy sm:inline">{me.firstName}</span>
+              <span className="hidden font-bold text-white sm:inline">{me.firstName}</span>
             </NavLink>
           ) : isTeacher ? (
             <>
-              <button onClick={() => viewAs(true)} className="flex min-h-[44px] items-center gap-2 rounded-2xl bg-navy-50 px-3 font-semibold text-navy hover:bg-navy-100" title="See the app as a student sees it">
-                <UserRound size={20} /> <span className="hidden md:inline">View as student</span>
+              <button onClick={() => viewAs(true)} className="flex min-h-[44px] items-center gap-2 rounded-2xl bg-white/10 px-3 font-semibold text-white hover:bg-white/20" title="See the app as a student sees it">
+                <UserRound size={20} /> <span className="hidden lg:inline">View as student</span>
               </button>
-              <span className="flex min-h-[44px] items-center gap-2 rounded-2xl bg-navy px-3 font-bold text-white"><LogoMark size={24} white /> {data.session.staff?.role === 'admin' ? 'Admin' : data.session.staff?.role === 'observer' ? 'Observer' : 'Teacher'}</span>
+              <span className="hidden min-h-[44px] items-center rounded-2xl px-2 font-bold text-white sm:flex">{data.session.staff?.role === 'admin' ? 'Admin' : data.session.staff?.role === 'observer' ? 'Observer' : 'Teacher'}</span>
             </>
           ) : null}
-          <button onClick={signOut} className="grid h-11 w-11 place-items-center rounded-2xl text-navy hover:bg-navy-50" aria-label="Switch user / sign out" title="Switch user">
+          <button onClick={signOut} className="grid h-11 w-11 place-items-center rounded-2xl text-white hover:bg-white/10" aria-label="Switch user / sign out" title="Switch user">
             <LogOut size={20} />
           </button>
         </div>
       </header>
 
-      <main id="main" className="mx-auto max-w-7xl px-4 pb-28 pt-6 lg:pb-12" key={loc.pathname}>
+      <main id="main" className="mx-auto max-w-7xl px-4 pb-10 pt-6" key={loc.pathname}>
         <ErrorBoundary>{children}</ErrorBoundary>
       </main>
+      <footer className="mx-auto max-w-7xl px-4 pb-28 text-center text-sm text-navy-400 print:hidden lg:pb-8">
+        <p>{APP_NAME} is an independent learning platform.</p>
+        {course === 'A2' && <p>A2 Key (KET) is an exam by Cambridge University Press &amp; Assessment, which does not run or endorse this app.</p>}
+      </footer>
       </div>
 
       {/* Mobile bottom nav */}
@@ -197,13 +202,13 @@ export function Layout({ children }: { children: ReactNode }) {
         {mobileMain.map((n) => {
           const Icon = n.icon;
           return (
-            <NavLink key={n.to} to={n.to} end={n.to === '/a2' ? true : n.end} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold sm:text-xs ${isActive ? 'text-coral-700' : 'text-navy-400'}`}>
+            <NavLink key={n.to} to={n.to} end={n.to === '/a2' ? true : n.end} className={({ isActive }) => `flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold tracking-tight min-[390px]:text-[11px] sm:text-xs ${isActive ? 'border-t-4 border-navy font-bold text-navy' : 'border-t-4 border-transparent text-navy-400'}`}>
               <Icon size={22} aria-hidden="true" />
               {n.label.replace('My ', '')}
             </NavLink>
           );
         })}
-        <button onClick={() => setMore(true)} className="flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold sm:text-xs text-navy-400" aria-haspopup="dialog">
+        <button onClick={() => setMore(true)} className="flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold tracking-tight min-[390px]:text-[11px] sm:text-xs text-navy-400" aria-haspopup="dialog">
           <MoreHorizontal size={22} /> More
         </button>
       </nav>

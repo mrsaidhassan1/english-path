@@ -59,7 +59,7 @@ export default function Teacher() {
         ...(onlineEnabled && data.session.staff?.role === 'admin' ? [{ id: 'staff' as Tab, label: <span className="flex items-center gap-1"><UserCog size={16} /> Staff</span> }] : []),
         { id: 'students', label: <span className="flex items-center gap-1"><Users size={16} /> Students</span> },
         { id: 'assign', label: <span className="flex items-center gap-1"><Send size={16} /> Assign</span> },
-        { id: 'writing', label: <span className="flex items-center gap-1"><PenLine size={16} /> Writing {toMark > 0 && <span className="rounded-full bg-coral px-1.5 text-xs text-white">{toMark}</span>}</span> },
+        { id: 'writing', label: <span className="flex items-center gap-1"><PenLine size={16} /> Writing {toMark > 0 && <span className="rounded-full bg-coral px-1.5 text-xs text-navy">{toMark}</span>}</span> },
         { id: 'content', label: <span className="flex items-center gap-1"><Database size={16} /> Content map</span> },
         { id: 'settings', label: <span className="flex items-center gap-1"><Cog size={16} /> Settings</span> },
       ]} />
@@ -158,7 +158,7 @@ function Overview() {
                 <td className="sticky left-0 bg-white px-2 py-1.5"><Link to={`/teacher/student/${s.id}`} className="flex items-center gap-2 font-semibold text-navy hover:underline"><Avatar student={s} size={28} /> {nameOf(s)}</Link></td>
                 {MODULES.map((m) => {
                   const p = moduleProgress(s, m).pct;
-                  return <td key={m.id} className="px-1 py-1.5 text-center"><span className="inline-grid h-8 w-10 place-items-center rounded-lg text-xs font-bold" style={{ background: p === 0 ? '#F1F3F9' : p === 100 ? '#1F9D6B' : `rgba(31,157,107,${0.15 + p / 140})`, color: p >= 60 ? '#fff' : '#161E54' }}>{p ? `${p}` : '·'}</span></td>;
+                  return <td key={m.id} className="px-1 py-1.5 text-center"><span className="inline-grid h-8 w-10 place-items-center rounded-lg text-xs font-bold" style={{ background: p === 0 ? 'var(--background)' : p === 100 ? 'var(--color-mint-600)' : `rgba(31,157,107,${0.15 + p / 200})`, color: p === 100 ? 'var(--surface)' : 'var(--text)' }}>{p ? `${p}` : '·'}</span></td>;
                 })}
                 <td className="px-2 text-center font-bold text-navy">{overallProgress(s)}%</td>
               </tr>

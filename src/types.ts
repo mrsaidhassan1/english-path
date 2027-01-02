@@ -170,7 +170,6 @@ export interface Module {
   titleAr: string;
   subtitle: string;
   icon: string; // lucide icon name, see components/ModuleIcon
-  colour: string; // hex accent
   goals: string[];
   goalsAr: string[];
   grammarKeys: string[];

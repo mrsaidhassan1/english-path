@@ -12,27 +12,29 @@ import MyLearning from './pages/MyLearning';
 import { LessonsPage, ModulePage } from './pages/Lessons';
 import LessonPlayer from './pages/LessonPlayer';
 import Vocabulary from './pages/Vocabulary';
-import GrammarPage from './pages/Grammar';
-import ReadingPage from './pages/Reading';
-import ConversationsPage from './pages/Conversations';
 import { WritingPage } from './pages/Writing';
 import { SpeakingPage } from './pages/Speaking';
 import { PracticePage, GrammarBooster, ReviewPage } from './pages/Practice';
 import { ExamsPage, ExamRunner } from './pages/Exams';
 import { ProgressPage, CertificatePage } from './pages/Progress';
-import Teacher from './pages/Teacher';
-import StudentReport from './pages/StudentReport';
-import Classroom from './pages/Classroom';
 import { EmptyState, LinkButton } from './components/ui';
 import { ConfirmHost } from './components/Confirm';
 
+// Loaded when first opened, to keep the first download small.
+const GrammarPage = lazy(() => import('./pages/Grammar'));
+const ConversationsPage = lazy(() => import('./pages/Conversations'));
+const ReadingPage = lazy(() => import('./pages/Reading'));
+// Teacher pages are a separate download: learners' phones never load them.
+const Teacher = lazy(() => import('./pages/Teacher'));
+const StudentReport = lazy(() => import('./pages/StudentReport'));
+const Classroom = lazy(() => import('./pages/Classroom'));
 // The A2 course is a separate download: A1 learners never load it.
 const A2Routes = lazy(() => import('./pages/A2'));
 const A0Routes = lazy(() => import('./pages/A0'));
 
 function TeacherOnly({ children }: { children: ReactNode }) {
   const { isTeacher } = useApp();
-  return isTeacher ? <>{children}</> : <EmptyState icon="🔒" title="Teacher area" text="Please ask your teacher to open this page." action={<LinkButton to="/">Home</LinkButton>} />;
+  return isTeacher ? <Suspense fallback={<p className="p-6 text-lg text-navy-500">Loading…</p>}>{children}</Suspense> : <EmptyState icon="🔒" title="Teacher area" text="Please ask your teacher to open this page." action={<LinkButton to="/">Home</LinkButton>} />;
 }
 
 function Shell() {
@@ -42,6 +44,7 @@ function Shell() {
   if (!data.session.role) return <Welcome />;
   return (
     <Layout>
+      <Suspense fallback={<p className="p-6 text-lg text-navy-500">Loading…</p>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/learning" element={<MyLearning />} />
@@ -70,6 +73,7 @@ function Shell() {
         <Route path="/classroom" element={<TeacherOnly><Classroom /></TeacherOnly>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </Layout>
   );
 }

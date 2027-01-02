@@ -20,7 +20,7 @@ export function AudioButton({ text, slow = false, size = 'md', label, className 
         await speak(text, { rate: slow ? 0.6 : data.settings.speechRate, speaker });
         setPlaying(false);
       }}
-      className={`grid ${dim} shrink-0 place-items-center rounded-full transition ${playing ? 'bg-coral text-white animate-wiggle' : slow ? 'bg-sky-100 text-sky-800 hover:bg-sky-200' : 'bg-navy text-white hover:bg-navy-500'} ${className}`}
+      className={`grid ${dim} shrink-0 place-items-center rounded-full transition ${playing ? 'bg-coral text-navy animate-wiggle' : slow ? 'bg-sky-100 text-sky-800 hover:bg-sky-200' : 'bg-navy text-white hover:bg-navy-500'} ${className}`}
       aria-label={label ?? `${slow ? 'Play slowly' : 'Play'}: ${text}`}
       title={slow ? 'Slow' : 'Listen'}
     >
